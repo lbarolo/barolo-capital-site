@@ -1,26 +1,19 @@
 {
- "updated": "2026-11-29T18:19:22.380Z",
- "date": "2026-11-29",
+ "updated": "2026-11-30T22:55:28.715Z",
+ "date": "2026-11-30",
  "source": "preço: coinbase/coinpaprika/coingecko · alternative.me · Bitcoin Lab (via btc-onchain.json) · RSS · narrativa por Claude Haiku",
  "market": {
   "btc": {
-   "price": 60468,
-   "d24": 1.79,
-   "d7": -1.9,
-   "d30": -22.34,
+   "price": 59176,
+   "d24": -0.21,
+   "d7": -3.74,
+   "d30": -24,
    "ath": 126080,
-   "athPct": -52,
+   "athPct": -53.1,
    "athDate": "2025-10-06",
-   "mcap": 1216493084103,
-   "vol": 16960734139,
+   "mcap": 1190785949037,
+   "vol": 29931020398,
    "spark": [
-    60753.75,
-    60855.6,
-    60796.13,
-    61606.1,
-    61368.09,
-    63697.28,
-    61613.4,
     61265.99,
     61032.67,
     60552.03,
@@ -56,27 +49,27 @@
     59535.19,
     58595.94,
     59640.14,
-    60078.4
+    60015.52,
+    59464.77,
+    59889.34,
+    60056.75,
+    59224.02,
+    59119.58,
+    58874.64,
+    58268.08
    ]
   },
   "eth": {
-   "price": 1669.59,
-   "d24": 1.48,
-   "d7": -3.76,
-   "d30": -25.75,
+   "price": 1657.6,
+   "d24": 1.35,
+   "d7": -4.57,
+   "d30": -26.98,
    "ath": 4946.05,
-   "athPct": -66.2,
+   "athPct": -66.5,
    "athDate": "2025-08-24",
-   "mcap": 204128022596,
-   "vol": 7070044623,
+   "mcap": 202701268952,
+   "vol": 11315083753,
    "spark": [
-    1712.62,
-    1717.8,
-    1708.45,
-    1730.18,
-    1721.31,
-    1805.03,
-    1741.57,
     1722.36,
     1704.05,
     1703.9,
@@ -112,27 +105,27 @@
     1650.95,
     1620.4,
     1652.96,
-    1664.01
+    1656.58,
+    1641.74,
+    1653.15,
+    1672.58,
+    1648.15,
+    1638.63,
+    1644.13,
+    1629.81
    ]
   },
   "sol": {
-   "price": 72.42,
-   "d24": 2.89,
-   "d7": 1.94,
-   "d30": -24.12,
+   "price": 71.85,
+   "d24": 2.15,
+   "d7": -1.93,
+   "d30": -25.42,
    "ath": 293.31,
-   "athPct": -75.3,
+   "athPct": -75.5,
    "athDate": "2025-01-19",
-   "mcap": 42908850215,
-   "vol": 1947191397,
+   "mcap": 42589887261,
+   "vol": 2214784972,
    "spark": [
-    70.29,
-    70.36,
-    70.34,
-    71.79,
-    72.36,
-    76.39,
-    73.62,
     72.34,
     71.79,
     71.73,
@@ -168,48 +161,55 @@
     70.85,
     69.57,
     71.6,
-    72.16
+    71.96,
+    70.7,
+    71.27,
+    71.78,
+    71.2,
+    70.58,
+    70.95,
+    70.65
    ]
   },
-  "stableMcap": 243126955527
+  "stableMcap": 242647672605
  },
  "fng": {
-  "value": 11,
+  "value": 19,
   "label": "Extreme Fear",
-  "prev": 10
+  "prev": 11
  },
  "broad": {
-  "btcDom": 58.6,
+  "btcDom": 57.5,
   "ethDom": 9.8,
-  "altDom": 31.6,
-  "totalMcap": 2054978494066.857,
-  "totalVol": 43643862017.85267,
-  "mcapChange24h": -3.11,
-  "ethBtc": 0.02761,
-  "stableMcap": 243126955527
+  "altDom": 32.7,
+  "totalMcap": 2061290134790.9487,
+  "totalVol": 72456086561.41322,
+  "mcapChange24h": -1.68,
+  "ethBtc": 0.02801,
+  "stableMcap": 242647672605
  },
  "onchain": {
-  "t": "2026-11-28",
-  "price": 59549.84,
-  "mvrv": 1.119803,
-  "mvrv_sth": 0.826788,
-  "mvrv_lth": 1.231253,
-  "realized": 53015.31,
-  "realized_sth": 71804.04,
-  "realized_lth": 48216.51,
-  "sopr_lth": 1.146062,
-  "aviv": 0.78133,
-  "cvdd": 49927.89,
-  "sma200": 71749.98,
+  "t": "2026-11-29",
+  "price": 59432.71,
+  "mvrv": 1.119853,
+  "mvrv_sth": 0.827151,
+  "mvrv_lth": 1.231093,
+  "realized": 53005.56,
+  "realized_sth": 71762.56,
+  "realized_lth": 48216.06,
+  "sopr_lth": 0.886845,
+  "aviv": 0.781299,
+  "cvdd": 49925.65,
+  "sma200": 71646.08,
   "mayer": 0.83
  },
  "risk": {
-  "score": 0.12,
+  "score": 0.076,
   "label": "fundo / capitulação",
   "components": [
    {
     "key": "MVRV",
-    "v": 1.119803,
+    "v": 1.119853,
     "s": 0.11
    },
    {
@@ -219,221 +219,293 @@
    },
    {
     "key": "STH MVRV",
-    "v": 0.826788,
+    "v": 0.827151,
     "s": 0
    },
    {
     "key": "AVIV",
-    "v": 0.78133,
+    "v": 0.781299,
     "s": 0.141
    },
    {
     "key": "SOPR LTH",
-    "v": 1.146062,
-    "s": 0.224
+    "v": 0.886845,
+    "s": 0
    }
   ]
  },
  "portfolio": {
-  "netWorth": 6683.58,
-  "gross": 7693.36,
+  "netWorth": 6622.58,
+  "gross": 7632.35,
   "stables": 0.39,
   "lp": 0,
   "debt": 1010.16,
   "invested": 10307.25,
-  "roi": -35.2,
-  "move24": 122.1,
-  "move24Pct": 1.86,
+  "roi": -35.7,
+  "move24": 91.47,
+  "move24Pct": 1.4,
   "aave": {
    "hf": null,
-   "collateral": 5032.09,
+   "collateral": 4999.35,
    "debt": 0,
    "ltv": 0,
    "liqEth": null,
    "dropToLiq": null
   },
   "kamino": {
-   "ltv": 28.2,
+   "ltv": 28.4,
    "liqLtv": 80,
-   "collateral": 1982.74,
+   "collateral": 1967.66,
    "debt": 559.55,
    "liqSol": 24.89,
-   "dropToLiq": 65.6
+   "dropToLiq": 65.3
   },
   "carry": {
    "monthlyInterest": 2.68,
-   "monthlySupply": 11.33
+   "monthlySupply": 11.25
   },
   "dataAsOf": "2026-11-28"
  },
  "news": [
   {
    "source": "Decrypt",
-   "title": "Bitcoin ETFs Shatter Monthly Outflow Record With $5.5 Billion Exit in November",
-   "url": "https://decrypt.co/384229/bitcoin-etfs-worst-month-ever-outflows-top-5-billion",
-   "ts": 1795971662000
+   "title": "This AI Chatbot Can Process Encrypted Prompts—But Don't Share Your Secrets With It Just Yet",
+   "url": "https://decrypt.co/384276/ai-chatbot-process-encrypted-prompts-dont-share-your-secrets",
+   "ts": 1796078763000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "USD1 recovered its peg, but can Gate’s customers get their tokens back on time?",
+   "url": "<![CDATA[https://cointelegraph.com/news/usd1-recovered-peg-can-gates-customers-get-tokens-back-time?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796078555000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Mercado Bitcoin restores more trading services after $49M hack",
+   "url": "<![CDATA[https://cointelegraph.com/news/mercado-bitcoin-restores-trading-services-49m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796078263000
   },
   {
    "source": "Decrypt",
-   "title": "What Is Qwen? A Guide to Alibaba’s AI Model Family",
-   "url": "https://decrypt.co/resources/what-is-qwen-guide-alibaba-ai-model-family",
-   "ts": 1795968062000
+   "title": "Jensen Huang Survived His Affair Scandal. Nvidia’s Board May Not Be So Lucky",
+   "url": "https://decrypt.co/384277/jensen-huang-affair-scandal-nvidia-board-could-lose-seats",
+   "ts": 1796077174000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Galaxy-led investors buy $103M in SKY tokens to ease liquidity crunch",
+   "url": "<![CDATA[https://cointelegraph.com/news/galaxy-leads-103m-sky-token-deal-to-repay-sky-co-founders-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796076984000
+  },
+  {
+   "source": "The Block",
+   "title": "Trump Media clears $883.5 million debt with bitcoin-backed loan as WLFI and TRUMP tokens slide",
+   "url": "https://www.theblock.co/news/business/2026-11-30-trump-media-clears-883-5-million-debt-with-bitcoin-backed-loan-as-wlfi-and-trump-tokens-slide-448153",
+   "ts": 1796076148000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Anthropic Delays Its Next AI Model’s Training, Puts Speed Limit on Self-Improving AI",
+   "url": "https://decrypt.co/384274/anthropic-delays-next-ai-models-training-puts-speed-limit-self-improving-ai",
+   "ts": 1796073962000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Anthropic plans announcement on post-quantum encryption security: Reuters",
+   "url": "<![CDATA[https://cointelegraph.com/news/anthropic-plans-announcement-post-quantum-encryption-security-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796072917000
+  },
+  {
+   "source": "CoinDesk",
+   "title": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
+   "url": "https://www.coindesk.com/tech/2026/11/30/anthropic-s-claude-discovers-major-cryptography-breakthrough-but-researchers-say-bitcoin-and-ethereum-are-safe",
+   "ts": 1796071081000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Bitcoin Heads for Worst Month Since June 2022 as Price Crashes 25% in November",
+   "url": "https://decrypt.co/384267/bitcoin-worst-month-since-june-2022-price-crashes",
+   "ts": 1796070362000
+  },
+  {
+   "source": "Decrypt",
+   "title": "This AI System Automatically Finds Ways to Beat Nation-State Internet Censorship",
+   "url": "https://decrypt.co/384265/ai-system-circumvolve-beat-nation-state-internet-censorship",
+   "ts": 1796067362000
+  },
+  {
+   "source": "The Block",
+   "title": "Crypto mining and AI-related stocks surge as bitcoin trades below $60,000",
+   "url": "https://www.theblock.co/news/markets/2026-11-30-mining-ai-stocks-surge-bitcoin-trades-below-60000-448135",
+   "ts": 1796067011000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "XRP Ledger’s tokenized fund market posts 10x annual growth, led by credit funds",
+   "url": "<![CDATA[https://cointelegraph.com/news/xrp-ledgers-tokenized-fund-market-posts-10x-annual-growth-credit-funds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796066805000
+  },
+  {
+   "source": "CoinDesk",
+   "title": "AI shopping agents reached half of Black Friday merchants but handled under 1% of orders",
+   "url": "https://www.coindesk.com/business/2026/11/30/ai-shopping-agents-reached-half-of-black-friday-merchants-but-handled-under-1-of-orders",
+   "ts": 1796065771000
+  },
+  {
+   "source": "Decrypt",
+   "title": "SpaceX-Tesla Merger Is Getting Closer—And With It, a $1.8 Billion Bitcoin Pile",
+   "url": "https://decrypt.co/384262/spacex-tesla-merger-getting-closer-1-8-billion-bitcoin-pile",
+   "ts": 1796064530000
+  },
+  {
+   "source": "The Block",
+   "title": "TD Cowen expects Democrats to investigate World Liberty Financial after token plunge",
+   "url": "https://www.theblock.co/news/business/2026-11-30-td-cowen-democrats-investigate-world-liberty-financial-wlfi-clarity-act-448119",
+   "ts": 1796061797000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Tom Lee’s Bitmine Adds $12.5M in Ethereum, Citing Fears Encryption May Be Cracked",
+   "url": "https://decrypt.co/384260/tom-lee-bitmine-ethereum-fears-encryption-may-be-cracked",
+   "ts": 1796060762000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitcoin misses tech rally as Anthropic reclaims $100",
+   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-misses-tech-rally-anthropic-reclaims-100?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796058752000
+  },
+  {
+   "source": "Decrypt",
+   "title": "House Democrats Plan Bill to Ban President, Lawmakers and Justices From Prediction Markets",
+   "url": "https://decrypt.co/384257/house-democrats-plan-bill-to-ban-president-lawmakers-and-justices-from-prediction-markets",
+   "ts": 1796058718000
+  },
+  {
+   "source": "CoinDesk",
+   "title": "Quantum-resistant signatures for bitcoin wallets proposed by Localhost",
+   "url": "https://www.coindesk.com/markets/2026/11/30/do-not-publish-quantum-resistant-signatures-for-bitcoin-wallets-proposed-by-localhost",
+   "ts": 1796058135000
+  },
+  {
+   "source": "CoinDesk",
+   "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
+   "url": "https://www.coindesk.com/markets/2026/11/30/trump-backed-world-liberty-owed-usd100-million-to-a-pool-where-it-held-54-of-deposits",
+   "ts": 1796057400000
+  },
+  {
+   "source": "CoinDesk",
+   "title": "Galaxy Digital leads $103 million deal to help unfreeze Sky's stUSDS lending pool",
+   "url": "https://www.coindesk.com/business/2026/11/30/galaxy-digital-leads-usd103-million-deal-to-help-unfreeze-sky-s-stusds-lending-pool",
+   "ts": 1796057232000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Anthropic’s Rumored Crypto Breakthrough Is Real, But Bitcoin Is Safe, Cryptographer Says",
+   "url": "https://decrypt.co/384254/anthropic-crypto-breakthrough-real-bitcoin-safe-cryptography",
+   "ts": 1796056587000
+  },
+  {
+   "source": "The Block",
+   "title": "Galaxy-led investors agree to buy $103 million in SKY to replenish stUSDS pool",
+   "url": "https://www.theblock.co/news/defi/2026-11-30-galaxy-led-investors-agree-buy-103-million-sky-replenish-stusds-pool-448105",
+   "ts": 1796056224000
+  },
+  {
+   "source": "Decrypt",
+   "title": "'We're Entering Endgame': GTA 6 PC Ports Are Nearly Playable",
+   "url": "https://decrypt.co/384250/were-entering-endgame-gta-6-pc-ports-are-nearly-playable",
+   "ts": 1796054837000
+  },
+  {
+   "source": "CoinDesk",
+   "title": "DATs are attracting activist investors. Here’s what shareholders can expect",
+   "url": "https://www.coindesk.com/opinion/2026/11/30/dats-are-attracting-activist-investors-here-s-what-shareholders-can-expect",
+   "ts": 1796054027000
+  },
+  {
+   "source": "The Block",
+   "title": "DeFi Development adds 4,308 SOL, extends Solana treasury buying streak to 12 weeks",
+   "url": "https://www.theblock.co/news/markets/2026-11-30-defi-development-sol-treasury-12-weeks-chad-448106",
+   "ts": 1796053802000
+  },
+  {
+   "source": "CoinDesk",
+   "title": "Malaysia’s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in",
+   "url": "https://www.coindesk.com/business/2026/11/30/malaysia-s-first-spot-bitcoin-etf-gives-retail-investors-a-shariah-compliant-way-to-buy-in",
+   "ts": 1796052316000
+  },
+  {
+   "source": "CoinDesk",
+   "title": "Crypto powers daily payments across Latin America, frequently without users knowing",
+   "url": "https://www.coindesk.com/business/2026/11/30/crypto-powers-daily-payments-across-latin-america-frequently-without-users-knowing",
+   "ts": 1796051291000
+  },
+  {
+   "source": "The Block",
+   "title": "Bitmine adds 7,640 ETH as Tom Lee warns AI threats could speed blockchain shift",
+   "url": "https://www.theblock.co/news/business/2026-11-30-bitmine-adds-7640-eth-tom-lee-warns-ai-threats-speed-blockchain-shift-448095",
+   "ts": 1796050071000
+  },
+  {
+   "source": "The Block",
+   "title": "Cryptographer says forthcoming Anthropic result does not appear to affect Bitcoin or Ethereum",
+   "url": "https://www.theblock.co/news/ecosystems/2026-11-30-cryptographer-says-forthcoming-anthropic-result-does-not-appear-to-affect-bitcoin-or-ethereum-448079",
+   "ts": 1796048285000
   },
   {
    "source": "Cointelegraph",
    "title": "Here’s what happened in crypto today",
    "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1795958520000
+   "ts": 1796047200000
   },
   {
    "source": "Cointelegraph",
-   "title": "Crypto ATM kiosks face potential January deadline in Massachusetts: Report",
-   "url": "<![CDATA[https://cointelegraph.com/news/crypto-atm-kiosks-face-potential-january-deadline-in-massachusetts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1795958280000
+   "title": "Core Scientific secures $1.125B loan for AI data center expansion",
+   "url": "<![CDATA[https://cointelegraph.com/news/core-scientific-secures-1125b-credit-ai-data-center?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796046964000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Strategy Buys $71.5M in Bitcoin as It Faces Removal From MSCI Stock Indexes",
+   "url": "https://decrypt.co/384248/strategy-buys-71-5m-in-bitcoin-as-it-faces-removal-from-msci-stock-indexes",
+   "ts": 1796045879000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Strategy buys 1,195 Bitcoin ahead of MSCI index removal",
+   "url": "<![CDATA[https://cointelegraph.com/news/strategy-buy-1195-bitcoin-msci-index-removal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796044918000
   },
   {
    "source": "CoinDesk",
-   "title": "Binance founder CZ blasts ‘outrageously false’ Netflix FTX show ‘The Altruists’",
-   "url": "https://www.coindesk.com/business/2026/11/29/former-binance-boss-cz-blasts-outrageously-false-netflix-ftx-show-the-altruists",
-   "ts": 1795956237000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "AI agents can already move money — who is accountable when they get it wrong?",
-   "url": "<![CDATA[https://cointelegraph.com/opinion/ai-agents-can-already-move-money-who-is-accountable-when-they-get-it-wrong?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1795951800000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Pots Money IBS exploit drains $5.71M in USDT on BNB Chain",
-   "url": "<![CDATA[https://cointelegraph.com/news/pots-money-ibs-exploit-drains-571m-in-usdt-on-bnb-chain?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1795948680000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Musk says Google is interested in renting more computing capacity from SpaceX",
-   "url": "<![CDATA[https://cointelegraph.com/news/musk-says-google-is-interested-in-renting-more-computing-capacity-from-spacex?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1795938900000
+   "title": "Binance's emergency fund is out of bitcoin, months after buying 15,000 BTC",
+   "url": "https://www.coindesk.com/markets/2026/11/30/binance-s-emergency-fund-is-out-of-bitcoin-nine-months-after-buying-15-000-btc",
+   "ts": 1796044294000
   },
   {
    "source": "The Block",
-   "title": "Russian venture capitalist revealed as multibillion-dollar stakeholder in Tether: FT",
-   "url": "https://www.theblock.co/news/business/2026-11-28-russian-venture-capitalist-revealed-as-multibillion-dollar-stakeholder-in-tether-ft-447607",
-   "ts": 1795903755000
+   "title": "Michael Saylor’s Strategy adds another $71.5 million worth of bitcoin as paper losses remain in the billions",
+   "url": "https://www.theblock.co/news/business/2026-11-30-michael-saylor-strategy-buys-more-bitcoin-holdings-remain-underwater-447662",
+   "ts": 1796044178000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Binance add trading in over 1,000 Hong Kong-listed stocks and ETFs",
+   "url": "<![CDATA[https://cointelegraph.com/news/binance-launch-1000-hong-kong-tokenized-stocks-etfs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796044030000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Morning Minute: AI Encryption Panic—Real or FUD?",
+   "url": "https://decrypt.co/384245/morning-minute-ai-encryption-panic-real-or-fud",
+   "ts": 1796043945000
   },
   {
    "source": "The Block",
-   "title": "WLFI plunges to record low as Trump-backed project props up loan on protocol co-founded by its CTO",
-   "url": "https://www.theblock.co/news/defi/2026-11-28-wlfi-plunges-to-record-low-as-trump-backed-project-props-up-loan-on-protocol-co-founded-by-its-cto-447602",
-   "ts": 1795898027000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
-   "url": "https://www.coindesk.com/business/2026/11/28/latvia-s-central-bank-pushes-back-on-bitcoin-reserve-plans-takes-cautious-line-on-tokenization",
-   "ts": 1795892771000
-  },
-  {
-   "source": "Decrypt",
-   "title": "AI Usage Is Soaring But Spending Has Stalled. Here's What It Means",
-   "url": "https://decrypt.co/384204/ai-usage-soaring-spending-stalled-openrouter",
-   "ts": 1795888862000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Bank of Japan Explores Bringing Stablecoins and Tokenized Finance Into Traditional Banking",
-   "url": "https://decrypt.co/384221/bank-of-japan-stablecoins-tokenized-finance-banking",
-   "ts": 1795885262000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "Tether adds $10 million in Bitdeer stock after holding through an 87% drop",
-   "url": "https://www.coindesk.com/business/2026/11/28/tether-adds-usd10-million-in-bitdeer-stock-after-holding-through-an-87-drop",
-   "ts": 1795881714000
-  },
-  {
-   "source": "The Block",
-   "title": "CZ says Netflix’s ‘The Altruists’ is ‘basically defamation,’ says he is talking to lawyers",
-   "url": "https://www.theblock.co/news/business/2026-11-28-cz-says-netflixs-the-altruists-is-basically-defamation-says-he-is-talking-to-lawyers-447599",
-   "ts": 1795879008000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Russia Is Turning Pigeons Into Cyborg Drones—and You Can Now Hire Them",
-   "url": "https://decrypt.co/384126/russia-pigeons-icyborg-drones-you-can-now-hire-them",
-   "ts": 1795874462000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "Bybit’s $1.4 billion hack postmortem is ready. You won’t get to see it.",
-   "url": "https://www.coindesk.com/business/2026/11/28/bybit-s-usd1-4-billion-hack-postmortem-is-ready-you-won-t-get-to-see-it",
-   "ts": 1795874400000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Justin Sun calls for Trump family-linked WLFI token to be delisted",
-   "url": "<![CDATA[https://cointelegraph.com/news/justin-sun-calls-for-trump-family-linked-wlfi-token-to-be-delisted?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1795872480000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "Bitcoin not delivering: The bear market has digital asset veteran questioning BTC's value",
-   "url": "https://www.coindesk.com/markets/2026/11/28/bitcoin-not-delivering-the-bear-market-has-digital-asset-veteran-questioning-btc-s-value",
-   "ts": 1795870938000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "ASEAN+3 agrees on initiative to explore crypto payments cooperation",
-   "url": "<![CDATA[https://cointelegraph.com/news/asean3-agrees-on-initiative-to-explore-crypto-payments-cooperation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1795861860000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "Trump-linked crypto token WLFI plunges 50% to record lows",
-   "url": "https://www.coindesk.com/markets/2026/11/28/trump-linked-crypto-token-wlfi-plunges-over-50",
-   "ts": 1795858371000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Binance plans Asia hub in Bhutan, receives preliminary approval",
-   "url": "<![CDATA[https://cointelegraph.com/news/binance-receives-in-principle-approval-plans-asia-hub-in-bhutan?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1795851780000
-  },
-  {
-   "source": "The Block",
-   "title": "Bitcoin recovery needs USDT supply growth: CryptoQuant, K33 weighs AI threat to Bitcoin, and more",
-   "url": "https://www.theblock.co/newsletters/the-daily/2026-11-27-bitcoin-recovery-usdt-supply-ai-threat-bitcoin-more-crypto-news-447571",
-   "ts": 1795839060000
-  },
-  {
-   "source": "Decrypt",
-   "title": "OpenAI Turns the Tables on Apple With Its Own Trade-Secret Theft Claims",
-   "url": "https://decrypt.co/384222/openai-countersuit-apple-trade-secret-theft-claims",
-   "ts": 1795815963000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Franklin Templeton makes room for HYPE in crypto index ETF",
-   "url": "<![CDATA[https://cointelegraph.com/news/franklin-templeton-hype-crypto-index-etf?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1795814129000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Could AI Break Bitcoin? Not Yet, Research Firm K33 Says",
-   "url": "https://decrypt.co/384218/could-ai-break-bitcoin-not-yet-research-firm-k33-says",
-   "ts": 1795812362000
-  },
-  {
-   "source": "Decrypt",
-   "title": "4 Scary Bitcoin Charts That Suggest This Bear Market Is Different",
-   "url": "https://decrypt.co/384177/bitcoin-4-scary-charts-crypto-winter-bear-market",
-   "ts": 1795808762000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Bitcoin whales pile into BTC despite shrinking profit cushion",
-   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-whales-pile-btc-despite-shrinking-profit-cushion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1795807380000
+   "title": "DeFi Basics",
+   "url": "https://www.theblock.co/learn/defi/defi-basics-444901",
+   "ts": 1796042897000
   }
  ],
  "narrative": null
