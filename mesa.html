@@ -729,7 +729,28 @@ function trendCagrHtml(ta) {
   var longKs = ks.filter(function (k) { return ta[k].trendLong; });
   return trendRows(ta, ks, 'trend', 'CAGR da tendência · últimos ' + d + ' dias') +
     (longKs.length ? trendRows(ta, longKs, 'trendLong', 'CAGR da tendência · janela longa (' + longKs.map(function (k) { return k + ' ' + num(ta[k].trendLong.days / 365, 1) + 'a'; }).join(' · ') + ')') : '') +
+    portTrendHtml() +
     '<div class="small" style="margin-top:6px;">Inclinação da linha de tendência do preço, anualizada. Compara ativos sem depender do dia escolhido (um topo ou fundo muda o retorno entre duas datas, não muda a linha). A janela longa pega mais de um ciclo e costuma ter linha mais firme (R² maior); a curta mostra o momento.</div>';
+}
+// CAGR da tendência da CARTEIRA: sobre o índice TWR (Dietz mensal da wealthCurve), não o patrimônio cru —
+// o cru sobe com aporte e pareceria retorno. Mesma regressão de ln(índice) no tempo, em meses (×12 = ano).
+function portTrend() {
+  var wc = D && D.wealthCurve;
+  if (!wc || !wc.values || typeof BaroloCore === 'undefined') return null;
+  var r = BaroloCore.dietzReturns(wc.values, wc.invested), idx = [1];
+  r.forEach(function (x) { idx.push(idx[idx.length - 1] * (1 + x)); });
+  var n = idx.length; if (n < 12 || idx.some(function (v) { return !(v > 0); })) return null;
+  var y = idx.map(Math.log), mx = (n - 1) / 2, my = y.reduce(function (a, v) { return a + v; }, 0) / n, sxx = 0, sxy = 0;
+  for (var i = 0; i < n; i++) { sxx += (i - mx) * (i - mx); sxy += (i - mx) * (y[i] - my); }
+  var b = sxy / sxx, a = my - b * mx, ssr = 0, sst = 0;
+  for (i = 0; i < n; i++) { ssr += Math.pow(y[i] - a - b * i, 2); sst += Math.pow(y[i] - my, 2); }
+  var se = Math.sqrt(ssr / (n - 2) / sxx), an = function (v) { return Math.exp(v * 12) - 1; };
+  return { days: n, cagr: an(b), lo: an(b - 1.96 * se), hi: an(b + 1.96 * se), r2: sst ? 1 - ssr / sst : null,
+    vsLine: idx[n - 1] / Math.exp(a + b * (n - 1)) - 1, from: wc.labels[0], to: wc.labels[wc.labels.length - 1] };
+}
+function portTrendHtml() {
+  var t = portTrend(); if (!t) return '';
+  return trendRows({ 'Carteira (TWR)': { pt: t } }, ['Carteira (TWR)'], 'pt', 'CAGR da tendência · sua carteira, retorno sem aportes (' + t.from + ' a ' + t.to + ', ' + t.days + ' meses fechados)');
 }
 function trendRows(ta, ks, field, title) {
   return '<div class="lbl" style="margin-top:14px;">' + title + '</div><div class="liq">' + ks.map(function (k) {
