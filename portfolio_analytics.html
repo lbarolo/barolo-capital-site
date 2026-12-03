@@ -254,6 +254,20 @@ body.hide-values .sensitive{filter:blur(5px);user-select:none;}
 .ticker-logo{width:16px;height:16px;border-radius:50%;object-fit:cover;flex-shrink:0;}
 
 /* PRINT */
+/* gráficos com as compras (lib/barolo-buychart.js — o mesmo da Mesa) */
+.bcbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;}
+.bcbar .sep{width:1px;height:20px;background:var(--border);margin:0 4px;}
+.bcwrap{height:520px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface);}
+.bcwrap .bc-empty{padding:40px 20px;text-align:center;color:var(--muted);font-size:12px;}
+.bcinfo{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12px;margin:0 0 10px;}
+.bcinfo b{font-family:'JetBrains Mono',monospace;font-weight:500;}
+.bcinfo .small{color:var(--muted);font-size:11px;}
+.bc-tip{position:absolute;z-index:5;pointer-events:none;min-width:190px;max-width:280px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;
+  padding:9px 11px;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.55;color:var(--text);box-shadow:0 6px 18px rgba(0,0,0,.25);}
+.bc-tip b{display:block;font-size:12px;}
+.bc-tip span{color:var(--muted);}
+.bc-tip .bc-tip-h{color:var(--green);margin:4px 0 2px;}
+@media(max-width:768px){.bcwrap{height:400px;}}
 @media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}body{background:#0e0e12!important;color:#e8dfc8!important;}:root,[data-theme="dark"],[data-theme="light"]{--bg:#0e0e12;--surface:#141418;--surface2:#1a1a20;--border:#2a2620;--text:#e8dfc8;--muted:#8a7a62;--accent:#c9a050;--green:#3fb950;--red:#f85149;}nav,#loadingScreen,.btn-sm,.perf-controls,.ref-toggle,.chart-type-btn,.tabs{display:none!important;}.container{max-width:100%!important;padding:10px;overflow:hidden!important;box-sizing:border-box;}.tab-pane{display:block!important;}canvas{max-width:100%!important;width:100%!important;height:auto!important;}.charts-row,.charts-row-3,.defi-summary,.stats-row,.hero-stats{grid-template-columns:1fr!important;}}
 
 /* LIGHT MODE — wine label aesthetic */
@@ -817,6 +831,15 @@ body, input, button, select, textarea {
 
 <!-- Cardano Stake Section -->
 <div id="cardano-stake-target" style="margin:0 0 16px;"></div>
+
+<!-- ══ ONDE VOCÊ COMPROU — ETH/BTC/SOL com as compras marcadas (compras.js) ══ -->
+<div class="section-label">Onde Você Comprou</div>
+<div class="card" style="margin-bottom:14px;">
+  <div style="font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.5;">Seta verde = compra (passe o mouse para ver). Linha dourada tracejada = preço médio das compras marcadas. A vela atual se mexe ao vivo.</div>
+  <div class="bcbar" id="bcTabs"></div>
+  <div class="bcinfo" id="bcInfo"></div>
+  <div class="bcwrap" id="bcwrap"><div class="bc-empty">O gráfico carrega quando você chegar aqui.</div></div>
+</div>
 
 <!-- ══ CICLO DE BAIXA — CONTAGEM DE DIAS (compacto) ══ -->
 <div class="section-label">Ciclo de Baixa — Contagem de Dias</div>
@@ -1585,6 +1608,8 @@ body, input, button, select, textarea {
 <script src="lib/barolo-chain.js"></script><!-- leitura on-chain compartilhada: AAVE V4 / Kamino / ADA -->
 <!-- Preços mensais reais BTC/ETH (Binance) + CDI (BCB SGS) para o benchmark de aporte equivalente -->
 <script src="benchmark-data.js"></script>
+<script src="compras.js"></script><!-- compras de ETH/BTC/SOL: setas do gráfico "Onde Você Comprou" -->
+<script src="lib/barolo-buychart.js"></script><!-- gráfico de velas com as compras (o mesmo da Mesa) -->
 <script>
 // ══════════════════════════════════════════════════
 // DADOS DO PORTFÓLIO (atualizados 06/Mar/2026)
@@ -4268,6 +4293,7 @@ function toDisplay(usd) { if (currentCurrency === 'BRL') return usd * usdBrlRate
 // Tema: lib/barolo-ui.js alterna, salva e troca o ícone. Aqui só o rebuild dos gráficos.
 function toggleTheme(){
  BaroloUI.toggleTheme(function(){
+ if(window.PBC && PBC.chart) PBC.chart.refreshTheme();
  if(chartsBuilt){
  chartsBuilt=false;
  if(allocChartInst) allocChartInst.destroy();
@@ -4285,6 +4311,56 @@ function toggleHide(){
  const btn=document.getElementById('hideBtn');
  if(btn) btn.textContent=document.body.classList.contains('hide-values')?'◉ Mostrar':'◎ Ocultar';
 }
+
+// ──────────────────────────────────────────────────
+// ONDE VOCÊ COMPROU — gráfico de velas com as compras (lib/barolo-buychart.js + compras.js).
+// Mesmo gráfico da Mesa (03/12/2026). Só carrega a biblioteca quando a seção aparece na tela.
+// ──────────────────────────────────────────────────
+var PBC = { asset: 'ETH', tf: 'D', chart: null, loading: false,
+  LIB: 'https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js',
+  TF: { D: 'Diário', W: 'Semanal', M: 'Mensal' } };
+function pbcEsc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function pbcTabs(){
+ var el = document.getElementById('bcTabs'); if(!el) return;
+ el.innerHTML = ['ETH','BTC','SOL'].map(function(k){ return '<button class="btn-sm'+(PBC.asset===k?' primary':'')+'" onclick="setBc(\'asset\',\''+k+'\')">'+k+'</button>'; }).join('') +
+  '<span class="sep"></span>' +
+  Object.keys(PBC.TF).map(function(k){ return '<button class="btn-sm'+(PBC.tf===k?' primary':'')+'" onclick="setBc(\'tf\',\''+k+'\')">'+PBC.TF[k]+'</button>'; }).join('');
+}
+function pbcInfo(i){
+ var el = document.getElementById('bcInfo'); if(!el) return;
+ if(!i){ el.innerHTML=''; return; }
+ if(i.error){ el.innerHTML = '<span class="neg">Velas indisponíveis: '+pbcEsc(i.error)+'. Tenta de novo sozinho ao trocar de ativo.</span>'; return; }
+ var s = i.summary, vs = s.vsAvg, F = BaroloBuyChart.fmt;
+ el.innerHTML = '<span>'+i.asset+' agora <b>'+(i.price?F(i.price):'—')+'</b></span>' +
+  '<span>'+s.n+' compras · <b>'+F(s.usd)+'</b></span>' +
+  '<span>preço médio <b>'+F(s.avg)+'</b>'+(vs==null?'':' <span class="'+(vs>=0?'pos':'neg')+'">('+(vs>=0?'+':'')+(vs*100).toFixed(1).replace('.',',')+'%)</span>')+'</span>' +
+  '<span class="small">'+(i.loading?'carregando velas…':i.src==='binance'?'Binance · ao vivo':'Coinbase · atualiza a cada 15 s')+'</span>';
+}
+function pbcStart(){
+ var wrap = document.getElementById('bcwrap');
+ if(!wrap || PBC.chart || PBC.loading || !window.BaroloBuyChart) return;
+ PBC.loading = true;
+ function go(){
+  try {
+   PBC.chart = BaroloBuyChart.create(wrap, { buys: (window.BAROLO_BUYS||{}).assets||{}, onUpdate: pbcInfo });
+   PBC.chart.show(PBC.asset, PBC.tf);
+  } catch(e){ wrap.innerHTML = '<div class="bc-empty">O gráfico não abriu ('+pbcEsc(e.message)+').</div>'; }
+ }
+ if(window.LightweightCharts) return go();
+ var sc = document.createElement('script');
+ sc.src = PBC.LIB; sc.onload = go;
+ sc.onerror = function(){ PBC.loading=false; wrap.innerHTML = '<div class="bc-empty">A biblioteca do gráfico não carregou — confira a conexão e recarregue.</div>'; };
+ document.head.appendChild(sc);
+}
+function setBc(k, v){ PBC[k] = v; pbcTabs(); if(PBC.chart) PBC.chart.show(PBC.asset, PBC.tf); }
+document.addEventListener('DOMContentLoaded', function(){
+ pbcTabs();
+ var wrap = document.getElementById('bcwrap'); if(!wrap) return;
+ if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ pbcStart(); io.disconnect(); } }, { rootMargin:'300px 0px' });
+  io.observe(wrap);
+ } else pbcStart();
+});
 
 function switchTab(name, btn){
  // hide all panes

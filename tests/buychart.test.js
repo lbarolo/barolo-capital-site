@@ -133,3 +133,11 @@ test('8. Mesa sem TradingView, com compras.js e a lib, e os dois vão ao ar', ()
   assert.ok(FILES.includes('compras.js'), 'compras.js fora do build-pages');
   assert.ok((DIRS || []).includes('lib'), 'lib/ fora do build-pages');
 });
+
+test('9. portfolio também mostra o gráfico de compras (pedido de 03/12/2026)', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'portfolio_analytics.html'), 'utf8');
+  assert.match(html, /<script src="compras\.js"><\/script>/);
+  assert.match(html, /<script src="lib\/barolo-buychart\.js"><\/script>/);
+  assert.match(html, /id="bcwrap"/);
+  assert.match(html, /PBC\.chart\.refreshTheme\(\)/, 'troca de tema não repinta o gráfico');
+});

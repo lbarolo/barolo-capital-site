@@ -85,7 +85,8 @@ dele**.
   das compras. `compras.js` (180 compras — ETH 109, BTC 19, SOL 52: CoinGecko até 09/09, bloco de notas de 2021, data.js depois) +
   `lib/barolo-buychart.js` (lightweight-charts 4.2.3, Apache 2.0). Velas e vela atual ao vivo pela Binance (REST +
   websocket); se a Binance falhar, Coinbase (diário agregado + preço a cada 15 s). Testes: `tests/buychart.test.js`.
-  ⚡ **Compra nova = acrescentar UMA linha em `compras.js`** (o `/prints` faz junto com o data.js). Conferência
+  O MESMO gráfico está no portfolio (aba Ativos → "Onde Você Comprou", desde 03/12/2026).
+  ⚡ **Compra nova = `node scripts/add-compra.js ...`** (o `/prints` faz junto com o data.js). Conferência
   da lista: soma de US$ ≈ `invested` do data.js no BTC (699,73 × 699,57) e no SOL (2.791 × 2.790,56); no ETH a
   diferença é custo migrado de pool, não compra. ETH 16/05/2022 entra como está no CoinGecko (decisão do Lucas, 03/12/2026), mesmo com o preço fora do ETH do dia; ETH 18/12/2025 corrigido para 0,0034 @ US$ 2.780,50 (vírgula deslocada no CoinGecko). Médio do ETH ~US$ 1.948.
 - [ ] **Backtest das sugestões de compra** — "Excelente" de compra contra DCA fixo de sexta, em BTC/ETH/SOL desde 2022
