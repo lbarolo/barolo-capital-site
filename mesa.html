@@ -918,7 +918,7 @@ function buildAlerts(L) {
   if (dfim <= 7) add('info', 'Fechamento', 'Fechamento do mês em ' + dfim + ' dia' + (dfim > 1 ? 's' : ''), 'Antes do dia 1: conferir se todo aporte de fora do mês está em <strong>contributions</strong> (o close-month só aplica aporte a mês novo). Depois: yield a lançar, RENDA_2026, nota no Diário.', '/fecharmes');
   var age = Math.floor((Date.now() - new Date(D.asOf + 'T12:00:00').getTime()) / 864e5);
   if (age > 8) add('warn', 'Dados', 'Posições do data.js com ' + age + ' dias', 'Review semanal pendente — mande os prints de CoinGecko, AAVE e Kamino.', '/prints');
-  if (S.q && S.q.generatedAt && (Date.now() - new Date(S.q.generatedAt)) > 2 * 864e5) add('warn', 'Dados', 'Quant com ' + ago(S.q.generatedAt), 'A Action "Dados da Mesa DeFi" não rodou. Rodar manual em Actions.', 'mesa.yml');
+  if (S.q && S.q.generatedAt && (Date.now() - new Date(S.q.generatedAt)) > 30 * 36e5) add('warn', 'Dados', 'Dados da Mesa de ' + ago(S.q.generatedAt) + ' atrás', 'O robô da Mesa não rodou nas 4 tentativas da madrugada. Tendência, RSI e risco podem estar de ontem. Dá para rodar na mão em Actions → "Dados da Mesa DeFi".', 'mesa.yml');
   if (R.fng != null && R.fng <= 20) add('info', 'Sentimento', 'Medo extremo (' + R.fng + ')', 'Compre o medo, venda a ganância — com capital próprio. O bear é quando o retorno é plantado; o varejo leva vantagem sobre o institucional aqui.', 'mandamentos do operador · KB §7.8 / §12');
   var ord = { crit: 0, warn: 1, info: 2, ok: 3 };
   return A.sort(function (a, b) { return ord[a.lvl] - ord[b.lvl]; });

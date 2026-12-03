@@ -5,9 +5,17 @@ name: Dados da Mesa DeFi (mesa-dados.json + yields.json)
 # chatas). Sem secrets — Coinbase, FRED e yields.llama.fi são públicos e respondem no runner.
 # Preços, AAVE e Kamino a página busca sozinha, ao vivo, no navegador.
 
+# HORÁRIOS (03/12/2026): o GitHub atrasa o cron agendado — medido de 24/11 a 03/12, as Actions de
+# dados rodaram entre 2,5 e 22 HORAS depois do horário marcado. Com um horário só, os dados quase
+# nunca chegavam antes da rotina das 08:10 BRT. Agora são 4 tentativas espalhadas pela madrugada;
+# a primeira que rodar atualiza, e as seguintes só regravam se o arquivo tiver mais de 5h (passo
+# "Já atualizado?"), para não encher o histórico de commits. Disparo manual sempre regrava.
 on:
   schedule:
-    - cron: '20 10 * * *'   # ~07:20 BRT (depois do onchain 09:20 e do networth 09:40 UTC)
+    - cron: '20 1 * * *'    # ~22:20 BRT da véspera
+    - cron: '20 4 * * *'    # ~01:20 BRT
+    - cron: '20 7 * * *'    # ~04:20 BRT
+    - cron: '20 10 * * *'   # ~07:20 BRT (horário original)
   workflow_dispatch:
 
 permissions:
@@ -27,15 +35,28 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Já atualizado?
+        id: fresh
+        run: |
+          AGE=$(node -e "try{const g=require('./mesa-dados.json').generatedAt;console.log(Math.round((Date.now()-new Date(g))/36e5*10)/10)}catch(e){console.log(999)}")
+          echo "mesa-dados.json tem ${AGE}h"
+          if [ "${{ github.event_name }}" = "schedule" ] && node -e "process.exit(${AGE} < 5 ? 0 : 1)"; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Atualizado há menos de 5h — nada a fazer."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Gerar mesa-dados.json e yields.json
+        if: steps.fresh.outputs.skip != 'true'
         run: node scripts/fetch-mesa.js
 
       - name: Gravar o ponto do dia no histórico dos vereditos
+        if: steps.fresh.outputs.skip != 'true'
         continue-on-error: true
         run: node scripts/mesa-report.js --history
 
       - name: Commit se houver mudança
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && steps.fresh.outputs.skip != 'true'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

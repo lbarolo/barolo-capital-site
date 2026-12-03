@@ -11,7 +11,10 @@ registra o que mudou desde ontem, **(3) melhora** o projeto em um passo pequeno 
 ## Passo a passo da rotina
 1. `git pull --rebase --autostash origin main` e `git status` (outra sessão pode estar mexendo na pasta).
 2. **Saúde dos dados** — `mesa-dados.json` e `yields.json` com `generatedAt` de hoje? Se não (a Action `mesa.yml`
-   falhou), rodar `node scripts/fetch-mesa.js`, e commitar **só** esses dois arquivos.
+   falhou), rodar `node scripts/fetch-mesa.js`, e commitar **só** esses dois arquivos. Escrever no Diário
+   "Action atrasada" e, **se ontem também estava**, avisar o Lucas na notificação e no relatório (2 dias seguidos).
+   Desde 03/12/2026 a `mesa.yml` tenta 4 vezes de madrugada (01:20, 04:20, 07:20, 10:20 UTC) porque o GitHub atrasa
+   o cron de 2,5 a 22 horas; com isso o normal passa a ser os dados já estarem prontos às 08:10.
    Conferir também `networth-history.json` (último ponto de hoje ou ontem) e `briefing.json`.
 3. `npm test` — se falhar, registrar em `agentes/bugs.md` → "Achados em aberto" e **não** fazer a melhoria do dia.
 4. **Leitura** — `node scripts/mesa-report.js --json` (roda o mesmo código da página). Comparar com a linha de
@@ -94,7 +97,12 @@ dele**.
 - [x] [auto] **Notificação** — ✅ já está no prompt da tarefa agendada (PushNotification só quando muda faixa / alerta crítico / dado falha).
 - [ ] **Funding e open interest** (velo/coinglass) como critério da venda fracionada e do looping — testar fonte no runner antes.
 - [x] [auto] Testes do motor de sugestões — ✅ 03/12/2026: `tests/mesa.test.js` (notas de corte, veto, teto de concentração, euforia veta, looping liberado em acumulação, piso pela liquidez). Sem rede; não fixa números do dia.
-- [ ] [auto] Rotina: avisar quando a Action `mesa.yml` falhar 2 dias seguidos (regerado à mão em 4 das 5 rotinas até 03/12) — investigar o horário/cron da Action.
+- [x] **Dados no horário** — ✅ 03/12/2026 (pedido do Lucas): causa = o GitHub atrasa o cron (medido 24/11–03/12: as
+  Actions de dados rodaram 2,5 a 22 h depois do horário). `mesa.yml` agora tem 4 horários de madrugada e só regrava se
+  o arquivo tiver mais de 5 h; o alerta de "dados velhos" da Mesa caiu de 48 h para 30 h; a rotina avisa quando a
+  Action atrasar 2 dias seguidos (passo 2). Conferir nas próximas rotinas se o "regerado à mão" some.
+  ⚠️ `onchain`, `networth`, `briefing` e `benchmark` têm o mesmo atraso e seguem com 1 horário só — se a Mesa mostrar
+  patrimônio/briefing de ontem, repetir a mesma receita neles.
 
 ## Histórico da rotina
 - 03/12/2026 — Action sem rodar até 11:13 UTC → regerado à mão; melhoria: testes do motor de sugestões (`tests/mesa.test.js`).
