@@ -100,6 +100,14 @@ dele**.
   4 cartões pelas regras dele: aporte (comprar o medo com capital próprio), looping por protocolo (pode/ainda não, pelo
   piso da liquidez), pools (esperar 24h, não ampliar perdedora) e cabeça (1 trade/dia). Some sozinho abaixo do limite.
   Limite de 8% é do Lucas — não mudar sem ele.
+- [x] **Switch de teste do aviso de queda** — ✅ 03/12/2026: `mesa.html?simular=queda` mostra o aviso com cenário fixo
+  (BTC −15, HYPE −14, SOL −13, ETH −11), rotulado "Simulação" e com link para sair; não mexe em preço nem posição.
+  Feito em TDD (`tests/mesa-crash.test.js`, 8 cenários). Limites do Lucas travados em `tests/limites.test.js`.
+- [ ] **Dados no horário — conserto de verdade** (decisão do Lucas): as 4 tentativas de madrugada ajudam nos dias de
+  atraso típico (7–10 h), mas a API do GitHub mostrou atrasos de 7 a 22 h em TODOS os robôs, e a comunidade (#201738)
+  relata que mudar o minuto não resolve. Solução conhecida: um agendador externo chamando `workflow_dispatch`
+  (precisa de um token com escopo só de Actions, criado por ele). Alternativa sem token: a rotina local regerar
+  (já faz).
 - [ ] **Funding e open interest** (velo/coinglass) como critério da venda fracionada e do looping — testar fonte no runner antes.
 - [x] [auto] Testes do motor de sugestões — ✅ 03/12/2026: `tests/mesa.test.js` (notas de corte, veto, teto de concentração, euforia veta, looping liberado em acumulação, piso pela liquidez). Sem rede; não fixa números do dia.
 - [x] **Dados no horário** — ✅ 03/12/2026 (pedido do Lucas): causa = o GitHub atrasa o cron (medido 24/11–03/12: as

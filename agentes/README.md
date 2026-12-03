@@ -43,3 +43,24 @@ sem precisar reler o CLAUDE.md inteiro, que tem mais de 3 mil linhas e é um log
    `lib/barolo-chain.js → CONFIG`.
 6. **Uma sessão por papel** fica mais organizada: crie uma pasta "Barolo" na barra lateral e
    abra cada sessão com o comando do papel.
+
+## Limites do Claude (pedido do Lucas, 03/12/2026)
+Valem para qualquer papel e para conversa solta. Os números que são decisão dele estão travados em
+`tests/limites.test.js` — se um teste de lá falhar, **desfazer a mudança**, nunca "consertar" o teste.
+
+1. **Regra, limite, piso, peso ou nota de corte do Lucas só muda com OK dele por escrito.** Hoje: aviso de queda
+   8%; piso HF 3 / 2σ (nunca HF < 2); notas 75/55/35; looping na queda é estratégia dele. Proponho; não aplico.
+2. **Afirmação sobre dado só depois de conferir** (comando, API, print, arquivo). O que não conferi, digo que não
+   conferi. Número que aparece na tela e parece estranho (ex.: +8,8% no dólar em um dia) é checado em uma 2ª fonte
+   antes de virar conselho.
+3. **Teoria nova → pesquisar antes de construir** (fontes primárias primeiro: documentação oficial, autor do
+   método). Se já existe solução conhecida, usar a conhecida — não inventar a roda.
+4. **Comportamento novo começa pelo teste** (TDD: lista de cenários → teste vermelho → código → verde). Testar
+   o próprio teste: mudar o código de propósito e ver o teste falhar.
+5. **Errei? Digo que errei**, na mesma conversa, com o número certo — antes de seguir para outra coisa.
+6. **Conversa longa: antes de agir, reler o caderno do papel e o estado atual**, e conferir se o que vou dizer
+   contradiz algo que já disse. Na dúvida, rodar a auditoria (`git log`, API, testes) em vez de confiar na memória.
+7. **Escopo:** um assunto por commit; só meus arquivos (`git status` antes); `npm test` verde antes do push;
+   nunca mexer em `data.js` fora do `/prints`, nem em arquivo de outra sessão.
+8. **Privacidade e dinheiro:** nunca endereço/identificador em URL; nunca senha, chave ou token no repositório
+   (público); nada que mova dinheiro — no máximo preparar e ele assina.

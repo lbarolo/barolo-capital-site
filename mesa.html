@@ -660,7 +660,18 @@ function renderStrip(L) {
 /* Aviso de queda forte: o que as regras dizem para um dia de queda. Limite combinado com o Lucas
    em 03/12/2026 (8% em 24h). Mudar o número só aqui. */
 var CRASH_PCT = 0.08;
+/* SWITCH DE TESTE (toggle no sentido do Martin Fowler): abrir mesa.html?simular=queda (ou #simular=queda) mostra o aviso com o
+   cenário fixo abaixo, para ver como ele fica sem esperar uma queda de verdade. Só mexe no aviso; preços,
+   posição e sugestões continuam os reais. Sem o parâmetro (ou com outro valor) a página usa o mercado real. */
+var SIM = { queda: [['BTC', -0.15], ['HYPE', -0.14], ['SOL', -0.13], ['ETH', -0.11]] };
+function simMode() {
+  var l = (typeof window !== 'undefined' && window.location) || {}, q = (l.search || '') + (l.hash || '');
+  var m = /[?&#]simular=([a-z]+)/.exec(q);
+  return m && SIM[m[1]] ? m[1] : null;
+}
 function crashDrops() {
+  var sm = simMode();
+  if (sm) return SIM[sm].map(function (x) { return [x[0], x[1]]; });
   var out = [['BTC', chg('bitcoin')], ['ETH', chg('ethereum')], ['SOL', chg('solana')], ['HYPE', S.hype ? S.hype.chg : null]];
   return out.filter(function (x) { return x[1] != null && x[1] <= -CRASH_PCT; }).sort(function (a, b) { return a[1] - b[1]; });
 }
@@ -685,7 +696,9 @@ function renderCrash(L) {
     ['Cabeça', 'Um trade por dia, nada cansado ou em tilt. Queda forte é o dia em que o erro custa mais.']
   ];
   el.hidden = false;
-  el.innerHTML = '<div class="crash-h"><b>Queda forte hoje</b><span>' + dr.map(function (x) { return x[0] + ' ' + pct(x[1], 1, true); }).join(' · ') + ' em 24h</span>' +
+  var sim = simMode();
+  el.innerHTML = (sim ? '<div class="small" style="margin-bottom:8px;"><b>Simulação</b> — cenário de teste, não é o mercado de hoje. <a href="mesa.html">Sair da simulação</a></div>' : '') +
+    '<div class="crash-h"><b>' + (sim ? 'Queda forte (simulação)' : 'Queda forte hoje') + '</b><span>' + dr.map(function (x) { return x[0] + ' ' + pct(x[1], 1, true); }).join(' · ') + ' em 24h</span>' +
     (liq.length ? '<span class="small" style="margin-left:auto;">' + esc(liq.join(' · ')) + '</span>' : '') + '</div>' +
     '<div class="crash-g">' + cards.map(function (c) { return '<div><b>' + c[0] + '</b>' + c[1] + '</div>'; }).join('') + '</div>';
 }
