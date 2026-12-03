@@ -80,6 +80,14 @@ dele**.
 - [x] **Piso do HF calibrado pela liquidez americana** — ✅ ligado em 26/11/2026 (regra acima) — `fetch-mesa.js` gravar `mesa-dados.json → liquidity`
   (WALCL/RRP/TGA/NFCI/DFII10) e a Mesa trocar o piso fixo de `loopCapacity()` pelo piso da faixa. *(esperando o OK
   do Lucas nos números)*
+- [x] **Gráficos com as compras no lugar do TradingView** — 03/12/2026, pedido do Lucas. Velas ETH/BTC/SOL em
+  diário/semanal/mensal com as compras marcadas (seta verde; mouse mostra data, preço e US$) e linha do preço médio
+  das compras. `compras.js` (179 compras — ETH 108, BTC 19, SOL 52: CoinGecko até 09/09, bloco de notas de 2021, data.js depois) +
+  `lib/barolo-buychart.js` (lightweight-charts 4.2.3, Apache 2.0). Velas e vela atual ao vivo pela Binance (REST +
+  websocket); se a Binance falhar, Coinbase (diário agregado + preço a cada 15 s). Testes: `tests/buychart.test.js`.
+  ⚡ **Compra nova = acrescentar UMA linha em `compras.js`** (o `/prints` faz junto com o data.js). Conferência
+  da lista: soma de US$ ≈ `invested` do data.js no BTC (699,73 × 699,57) e no SOL (2.791 × 2.790,56); no ETH a
+  diferença é custo migrado de pool, não compra. Fora da lista: ETH 18/12/2025 (preço/qty não fecham — confirmar).
 - [ ] **Backtest das sugestões de compra** — "Excelente" de compra contra DCA fixo de sexta, em BTC/ETH/SOL desde 2022
   (QUANT.md §4 regra 5: regra nova só com backtest). Resultado vai para QUANT.md §5. *(propor ao Lucas antes de mudar pesos)*
 - [x] **Histórico dos vereditos** — ✅ 26/11/2026: guardado dentro do `mesa-dados.json → verdictHistory` (já publicado,

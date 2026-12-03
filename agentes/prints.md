@@ -56,6 +56,10 @@
     de contagem. Investigar antes de lançar qualquer coisa.
 15. Print de transação: conferir o **endereço inteiro**. Já houve address poisoning duas vezes
     (tokens `US͏DT`/`Ụ᠋5` e "ETH" falso de endereço clonado).
+16. **Compra de ETH, BTC ou SOL → também uma linha em `compras.js`** (desde 03/12/2026): é o que marca a
+    seta no gráfico da Mesa. `{ d, p, q, usd }` com a data, o preço da ordem, a qty BRUTA e o custo, no fim
+    do ativo, em ordem de data. Vale compra com dinheiro novo e rotação; não vale yield, transferência nem
+    ETH que volta de pool. `tests/buychart.test.js` barra preço × qty que não feche com o US$.
 
 ## De onde vem cada número
 | Fonte | O que ler | Para onde vai no `data.js` |

@@ -21,7 +21,7 @@ const FILES = [
   'index.html', 'portfolio_analytics.html', 'pools.html', 'ferramentas.html',
   'relatorio.html', 'emprestimos.html', 'mesa.html',
   'ui-polish.css',
-  'data.js', 'diario.js', 'benchmark-data.js',
+  'data.js', 'diario.js', 'benchmark-data.js', 'compras.js',
   'btc-onchain.json', 'networth-history.json', 'briefing.json', 'mesa-dados.json', 'yields.json',
   'robots.txt', 'CNAME', '.nojekyll',
 ];
