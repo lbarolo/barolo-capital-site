@@ -103,9 +103,12 @@ dele**.
 - [x] **Switch de teste do aviso de queda** — ✅ 03/12/2026: `mesa.html?simular=queda` mostra o aviso com cenário fixo
   (BTC −15, HYPE −14, SOL −13, ETH −11), rotulado "Simulação" e com link para sair; não mexe em preço nem posição.
   Feito em TDD (`tests/mesa-crash.test.js`, 8 cenários). Limites do Lucas travados em `tests/limites.test.js`.
-- [~] **Dados no horário — conserto de verdade** — 03/12/2026: Lucas escolheu o agendador externo. Feito: `dados-diarios.yml`
+- [x] **Dados no horário — conserto de verdade** — 03/12/2026: Lucas escolheu o agendador externo. Feito: `dados-diarios.yml`
   (orquestra onchain → networth → briefing → benchmark → mesa; os 5 perderam o cron próprio e viraram `workflow_call`;
-  reserva com 2 crons e guarda). **Falta:** o Lucas criar o token e o job no cron-job.org. Antes: as 4 tentativas de madrugada ajudam nos dias de
+  reserva com 2 crons e guarda). **Ligado em 03/12/2026:** job "Barolo dados diários" no cron-job.org (conta do Lucas),
+  todo dia 05:00 America/Sao_Paulo, POST na API `dispatches` com token fine-grained só de Actions (expira em até 1 ano —
+  renovar). Test run: HTTP 204 → run 47148679927, os 5 robôs verdes em 1,5 min, 5 commits de dados, Pages republicado.
+  Se o dia amanhecer sem dados: ver o histórico do job no cron-job.org (401/403 = token vencido). Antes: as 4 tentativas de madrugada ajudam nos dias de
   atraso típico (7–10 h), mas a API do GitHub mostrou atrasos de 7 a 22 h em TODOS os robôs, e a comunidade (#201738)
   relata que mudar o minuto não resolve. Solução conhecida: um agendador externo chamando `workflow_dispatch`
   (precisa de um token com escopo só de Actions, criado por ele). Alternativa sem token: a rotina local regerar
