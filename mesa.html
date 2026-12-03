@@ -88,6 +88,17 @@ details.how-to p{margin-top:8px;}
 /* faixa de mercado */
 .strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
 .strip>div{background:var(--surface);padding:14px 16px;}
+/* aviso de queda forte (aparece só quando BTC/ETH/SOL/HYPE caem ≥ CRASH_PCT em 24h) */
+.crash{margin-top:16px;border:1px solid var(--red);border-left-width:6px;border-radius:var(--r);background:color-mix(in srgb,var(--red) 7%,var(--surface));padding:18px 22px;}
+.crash[hidden]{display:none;}
+.crash-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+.crash-h b{font-size:20px;color:var(--red);}
+.crash-h span{font-family:var(--mono);font-size:15px;}
+.crash-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px;}
+.crash-g>div{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.5;}
+.crash-g>div b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+@media(max-width:900px){.crash-g{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:560px){.crash-g{grid-template-columns:1fr;}}
 .strip .v{font-family:var(--mono);font-size:20px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .strip .c{font-family:var(--mono);font-size:12.5px;margin-top:2px;}
 
@@ -336,6 +347,7 @@ details.how-to p{margin-top:8px;}
 
   <!-- faixa de mercado -->
   <div class="strip" id="strip"></div>
+  <div class="crash" id="crash" hidden></div>
 
   <!-- atalhos -->
   <div class="jump">
@@ -644,6 +656,38 @@ function renderStrip(L) {
     var ch = c[2] != null ? '<div class="c ' + cls(c[2]) + '">' + pct(c[2], 2, true) + ' 24h</div>' : '<div class="c" style="color:var(--muted)">' + (c[3] ? esc(c[3]) : '&nbsp;') + '</div>';
     return '<div><div class="lbl">' + c[0] + '</div><div class="v">' + c[1] + '</div>' + ch + '</div>';
   }).join('');
+}
+/* Aviso de queda forte: o que as regras dizem para um dia de queda. Limite combinado com o Lucas
+   em 03/12/2026 (8% em 24h). Mudar o número só aqui. */
+var CRASH_PCT = 0.08;
+function crashDrops() {
+  var out = [['BTC', chg('bitcoin')], ['ETH', chg('ethereum')], ['SOL', chg('solana')], ['HYPE', S.hype ? S.hype.chg : null]];
+  return out.filter(function (x) { return x[1] != null && x[1] <= -CRASH_PCT; }).sort(function (a, b) { return a[1] - b[1]; });
+}
+function renderCrash(L) {
+  var el = $('crash'), dr = crashDrops();
+  if (!dr.length) { el.hidden = true; el.innerHTML = ''; return; }
+  var F = loopFloor(), hfOk = L.hf == null || L.hf >= F.hf, sS = sig(L.liqSol, L.P.SOL, vol('SOL')), kOk = sS == null || sS >= F.sigma;
+  var loop = [
+    L.aDebt > 0 || L.aW > 0 ? (hfOk ? 'AAVE (ETH): pode, em 2 ou 3 parcelas, mantendo o HF ≥ ' + num(F.hf, F.hf % 1 ? 1 : 0) + ' (hoje ' + num(L.hf, 2) + ').'
+      : 'AAVE (ETH): ainda não — HF ' + num(L.hf, 2) + ', abaixo do piso de ' + num(F.hf, 1) + '.') : null,
+    L.kDebt > 0 ? (kOk ? 'Kamino (SOL): pode, em parcelas, mantendo a liquidação ≥ ' + num(F.sigma, 1) + 'σ (hoje ' + num(sS, 2) + 'σ).'
+      : 'Kamino (SOL): ainda não — ' + num(sS, 2) + 'σ, abaixo do piso de ' + num(F.sigma, 1) + 'σ. Primeiro voltar ao piso (seção Colateral).') : null
+  ].filter(Boolean).join(' ');
+  var liq = [];
+  if (L.liqSol) liq.push('SOL liquida em ' + px$(L.liqSol) + ' (' + pct(L.liqSol / L.P.SOL - 1, 0) + ')');
+  if (L.liqEth) liq.push('ETH liquida em ' + px$(L.liqEth) + ' (' + pct(L.liqEth / L.P.ETH - 1, 0) + ')');
+  else if (L.aDebt > 0) liq.push('ETH na AAVE sem liquidação (o USDT cobre a dívida)');
+  var cards = [
+    ['Aporte', 'Se tiver caixa, adiantar o aporte da semana: comprar o medo, com capital próprio. Ver as notas de compra em <a href="#s-acoes">Sugestões</a>.'],
+    ['Looping', esc(loop)],
+    ['Pools', 'Saiu do range? Esperar 24h antes de remontar. Não ampliar posição que está perdendo.'],
+    ['Cabeça', 'Um trade por dia, nada cansado ou em tilt. Queda forte é o dia em que o erro custa mais.']
+  ];
+  el.hidden = false;
+  el.innerHTML = '<div class="crash-h"><b>Queda forte hoje</b><span>' + dr.map(function (x) { return x[0] + ' ' + pct(x[1], 1, true); }).join(' · ') + ' em 24h</span>' +
+    (liq.length ? '<span class="small" style="margin-left:auto;">' + esc(liq.join(' · ')) + '</span>' : '') + '</div>' +
+    '<div class="crash-g">' + cards.map(function (c) { return '<div><b>' + c[0] + '</b>' + c[1] + '</div>'; }).join('') + '</div>';
 }
 function renderRegime() {
   var R = regime(), oc = R.oc, m = R.m;
@@ -1384,7 +1428,7 @@ function renderAgenda(L) {
 /* ─── ciclo de render e dados ────────────────────────────────────────────── */
 function renderAll() {
   var L = live(); S.L = L;
-  [renderStrip, renderRegime, renderGauges, renderTrend, renderLiq, renderActions, renderKpis, renderAlerts, renderColl, renderRadar, renderLab, renderPoolHist, renderQuant, renderAgenda]
+  [renderStrip, renderCrash, renderRegime, renderGauges, renderTrend, renderLiq, renderActions, renderKpis, renderAlerts, renderColl, renderRadar, renderLab, renderPoolHist, renderQuant, renderAgenda]
     .forEach(function (f) { try { f(L); } catch (e) { console.error('[mesa] ' + f.name, e); } });
   var stale = !S.pxAt || (Date.now() - S.pxAt) > 5 * 60e3;
   $('status').innerHTML = '<span class="dot' + (stale ? ' stale' : '') + '"></span>' + (S.pxAt ? 'preços ' + new Date(S.pxAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : 'preços: último salvo') +

@@ -95,6 +95,11 @@ dele**.
 - [x] [auto] **CAGR da tendência do portfólio** — ✅ 02/12/2026: `portTrend()` na Mesa (seção de tendência), regressão de ln do índice TWR mensal; hoje +29% a.a. (IC 19–39%, R² 0,41), 43% abaixo da linha. Item original: — sobre o índice TWR (Dietz mensal da `wealthCurve`, `lib/barolo-core.js`),
   não sobre o patrimônio cru (que sobe com aporte). Mostrar junto das linhas de BTC/ETH/SOL.
 - [x] [auto] **Notificação** — ✅ já está no prompt da tarefa agendada (PushNotification só quando muda faixa / alerta crítico / dado falha).
+- [x] **Aviso de queda forte** — ✅ 03/12/2026 (pedido do Lucas): destaque logo abaixo da faixa do topo quando BTC, ETH,
+  SOL ou HYPE caem ≥ 8% em 24h (`CRASH_PCT` em `mesa.html`, `renderCrash`). Mostra as quedas, onde SOL/ETH liquidam e
+  4 cartões pelas regras dele: aporte (comprar o medo com capital próprio), looping por protocolo (pode/ainda não, pelo
+  piso da liquidez), pools (esperar 24h, não ampliar perdedora) e cabeça (1 trade/dia). Some sozinho abaixo do limite.
+  Limite de 8% é do Lucas — não mudar sem ele.
 - [ ] **Funding e open interest** (velo/coinglass) como critério da venda fracionada e do looping — testar fonte no runner antes.
 - [x] [auto] Testes do motor de sugestões — ✅ 03/12/2026: `tests/mesa.test.js` (notas de corte, veto, teto de concentração, euforia veta, looping liberado em acumulação, piso pela liquidez). Sem rede; não fixa números do dia.
 - [x] **Dados no horário** — ✅ 03/12/2026 (pedido do Lucas): causa = o GitHub atrasa o cron (medido 24/11–03/12: as
