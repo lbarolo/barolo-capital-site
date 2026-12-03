@@ -22,7 +22,8 @@
  *   • As datas do CoinGecko nem sempre são as do dia da compra (regra do Lucas, 09/09/2026) — por isso
  *     algum ponto pode cair fora da vela daquele dia. O valor é o confiável.
  *
- * Compra nova: acrescentar UMA linha no fim do ativo, em ordem de data. tests/buychart.test.js confere. */
+ * Compra nova: NÃO editar à mão — `node scripts/add-compra.js ETH AAAA-MM-DD --p .. --q .. --usd ..` (o /prints faz
+ * sozinho a cada compra). Ele mantém a ordem e recusa repetida/futura/conta que não fecha. tests/buychart.test.js confere. */
 window.BAROLO_BUYS = {
   asOf: '2026-12-03',
   assets: {

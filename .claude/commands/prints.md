@@ -19,8 +19,14 @@ Observação do Lucas para esta execução: $ARGUMENTS
 - Siga o "Passo a passo" do caderno. AAVE pelo MCP da Aave (valores exatos), confrontando os
   principals. Qualquer dúvida sobre "é aporte ou rotação?" / "é yield ou depósito?": **pergunte**,
   não suponha.
+- **Toda compra de ETH, BTC ou SOL vai também para os gráficos da Mesa**, no mesmo review, sem o
+  Lucas precisar pedir (combinado em 03/12/2026). Vale compra com dinheiro novo e rotação; não vale
+  venda, transferência, yield nem ETH que volta de pool. Uma linha por ordem, com a qty BRUTA:
+  `node scripts/add-compra.js ETH 2026-12-04 --p 1620.50 --q 0.0617 --usd 100 --nota "aporte de sexta"`
+  (dois dos três valores bastam). O script recusa data futura, compra repetida e preço × qty que não
+  fecha com o US$ — se recusar, confira o print antes de forçar qualquer coisa.
 - Você é o único escritor enquanto roda. Mexa só em `data.js` (e, se houver extrato de CEX, na aba
-  Fiscal de `ferramentas.html`). Se notar bug em outra coisa, anote em `agentes/bugs.md` →
+  Fiscal de `ferramentas.html`), mais `compras.js` pelo `add-compra.js`. Se notar bug em outra coisa, anote em `agentes/bugs.md` →
   "Achados em aberto" em vez de corrigir.
 
 ## No fim
@@ -29,5 +35,6 @@ Observação do Lucas para esta execução: $ARGUMENTS
    CoinGecko.
 3. Atualize `agentes/prints.md`: sobrescreva "Estado atual" (inclusive os **juros da AAVE** deste
    review, que são a base do próximo) e acrescente 1 linha no topo do "Histórico".
-4. `git status` → commit **só** de `data.js`, `agentes/prints.md` (e `ferramentas.html` se mexeu),
+4. `git status` → commit **só** de `data.js`, `agentes/prints.md`, `compras.js` (se houve compra)
+   (e `ferramentas.html` se mexeu),
    `git pull --rebase --autostash origin main`, `git push origin main`.

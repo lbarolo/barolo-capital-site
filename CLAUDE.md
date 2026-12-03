@@ -26,7 +26,7 @@ Todas as páginas são **HTML estático puro** (sem framework, sem build step). 
 
 > 🧭 **`mesa.html` — Mesa DeFi (desde 25/11/2026)** — painel de operação ao vivo pedido pelo Lucas: regime
 > do mercado + playbook, alertas pelas regras dele (framework de alavancagem, 3σ, aporte de sexta, borrow > 5%,
-> concentração, VaR, CoinGecko), colateral com teste de estresse, radar de APY, laboratório de pools e gráficos de ETH/BTC/SOL com as compras marcadas (desde 03/12/2026 no lugar do TradingView: `compras.js` + `lib/barolo-buychart.js`; compra nova = uma linha no `compras.js`).
+> concentração, VaR, CoinGecko), colateral com teste de estresse, radar de APY, laboratório de pools e gráficos de ETH/BTC/SOL com as compras marcadas (desde 03/12/2026 no lugar do TradingView: `compras.js` + `lib/barolo-buychart.js`; compra nova entra pelo `scripts/add-compra.js`, que o `/prints` roda sozinho a cada compra).
 > Dados: `mesa-dados.json` + `yields.json` gerados por `scripts/fetch-mesa.js` (Action `mesa.yml`, sem secrets; desde 03/12/2026 os 5 robôs de dados rodam pelo `dados-diarios.yml`, disparado por agendador externo — o cron do GitHub atrasava 7–22 h);
 > preços/AAVE/Kamino ao vivo no navegador. Alerta ou regra nova → `buildAlerts()` na própria página.
 

@@ -56,10 +56,15 @@
     de contagem. Investigar antes de lançar qualquer coisa.
 15. Print de transação: conferir o **endereço inteiro**. Já houve address poisoning duas vezes
     (tokens `US͏DT`/`Ụ᠋5` e "ETH" falso de endereço clonado).
-16. **Compra de ETH, BTC ou SOL → também uma linha em `compras.js`** (desde 03/12/2026): é o que marca a
-    seta no gráfico da Mesa. `{ d, p, q, usd }` com a data, o preço da ordem, a qty BRUTA e o custo, no fim
-    do ativo, em ordem de data. Vale compra com dinheiro novo e rotação; não vale yield, transferência nem
-    ETH que volta de pool. `tests/buychart.test.js` barra preço × qty que não feche com o US$.
+16. **Compra de ETH, BTC ou SOL → também nos gráficos da Mesa, sempre, sem ele pedir** (combinado em
+    03/12/2026: *"toda compra que eu fizer, vou jogar lá na conversa dos aportes e ele vai computar e ir
+    direto pra esses gráficos também"*). Lançar com o script, uma linha por ordem:
+    `node scripts/add-compra.js <ETH|BTC|SOL> AAAA-MM-DD --p <preço> --q <qty BRUTA> --usd <custo> [--nota "..."]`
+    (dois dos três valores bastam; ele calcula o terceiro, põe em ordem de data e acerta o `asOf`).
+    Vale compra com dinheiro novo e rotação; não vale venda, yield, transferência nem ETH que volta de
+    pool. O script **recusa** data futura, a mesma compra duas vezes e preço × qty que não fecha com o
+    US$ (> 2%) — foi assim que apareceu a vírgula deslocada de 18/12/2025. Recusou? Conferir o print,
+    nunca contornar. `tests/buychart.test.js` e `tests/add-compra.test.js` protegem o arquivo.
 
 ## De onde vem cada número
 | Fonte | O que ler | Para onde vai no `data.js` |
@@ -80,6 +85,7 @@ APY no `data.js` é **decimal** (5,63% → `0.0563`).
 3. AAVE pelo MCP (exato) e confrontar os principals com `data.js → principals.aave`.
 4. Atualizar o `data.js`: `asOf`, `defi.*`, qty dos holdings pelas regras 3–4, comentário curto
    ao lado de cada linha alterada (`antes->depois (DD/MM): motivo`).
+   Houve compra de ETH/BTC/SOL? `node scripts/add-compra.js ...` para cada ordem (regra 16).
 5. Validar:
    - `npm test` (os invariantes do `data.js` estão em `tests/data.test.js`)
    - `node scripts/yield-to-mirror.js` → quanto está pendente no CoinGecko
@@ -89,7 +95,7 @@ APY no `data.js` é **decimal** (5,63% → `0.0563`).
 6. Relatório para o Lucas (curto): patrimônio líquido (e variação vs último review), HF AAVE,
    LTV Kamino, preço de liquidação do SOL, carry/mês, taxas de borrow, yield pendente acumulado,
    alertas.
-7. Commit só de `data.js` + `agentes/prints.md`: `data: review semanal DD/MM/AAAA (...)`,
+7. Commit só de `data.js` + `agentes/prints.md` (+ `compras.js` se houve compra): `data: review semanal DD/MM/AAAA (...)`,
    `pull --rebase`, `push origin main`. Se der conflito em `emprestimos.html`:
    `git checkout --ours emprestimos.html && node scripts/refresh-emprestimos-data.js`.
 8. Atualizar "Estado atual" e "Histórico" abaixo.
