@@ -82,12 +82,12 @@ dele**.
   do Lucas nos números)*
 - [x] **Gráficos com as compras no lugar do TradingView** — 03/12/2026, pedido do Lucas. Velas ETH/BTC/SOL em
   diário/semanal/mensal com as compras marcadas (seta verde; mouse mostra data, preço e US$) e linha do preço médio
-  das compras. `compras.js` (179 compras — ETH 108, BTC 19, SOL 52: CoinGecko até 09/09, bloco de notas de 2021, data.js depois) +
+  das compras. `compras.js` (180 compras — ETH 109, BTC 19, SOL 52: CoinGecko até 09/09, bloco de notas de 2021, data.js depois) +
   `lib/barolo-buychart.js` (lightweight-charts 4.2.3, Apache 2.0). Velas e vela atual ao vivo pela Binance (REST +
   websocket); se a Binance falhar, Coinbase (diário agregado + preço a cada 15 s). Testes: `tests/buychart.test.js`.
   ⚡ **Compra nova = acrescentar UMA linha em `compras.js`** (o `/prints` faz junto com o data.js). Conferência
   da lista: soma de US$ ≈ `invested` do data.js no BTC (699,73 × 699,57) e no SOL (2.791 × 2.790,56); no ETH a
-  diferença é custo migrado de pool, não compra. Fora da lista: ETH 18/12/2025 (preço/qty não fecham — confirmar).
+  diferença é custo migrado de pool, não compra. ETH 16/05/2022 e 18/12/2025 entram como estão no CoinGecko (decisão do Lucas, 03/12/2026), mesmo com o preço fora do ETH do dia; puxam o médio do ETH de ~US$ 2.006 para ~US$ 1.950.
 - [ ] **Backtest das sugestões de compra** — "Excelente" de compra contra DCA fixo de sexta, em BTC/ETH/SOL desde 2022
   (QUANT.md §4 regra 5: regra nova só com backtest). Resultado vai para QUANT.md §5. *(propor ao Lucas antes de mudar pesos)*
 - [x] **Histórico dos vereditos** — ✅ 26/11/2026: guardado dentro do `mesa-dados.json → verdictHistory` (já publicado,

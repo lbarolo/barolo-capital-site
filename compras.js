@@ -12,10 +12,12 @@
  * yield/juro; ETH recebido de volta de pool (10/11/2026) — não foi compra a um preço.
  *
  * AJUSTES (registrados para não "corrigir de volta"):
- *   • ETH 16/05/2022: o CoinGecko tem 0,101 ETH @ US$ 207,92 (qty digitada 10x a mais); vale o bloco de
- *     notas — 0,0101 @ US$ 2.048,50 = US$ 20,68.
- *   • ETH 18/12/2025 FORA: 0,00034 ETH @ US$ 27.805,03 = US$ 9,45 no CoinGecko — preço e qty não fecham
- *     com o ETH do dia (~US$ 2.900). Sem fonte para corrigir; volta quando ele confirmar a qty.
+ *   • ETH 16/05/2022 e 18/12/2025 entram COMO ESTÃO NO COINGECKO, por decisão do Lucas (03/12/2026):
+ *     "pode usar do coingecko ... pode ser que eu tenha anotado a data errada". Os dois preços não batem
+ *     com o ETH do dia (US$ 207,92 com o ETH perto de 2.050; US$ 27.805 com o ETH perto de 2.900 — esse
+ *     valor bate com o BTC de 2023). A seta fica embaixo da vela, então não distorce o gráfico; o efeito
+ *     é no preço médio (≈ US$ 59 a menos por causa de 16/05). O bloco de notas registra 16/05/2022 como
+ *     0,0101 @ US$ 2.048,50 = US$ 20,68, caso ele queira trocar.
  *   • As datas do CoinGecko nem sempre são as do dia da compra (regra do Lucas, 09/09/2026) — por isso
  *     algum ponto pode cair fora da vela daquele dia. O valor é o confiável.
  *
@@ -43,7 +45,7 @@ window.BAROLO_BUYS = {
       { d: '2022-05-05', p: 2777.78, q: 0.0108, usd: 30.00 },
       { d: '2022-05-05', p: 2711.86, q: 0.0059, usd: 16.00 },
       { d: '2022-05-09', p: 2307.69, q: 0.0416, usd: 96.00 },
-      { d: '2022-05-16', p: 2048.50, q: 0.0101, usd: 20.68 },
+      { d: '2022-05-16', p: 207.92, q: 0.101, usd: 21.00 },   // como esta no CoinGecko (decisao do Lucas, 03/12/2026)
       { d: '2022-06-13', p: 1218.75, q: 0.032, usd: 39.00 },
       { d: '2022-07-31', p: 1607.14, q: 0.0224, usd: 36.00 },
       { d: '2022-07-31', p: 1780.00, q: 0.02245678, usd: 39.97 },
@@ -100,6 +102,7 @@ window.BAROLO_BUYS = {
       { d: '2025-05-09', p: 1801.16, q: 0.0193, usd: 34.76 },
       { d: '2025-05-31', p: 2522.18, q: 0.0594, usd: 149.82 },
       { d: '2025-06-13', p: 2564.00, q: 0.043, usd: 110.25 },
+      { d: '2025-12-18', p: 27805.03, q: 0.00034, usd: 9.45 },   // como esta no CoinGecko; a data pode estar errada (Lucas, 03/12/2026)
       { d: '2026-01-20', p: 2945.66, q: 0.006214, usd: 18.30 },
       { d: '2026-01-21', p: 2945.00, q: 0.00620778, usd: 18.28 },
       { d: '2026-01-30', p: 2740.35, q: 0.0057, usd: 15.62 },
