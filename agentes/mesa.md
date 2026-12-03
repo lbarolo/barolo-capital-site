@@ -87,7 +87,7 @@ dele**.
   websocket); se a Binance falhar, Coinbase (diário agregado + preço a cada 15 s). Testes: `tests/buychart.test.js`.
   ⚡ **Compra nova = acrescentar UMA linha em `compras.js`** (o `/prints` faz junto com o data.js). Conferência
   da lista: soma de US$ ≈ `invested` do data.js no BTC (699,73 × 699,57) e no SOL (2.791 × 2.790,56); no ETH a
-  diferença é custo migrado de pool, não compra. ETH 16/05/2022 e 18/12/2025 entram como estão no CoinGecko (decisão do Lucas, 03/12/2026), mesmo com o preço fora do ETH do dia; puxam o médio do ETH de ~US$ 2.006 para ~US$ 1.950.
+  diferença é custo migrado de pool, não compra. ETH 16/05/2022 entra como está no CoinGecko (decisão do Lucas, 03/12/2026), mesmo com o preço fora do ETH do dia; ETH 18/12/2025 corrigido para 0,0034 @ US$ 2.780,50 (vírgula deslocada no CoinGecko). Médio do ETH ~US$ 1.948.
 - [ ] **Backtest das sugestões de compra** — "Excelente" de compra contra DCA fixo de sexta, em BTC/ETH/SOL desde 2022
   (QUANT.md §4 regra 5: regra nova só com backtest). Resultado vai para QUANT.md §5. *(propor ao Lucas antes de mudar pesos)*
 - [x] **Histórico dos vereditos** — ✅ 26/11/2026: guardado dentro do `mesa-dados.json → verdictHistory` (já publicado,
