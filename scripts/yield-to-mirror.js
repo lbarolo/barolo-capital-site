@@ -131,6 +131,9 @@ for (const h of all) {
 
   // BTC precisa de 8 casas: com 6, uma compra de 0,00058635 sai como "0.000586".
   const dec = v => { const a = Math.abs(v); return a >= 100 ? 2 : a >= 1 ? 3 : a >= 0.01 ? 6 : 8; };
+  // Numa COMPRA a qty tem que sair inteira — e ela que ele digita no CoinGecko. Arredondar
+  // 1,690274 para "1.690" faria ele lancar 0,000274 SOL a menos. 8 casas, sem zeros sobrando.
+  const qtyFull = v => v.toFixed(8).replace(/0+$/, '').replace(/\.$/, '');
 
   console.log('\n═══ A LANCAR NO COINGECKO ═══');
   console.log(`base do data.js: ${B.asOf}\n`);
@@ -142,9 +145,9 @@ for (const h of all) {
   if (compras.length) {
     console.log('  COMPRAS — lancar COM o custo pago (nao e transferencia de entrada):');
     for (const p of compras) {
-      console.log(`     ${p.ticker.padEnd(5)} +${p.buyQtyCg.toFixed(dec(p.buyQtyCg))}  por US$ ${p.buyUsd.toFixed(2)}` +
+      console.log(`     ${p.ticker.padEnd(5)} +${qtyFull(p.buyQtyCg)}  por US$ ${p.buyUsd.toFixed(2)}` +
         (p.buyDates.length ? `   (${p.buyDates.join(', ')})` : '') +
-        (p.buyQtyCg !== p.buyQty ? `\n           (qty BRUTA da ordem — o site guarda ${p.buyQty.toFixed(dec(p.buyQty))} liquido)` : ''));
+        (p.buyQtyCg !== p.buyQty ? `\n           (qty BRUTA da ordem — o site guarda ${qtyFull(p.buyQty)} liquido)` : ''));
     }
     console.log('');
   }

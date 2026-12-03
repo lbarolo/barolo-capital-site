@@ -2370,6 +2370,9 @@ function buildCgMirrorCard(){
 
   // BTC precisa de 8 casas: com 6, uma compra de 0,00058635 sai como "0.000586".
   var dec = function(v){ var a = Math.abs(v); return a >= 100 ? 2 : a >= 1 ? 3 : a >= 0.01 ? 6 : 8; };
+  // Numa COMPRA a qty tem que sair inteira — é ela que ele digita no CoinGecko. Arredondar
+  // 1,690274 para "1.690" faria ele lançar 0,000274 SOL a menos. 8 casas, sem zeros sobrando.
+  var qtyFull = function(v){ return v.toFixed(8).replace(/0+$/, '').replace(/\.$/, ''); };
   var linha = function(tk, sign, qty, resto){
    return '<div><span style="display:inline-block;min-width:52px;color:var(--text);">' + tk + '</span>' +
     '<span class="' + (sign === '+' ? 'pos' : 'neg') + '">' + sign + qty + '</span>' +
@@ -2384,7 +2387,7 @@ function buildCgMirrorCard(){
   if (compras.length) {
    html += titulo('Compras \u2014 com o custo pago', false);
    html += compras.map(function(c){
-    return linha(c.t, '+', c.qty.toFixed(dec(c.qty)),
+    return linha(c.t, '+', qtyFull(c.qty),
      ' &nbsp;\u00b7&nbsp; por ' + fmtCurrency(c.usd, 2) +
      (c.erro ? ' &nbsp;\u00b7&nbsp; <span style="color:var(--red);">confere o cgMirror</span>' : ''));
    }).join('');
