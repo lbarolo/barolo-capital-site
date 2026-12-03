@@ -1,0 +1,74 @@
+name: Dados diários (disparo externo)
+
+# Roda os 5 robôs de dados em ordem: onchain → networth → briefing → benchmark → mesa.
+#
+# POR QUÊ (03/12/2026): o cron do próprio GitHub atrasou 7 a 22 HORAS todos os dias entre 18/11 e 03/12
+# (medido na API de runs), e mudar o minuto não resolve (community #201738). A saída conhecida é um
+# agendador EXTERNO (cron-job.org) chamar a API de workflow_dispatch na hora certa — esse disparo não
+# entra na fila do cron. O token do disparo é do Lucas, fica só no cron-job.org, com permissão apenas de
+# "Actions: read and write" neste repositório. Nada de token aqui.
+#
+#   POST https://api.github.com/repos/lbarolo/barolo-capital-site/actions/workflows/dados-diarios.yml/dispatches
+#   Headers: Authorization: Bearer <token> · Accept: application/vnd.github+json · X-GitHub-Api-Version: 2022-11-28
+#   Body:    {"ref":"main"}          → resposta 204 = disparou
+#
+# Reserva: se o agendador externo falhar, os crons abaixo rodam (atrasados, como todo cron do GitHub) e só
+# trabalham se o dia ainda não foi atualizado. Um robô que falha não impede os seguintes.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 4 * * *'    # reserva ~01:20 BRT
+    - cron: '20 10 * * *'   # reserva ~07:20 BRT
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados-diarios
+  cancel-in-progress: false
+
+jobs:
+  guarda:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.g.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: g
+        run: |
+          HOJE=$(date -u +%F)
+          ULT=$(node -e "const h=require('./networth-history.json').history;console.log(h.length?h[h.length-1].date:'')")
+          echo "último snapshot: $ULT · hoje (UTC): $HOJE"
+          if [ "${{ github.event_name == 'schedule' }}" = "true" ] && [ "$ULT" = "$HOJE" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Dia já atualizado — reserva não precisa rodar."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  onchain:
+    needs: [guarda]
+    if: ${{ !cancelled() && needs.guarda.outputs.skip != 'true' }}
+    uses: ./.github/workflows/onchain.yml
+    secrets: inherit
+
+  networth:
+    needs: [guarda, onchain]
+    if: ${{ !cancelled() && needs.guarda.outputs.skip != 'true' }}
+    uses: ./.github/workflows/networth.yml
+
+  briefing:
+    needs: [guarda, networth]
+    if: ${{ !cancelled() && needs.guarda.outputs.skip != 'true' }}
+    uses: ./.github/workflows/briefing.yml
+    secrets: inherit
+
+  benchmark:
+    needs: [guarda, briefing]
+    if: ${{ !cancelled() && needs.guarda.outputs.skip != 'true' }}
+    uses: ./.github/workflows/benchmark.yml
+
+  mesa:
+    needs: [guarda, benchmark]
+    if: ${{ !cancelled() && needs.guarda.outputs.skip != 'true' }}
+    uses: ./.github/workflows/mesa.yml

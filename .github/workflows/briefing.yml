@@ -15,8 +15,7 @@ name: Briefing diário de mercado
 # de texto. Custo estimado com Haiku: < $1/mês.
 
 on:
-  schedule:
-    - cron: '50 9 * * *'   # ~06:50 BRT — após onchain (09:20) e networth (09:40)
+  workflow_call:          # chamado pelo dados-diarios.yml (disparo externo, 03/12/2026) — sem cron próprio
   workflow_dispatch:        # permite rodar manualmente pela aba Actions
 
 permissions:

@@ -27,7 +27,7 @@ Todas as páginas são **HTML estático puro** (sem framework, sem build step). 
 > 🧭 **`mesa.html` — Mesa DeFi (desde 25/11/2026)** — painel de operação ao vivo pedido pelo Lucas: regime
 > do mercado + playbook, alertas pelas regras dele (framework de alavancagem, 3σ, aporte de sexta, borrow > 5%,
 > concentração, VaR, CoinGecko), colateral com teste de estresse, radar de APY, laboratório de pools e TradingView.
-> Dados: `mesa-dados.json` + `yields.json` gerados por `scripts/fetch-mesa.js` (Action `mesa.yml`, ~07:20 BRT, sem secrets);
+> Dados: `mesa-dados.json` + `yields.json` gerados por `scripts/fetch-mesa.js` (Action `mesa.yml`, sem secrets; desde 03/12/2026 os 5 robôs de dados rodam pelo `dados-diarios.yml`, disparado por agendador externo — o cron do GitHub atrasava 7–22 h);
 > preços/AAVE/Kamino ao vivo no navegador. Alerta ou regra nova → `buildAlerts()` na própria página.
 
 > 🔎 **`FONTES-PESQUISA.md`** (raiz, desde 07/10/2026) — catálogo de 40 ferramentas gratuitas de

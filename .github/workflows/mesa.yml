@@ -5,17 +5,11 @@ name: Dados da Mesa DeFi (mesa-dados.json + yields.json)
 # chatas). Sem secrets — Coinbase, FRED e yields.llama.fi são públicos e respondem no runner.
 # Preços, AAVE e Kamino a página busca sozinha, ao vivo, no navegador.
 
-# HORÁRIOS (03/12/2026): o GitHub atrasa o cron agendado — medido de 24/11 a 03/12, as Actions de
-# dados rodaram entre 2,5 e 22 HORAS depois do horário marcado. Com um horário só, os dados quase
-# nunca chegavam antes da rotina das 08:10 BRT. Agora são 4 tentativas espalhadas pela madrugada;
-# a primeira que rodar atualiza, e as seguintes só regravam se o arquivo tiver mais de 5h (passo
-# "Já atualizado?"), para não encher o histórico de commits. Disparo manual sempre regrava.
+# HORÁRIO (03/12/2026): não tem mais cron próprio. Roda chamado pelo dados-diarios.yml, que um agendador
+# externo dispara na hora certa (o cron do GitHub atrasava 7 a 22 h). O passo "Já atualizado?" só pula
+# quando a chamada veio do cron de reserva do orquestrador e o arquivo tem menos de 5 h.
 on:
-  schedule:
-    - cron: '20 1 * * *'    # ~22:20 BRT da véspera
-    - cron: '20 4 * * *'    # ~01:20 BRT
-    - cron: '20 7 * * *'    # ~04:20 BRT
-    - cron: '20 10 * * *'   # ~07:20 BRT (horário original)
+  workflow_call:          # chamado pelo dados-diarios.yml (disparo externo, 03/12/2026) — sem cron próprio
   workflow_dispatch:
 
 permissions:

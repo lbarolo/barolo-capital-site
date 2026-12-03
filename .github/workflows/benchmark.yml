@@ -6,8 +6,7 @@ name: Atualizar benchmark de aporte equivalente (benchmark-data.js)
 # parcial) atualizado; o mês fecha e vira definitivo sozinho com o tempo.
 
 on:
-  schedule:
-    - cron: '0 10 * * *'   # ~07:00 BRT diariamente (depois do onchain/networth das 09:20/09:40 UTC)
+  workflow_call:          # chamado pelo dados-diarios.yml (disparo externo, 03/12/2026) — sem cron próprio
   workflow_dispatch:        # permite rodar manualmente pela aba Actions
   # Roda também quando o próprio script/workflow muda. ⚠️ Isto existe porque o
   # botão "Re-run" do GitHub replaya o COMMIT ORIGINAL do run — então re-rodar um

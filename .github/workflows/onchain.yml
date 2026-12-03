@@ -6,8 +6,7 @@ name: Atualizar dados on-chain (aba Ciclo · ferramentas.html)
 #   Name: RB_TOKEN   Value: <seu token da researchbitcoin.net>
 
 on:
-  schedule:
-    - cron: '20 9 * * *'   # ~06:20 BRT diariamente
+  workflow_call:          # chamado pelo dados-diarios.yml (disparo externo, 03/12/2026) — sem cron próprio
   workflow_dispatch:        # permite rodar manualmente pela aba Actions
 
 permissions:

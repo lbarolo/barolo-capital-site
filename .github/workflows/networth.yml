@@ -4,8 +4,7 @@ name: Snapshot diário do patrimônio (networth-history.json)
 # e commita 1 ponto/dia em networth-history.json. Sem secrets — APIs públicas.
 
 on:
-  schedule:
-    - cron: '40 9 * * *'   # ~06:40 BRT diariamente (após o onchain das 09:20 UTC)
+  workflow_call:          # chamado pelo dados-diarios.yml (disparo externo, 03/12/2026) — sem cron próprio
   workflow_dispatch:        # permite rodar manualmente pela aba Actions
 
 permissions:

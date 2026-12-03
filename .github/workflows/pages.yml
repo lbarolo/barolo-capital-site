@@ -20,6 +20,7 @@ on:
       - "Atualizar dados on-chain (aba Ciclo · ferramentas.html)"
       - "Sincroniza data.js embutido no emprestimos.html"
       - "Dados da Mesa DeFi (mesa-dados.json + yields.json)"
+      - "Dados diários (disparo externo)"
     types: [completed]
     branches: [main]
   workflow_dispatch:

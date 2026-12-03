@@ -7,7 +7,8 @@
  *   3. Notas de corte das sugestões: 75 / 55 / 35 (25/11/2026).
  *   4. Nenhum arquivo servido com "quant" no nome — bloqueador de anúncio derruba (26/11/2026).
  *   5. Nenhum endereço de carteira em URL na Mesa (política de privacidade, regra inegociável).
- *   6. mesa.yml: dá para rodar na mão, não marca no minuto 0 e só pula regravação quando é agendado. */
+ *   6. mesa.yml: dá para rodar na mão e só pula regravação quando a rodada é agendada (o horário agora é do
+ *      dados-diarios.yml — ver tests/workflows.test.js). */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
@@ -45,11 +46,8 @@ test('5. nenhum endereço de carteira em URL da Mesa', () => {
   assert.deepStrictEqual(bad, []);
 });
 
-test('6. mesa.yml: manual, fora do minuto 0, guarda só no agendado', () => {
+test('6. mesa.yml: manual e guarda só no agendado', () => {
   const y = fs.readFileSync(path.join(ROOT, '.github/workflows/mesa.yml'), 'utf8');
   assert.match(y, /workflow_dispatch:/);
-  const crons = [...y.matchAll(/cron:\s*'(\d+) /g)].map(m => +m[1]);
-  assert.ok(crons.length >= 1);
-  assert.ok(crons.every(m => m !== 0), 'o GitHub recomenda evitar o início da hora');
   assert.match(y, /github\.event_name \}\}" = "schedule"/);
 });
