@@ -1,23 +1,19 @@
 {
- "updated": "2026-12-03T16:17:36.148Z",
- "date": "2026-12-03",
+ "updated": "2026-12-04T08:01:38.947Z",
+ "date": "2026-12-04",
  "source": "preço: coinbase/coinpaprika/coingecko · alternative.me · Bitcoin Lab (via btc-onchain.json) · RSS · narrativa por Claude Haiku",
  "market": {
   "btc": {
-   "price": 54494,
-   "d24": -8.64,
-   "d7": -10.15,
-   "d30": -29.43,
+   "price": 50506,
+   "d24": -9.95,
+   "d7": -18.2,
+   "d30": -35.29,
    "ath": 126080,
-   "athPct": -56.8,
+   "athPct": -59.9,
    "athDate": "2025-10-06",
-   "mcap": 1095392736366,
-   "vol": 92419010288,
+   "mcap": 1016176107217,
+   "vol": 113187801725,
    "spark": [
-    60562.8,
-    60662.34,
-    60510.4,
-    61355.38,
     61616.53,
     61597.09,
     60099.29,
@@ -56,24 +52,24 @@
     59309.49,
     56088.33,
     52440.56,
-    52766.18
+    54528.03,
+    51338.81,
+    52885.58,
+    51990.4,
+    51380.26
    ]
   },
   "eth": {
-   "price": 1617.44,
-   "d24": -3.01,
-   "d7": -5.27,
-   "d30": -29.62,
+   "price": 1544.11,
+   "d24": -1.88,
+   "d7": -10.99,
+   "d30": -32.79,
    "ath": 4946.05,
-   "athPct": -67.3,
+   "athPct": -68.8,
    "athDate": "2025-08-24",
-   "mcap": 197558841305,
-   "vol": 26326548519,
+   "mcap": 188808596240,
+   "vol": 32613252274,
    "spark": [
-    1690.96,
-    1702.92,
-    1687.92,
-    1726.63,
     1733.36,
     1722.18,
     1671.93,
@@ -112,24 +108,24 @@
     1661.69,
     1575.19,
     1519.7,
-    1569.04
+    1608.01,
+    1568.84,
+    1614.5,
+    1587.9,
+    1551.58
    ]
   },
   "sol": {
-   "price": 68.68,
-   "d24": -4.91,
-   "d7": -4.35,
-   "d30": -27.18,
+   "price": 66.89,
+   "d24": 0.01,
+   "d7": -8.35,
+   "d30": -28.02,
    "ath": 293.31,
-   "athPct": -76.6,
+   "athPct": -77.2,
    "athDate": "2025-01-19",
-   "mcap": 40667016047,
-   "vol": 7383117995,
+   "mcap": 39663832082,
+   "vol": 8775943533,
    "spark": [
-    70.99,
-    71.23,
-    70.97,
-    72.66,
     73.26,
     73.09,
     72.1,
@@ -168,25 +164,29 @@
     71.19,
     66.96,
     64.11,
-    66.23
+    67.96,
+    66.48,
+    68.79,
+    68.06,
+    67.52
    ]
   },
-  "stableMcap": 241665284468
+  "stableMcap": 240678364783
  },
  "fng": {
-  "value": 13,
+  "value": 6,
   "label": "Extreme Fear",
-  "prev": 12
+  "prev": 13
  },
  "broad": {
-  "btcDom": 56,
-  "ethDom": 10.1,
-  "altDom": 33.9,
-  "totalMcap": 1958037279776.4485,
-  "totalVol": 197202182736.4954,
-  "mcapChange24h": -8.55,
-  "ethBtc": 0.02968,
-  "stableMcap": 241665284468
+  "btcDom": 54.8,
+  "ethDom": 10.2,
+  "altDom": 35,
+  "totalMcap": 1854044373706.934,
+  "totalVol": 217338349785.62524,
+  "mcapChange24h": -10.06,
+  "ethBtc": 0.03057,
+  "stableMcap": 240678364783
  },
  "onchain": {
   "t": "2026-12-02",
@@ -235,49 +235,217 @@
   ]
  },
  "portfolio": {
-  "netWorth": 6631.91,
-  "gross": 7641.83,
+  "netWorth": 6298.39,
+  "gross": 7308.31,
   "stables": 0.25,
   "lp": 0,
   "debt": 1010.16,
   "invested": 10537.71,
-  "roi": -37.1,
-  "move24": -307.28,
-  "move24Pct": -4.43,
+  "roi": -40.2,
+  "move24": -122.71,
+  "move24Pct": -1.91,
   "aave": {
    "hf": null,
-   "collateral": 4889.88,
+   "collateral": 4662.57,
    "debt": 0,
    "ltv": 0,
    "liqEth": null,
    "dropToLiq": null
   },
   "kamino": {
-   "ltv": 29.7,
+   "ltv": 30.5,
    "liqLtv": 80,
-   "collateral": 1884.58,
+   "collateral": 1832.2,
    "debt": 559.55,
    "liqSol": 24.89,
-   "dropToLiq": 63.8
+   "dropToLiq": 62.8
   },
   "carry": {
    "monthlyInterest": 2.68,
-   "monthlySupply": 10.89
+   "monthlySupply": 10.49
   },
   "dataAsOf": "2026-12-03"
  },
  "news": [
   {
    "source": "The Block",
+   "title": "Metaplanet opens door to sell 15% of bitcoin holdings, scraps year-end 100,000 BTC target",
+   "url": "https://www.theblock.co/news/markets/2026-12-04-metaplanet-to-sell-15-of-bitcoin-450130",
+   "ts": 1796369125000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Ethereum’s next post-quantum test puts 65,536 validators on the clock",
+   "url": "<![CDATA[https://cointelegraph.com/news/ethereums-next-post-quantum-test-validators-clock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796368675000
+  },
+  {
+   "source": "The Block",
+   "title": "JPMorgan sees bitcoin short covering, crypto leaders address post-quantum fears, and more",
+   "url": "https://www.theblock.co/newsletters/the-daily/2026-12-04-jpmorgan-bitcoin-short-covering-crypto-leaders-address-post-quantum-fears-more-news-449758",
+   "ts": 1796364000000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Here’s what happened in crypto today",
+   "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796364000000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Satoshi-era Bitcoin awakenings hit 2.9K BTC amid ‘cryptographic war mode’",
+   "url": "<![CDATA[https://cointelegraph.com/news/satoshi-era-bitcoin-awakenings-hit-23k-btc-cryptographic-war-mode?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796359979000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Trump signs law making data centers pay their own grid costs",
+   "url": "<![CDATA[https://cointelegraph.com/news/trump-signs-law-making-data-centers-pay-their-own-grid-costs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796344639000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
+   "url": "<![CDATA[https://cointelegraph.com/magazine/metaplanet-expands-to-us-and-plunges-15-nvidias-chinese-chips-asia-express?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796336833000
+  },
+  {
+   "source": "The Block",
+   "title": "Mark Cuban says ‘BTC and most of crypto have lost their way,’ calls smart contracts a bust",
+   "url": "https://www.theblock.co/news/markets/2026-12-03-mark-cuban-says-bitcoin-crypto-lost-their-way-449720",
+   "ts": 1796336024000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Upbit parent co-founder tenders resignation over regulatory hurdles",
+   "url": "<![CDATA[https://cointelegraph.com/news/upbit-parent-cofounder-tenders-resignation-regulatory-hurdles?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796335802000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Your Coins Are Fine? OpenAI and Anthropic Haven’t Broken RSA Encryption: Report",
+   "url": "https://decrypt.co/384540/your-coins-are-fine-openai-anthropic-havent-broken-encryption",
+   "ts": 1796335563000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "STRK jumps over 40% as Starknet unveils quantum-resistant L1 plans, adds Nikita Bier",
+   "url": "<![CDATA[https://cointelegraph.com/news/strk-jumps-starknet-quantum-resistant-l1-nikita-bier?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796335104000
+  },
+  {
+   "source": "Decrypt",
+   "title": "'Code Red': Coinbase CEO Orders Employees to Accelerate Post-Quantum Protections",
+   "url": "https://decrypt.co/384535/code-red-coinbase-ceo-orders-employees-accelerate-post-quantum",
+   "ts": 1796332562000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Coinbase declares ‘Code Red’ as quantum fears could reshape crypto investing",
+   "url": "<![CDATA[https://cointelegraph.com/news/coinbase-declares-code-red-speed-up-quantum-security-upgrades?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796332159000
+  },
+  {
+   "source": "The Block",
+   "title": "JPMorgan says bitcoin short covering has begun after ‘extreme’ bearish positioning",
+   "url": "https://www.theblock.co/news/markets/2026-12-03-jpmorgan-bitcoin-short-covering-after-extreme-bearish-positioning-449739",
+   "ts": 1796330777000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Zcash Pumps as Bitcoin Crashes, With a Quantum-Safe Upgrade Due in Weeks",
+   "url": "https://decrypt.co/384534/zcash-pumps-bitcoin-crashes-quantum-safe-upgrade",
+   "ts": 1796330188000
+  },
+  {
+   "source": "The Block",
+   "title": "Solana, Ethereum and other major blockchains advance post-quantum roadmaps amid fresh cryptography scares",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707",
+   "ts": 1796329542000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Nvidia CEO tells Senate he believes company’s chips are being smuggled to China",
+   "url": "<![CDATA[https://cointelegraph.com/news/nvidia-ceo-tells-senate-companys-chips-smuggled-china?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796329149000
+  },
+  {
+   "source": "The Block",
+   "title": "CFTC targets influencer marketing, gambling-like trading in proposed prediction market rules",
+   "url": "https://www.theblock.co/news/regulation/2026-12-03-cftc-targets-influencer-marketing-gambling-like-trading-proposed-prediction-market-rules-449724",
+   "ts": 1796328776000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Elon Musk Says Bitcoin Is 'Safe for Now': What Does That Mean Exactly?",
+   "url": "https://decrypt.co/384526/elon-musk-bitcoin-safe-for-now-what-does-that-mean-exactly",
+   "ts": 1796326682000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Crypto stocks plunge as cybersecurity shares rally on AI security fears",
+   "url": "<![CDATA[https://cointelegraph.com/news/crypto-stocks-plunge-cybersecurity-shares-rally-ai-security-fears?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796323741000
+  },
+  {
+   "source": "Decrypt",
+   "title": "What Is Lattice-Based Cryptography? Inside Post-Quantum Security",
+   "url": "https://decrypt.co/resources/what-is-lattice-based-cryptography-inside-post-quantum-security",
+   "ts": 1796322962000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Trump Media reveals Bitcoin loan terms as sell-off pressures collateral",
+   "url": "<![CDATA[https://cointelegraph.com/news/trump-media-reveals-bitcoin-backed-loan-terms-as-btc-plunges-12?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796321217000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Satoshi-Era Bitcoin Stirs: Oldest-Ever Dormant Coins Move as Market Panics",
+   "url": "https://decrypt.co/384507/satoshi-era-bitcoin-stirs-oldest-ever-dormant-coins-move",
+   "ts": 1796321094000
+  },
+  {
+   "source": "The Block",
+   "title": "‘No need to panic’: CZ, Saylor and crypto leaders push back against post-quantum fears as bitcoin tumbles",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-03-cz-saylor-crypto-leaders-push-back-post-quantum-fears-bitcoin-449700",
+   "ts": 1796320590000
+  },
+  {
+   "source": "The Block",
+   "title": "SEC Chair Atkins signals broader tokenized securities rulemaking in coming months",
+   "url": "https://www.theblock.co/news/regulation/2026-12-03-sec-chair-atkins-signals-broader-tokenized-securities-rulemaking-in-coming-months-449709",
+   "ts": 1796320249000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Who gets paid when stablecoins reach Jamaica?",
+   "url": "<![CDATA[https://cointelegraph.com/news/who-gets-paid-when-stablecoins-reach-jamaica?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796318509000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Bitcoin Crashes to Two-Year Low: It’s Not Just AI and Quantum Fears",
+   "url": "https://decrypt.co/384492/bitcoin-price-crashes-two-year-low-ai-quantum-fears",
+   "ts": 1796317127000
+  },
+  {
+   "source": "Decrypt",
+   "title": "This Week, Crypto Remembered What Its Name Means",
+   "url": "https://decrypt.co/384485/this-week-crypto-remembered-what-its-name-means",
+   "ts": 1796315462000
+  },
+  {
+   "source": "The Block",
+   "title": "StarkWare pitches quantum-resistant ‘vault’ to replace Ethereum as Starknet’s settlement layer",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-03-starkware-pitches-quantum-resistant-vault-replace-ethereum-starknets-settlement-layer-449655",
+   "ts": 1796315400000
+  },
+  {
+   "source": "The Block",
    "title": "Sky co-founder Rune Christensen resigns from foundation board, stays on as advisor",
    "url": "https://www.theblock.co/news/defi/2026-12-03-sky-co-founder-rune-christensen-resigns-from-foundation-board-stays-on-advisor-449690",
    "ts": 1796314476000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "Crypto for Advisors: Crypto markets priced Anthropic before Wall Street did",
-   "url": "https://www.coindesk.com/coindesk-indices/2026/12/03/crypto-for-advisors-crypto-markets-priced-anthropic-before-wall-street-did",
-   "ts": 1796313600000
   },
   {
    "source": "The Block",
@@ -292,58 +460,10 @@
    "ts": 1796312604000
   },
   {
-   "source": "CoinDesk",
-   "title": "Bitcoin's quantum fears are getting ahead of the evidence: Longtime cypherpunk Jameson Lopp",
-   "url": "https://www.coindesk.com/tech/2026/12/03/bitcoin-s-quantum-fears-are-getting-ahead-of-the-evidence-casa-s-jameson-lopp-says",
-   "ts": 1796311596000
-  },
-  {
-   "source": "The Block",
-   "title": "BlackRock says blockchain adoption alone does not guarantee value for native crypto assets",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-03-blackrock-says-blockchain-adoption-alone-does-not-guarantee-value-for-native-crypto-assets-449667",
-   "ts": 1796311066000
-  },
-  {
-   "source": "The Block",
-   "title": "Strategy, Coinbase shares plunge as bitcoin hits realized price for first time since 2023",
-   "url": "https://www.theblock.co/news/markets/2026-12-03-strategy-coinbase-shares-plunge-bitcoin-hits-realized-price-first-time-since-2023-449656",
-   "ts": 1796309349000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "Saylor's Strategy has the cash to survive bitcoin's plunge, but the real test comes in September 2027",
-   "url": "https://www.coindesk.com/markets/2026/12/03/saylor-s-strategy-is-feeling-the-heat-but-its-real-test-comes-in-september-2027",
-   "ts": 1796308331000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Sky co-founder resigns as foundation director after liquidity crunch",
-   "url": "<![CDATA[https://cointelegraph.com/news/sky-co-founder-steps-down-foundation-director-liquidity-crisis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796307579000
-  },
-  {
-   "source": "The Block",
-   "title": "Wintermute joins Alpaca network to mint and redeem tokenized US equities 24/7",
-   "url": "https://www.theblock.co/news/business/2026-12-03-wintermute-joins-alpaca-network-to-mint-and-redeem-tokenized-us-equities-24-7-449634",
-   "ts": 1796306702000
-  },
-  {
    "source": "Decrypt",
    "title": "Polygon Brings Its Cross-Border Payments Stack to Coinbase’s Base",
    "url": "https://decrypt.co/384023/polygon-cross-border-payments-stack-coinbase-base",
    "ts": 1796306463000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "Sequoia backs new crypto trading tech platform Twilight",
-   "url": "https://www.coindesk.com/business/2026/12/03/sequoia-backs-new-crypto-trading-platform-twilight",
-   "ts": 1796306400000
-  },
-  {
-   "source": "The Block",
-   "title": "Lido expands into lending with checks for stolen crypto collateral",
-   "url": "https://www.theblock.co/news/defi/2026-12-03-lido-lend-checks-stolen-crypto-collateral-449643",
-   "ts": 1796306400000
   },
   {
    "source": "Decrypt",
@@ -352,160 +472,16 @@
    "ts": 1796305964000
   },
   {
-   "source": "Cointelegraph",
-   "title": "Crypto teams set timelines for quantum defenses after NSA warning",
-   "url": "<![CDATA[https://cointelegraph.com/news/crypto-protocols-accelerate-post-quantum-upgrades-nsa-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796305561000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "Polygon brings payments to rival Base, even though its POL token gets no fees",
-   "url": "https://www.coindesk.com/business/2026/12/03/polygon-brings-payments-to-rival-base-even-though-its-pol-token-gets-no-fees",
-   "ts": 1796305502000
-  },
-  {
    "source": "Decrypt",
    "title": "Morning Minute: Bitcoin Plummets as The NSA Warns Post-Quantum Crypto Needed Now",
    "url": "https://decrypt.co/384468/morning-minute-bitcoin-plummets-as-the-nsa-warns-post-quantum-crypto-needed-now",
    "ts": 1796303981000
   },
   {
-   "source": "Cointelegraph",
-   "title": "Here’s what happened in crypto today",
-   "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796303752000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "As bitcoin wilts, there’s one crypto-market sector that’s forging ahead",
-   "url": "https://www.coindesk.com/daybook-us/2026/12/03/as-bitcoin-wilts-there-s-one-crypto-market-sector-that-s-forging-ahead",
-   "ts": 1796301529000
-  },
-  {
-   "source": "The Block",
-   "title": "Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion",
-   "url": "https://www.theblock.co/news/markets/2026-12-03-bitcoin-plunges-15-amid-renewed-cryptography-warnings-as-liquidations-top-2-billion-449627",
-   "ts": 1796300484000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "Zcash moves closer to quantum-safe transactions with new upgrade targeted in weeks",
-   "url": "https://www.coindesk.com/tech/2026/12/03/zcash-developers-line-up-quantum-resistant-upgrades-as-nsa-urges-faster-shift",
-   "ts": 1796299856000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Bitcoin falls to 28-month low of $52K on quantum, AI security fears",
-   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-crashes-28-month-low-52-crypto-diverges-security-risk?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796299333000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "Bitcoin sinks to lowest since 2024 as NSA and Cloudflare warnings stoke cryptography fears",
-   "url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-sinks-to-lowest-since-2024-as-nsa-and-cloudflare-warnings-stoke-cryptography-fears",
-   "ts": 1796298506000
-  },
-  {
    "source": "Decrypt",
    "title": "Ethereum's Vitalik Buterin Criticizes 'Vagueposting' Over AI Threats to Cryptography",
    "url": "https://decrypt.co/384466/vitalik-buterin-criticizes-vagueposting-over-ai-threats-to-cryptography",
    "ts": 1796297300000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Quantum fears flare as 800 BTC moves after nearly 17 years of dormancy",
-   "url": "<![CDATA[https://cointelegraph.com/news/bitcoin-miner-moves-300-btc-17-years-of-dormancy-cryptographic-concerns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796297001000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "South Korea delays crypto income tax for fourth time",
-   "url": "https://www.coindesk.com/business/2026/12/03/south-korea-delays-crypto-income-tax-for-fourth-time",
-   "ts": 1796296728000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Algorand Rallies Double-Digits as Fears of AI Threat to Encryption Rattle Crypto",
-   "url": "https://decrypt.co/384463/algorand-rallies-double-digits-as-fears-of-ai-threat-to-encryption-rattle-crypto",
-   "ts": 1796296300000
-  },
-  {
-   "source": "The Block",
-   "title": "Upbit co-founder to resign over ‘excessive’ regulations blocking innovation in South Korea: report",
-   "url": "https://www.theblock.co/news/regulation/2026-12-03-upbit-co-founder-to-resign-449619",
-   "ts": 1796295810000
-  },
-  {
-   "source": "The Block",
-   "title": "Elon Musk says Bitcoin is safe ‘for now’ as cryptography concerns spread",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-03-elon-musk-says-bitcoin-is-safe-for-now-as-cryptography-concerns-spread-449614",
-   "ts": 1796294713000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "U.S. government urges faster move to quantum-resistant encryption, bitcoin crashes to $52,000",
-   "url": "https://www.coindesk.com/markets/2026/12/03/u-s-government-urges-faster-move-to-quantum-resistant-encryption-bitcoin-crashes-to-usd52-000",
-   "ts": 1796293654000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Bitcoin Plunges Double Digits as Big Tech Urges Switch to Post-Quantum Cryptography",
-   "url": "https://decrypt.co/384455/bitcoin-plunges-double-digits-as-big-tech-urges-switch-to-post-quantum-cryptography",
-   "ts": 1796292742000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "Live updates: Bitcoin sharply lower on AI/quantum fears, as experts debate what is and what isn't fud",
-   "url": "https://www.coindesk.com/markets/2026/12/03/live-updates-bitcoin-nosedives-below-usd53-000-as-quantum-fears-grip-crypto",
-   "ts": 1796292049000
-  },
-  {
-   "source": "The Block",
-   "title": "Bitcoin OG addresses wake up from decade-plus dormancy as analysts link activity to AI-quantum concerns",
-   "url": "https://www.theblock.co/news/defi/2026-12-03-bitcoin-og-miners-wake-up-from-17-year-dormancy-ai-quantum-449608",
-   "ts": 1796291728000
-  },
-  {
-   "source": "Decrypt",
-   "title": "'You Did This to Yourself': Four Brits Charged Over LA-Area Crypto Kidnapping",
-   "url": "https://decrypt.co/384452/you-did-this-to-yourself-four-brits-charged-over-la-area-crypto-kidnapping",
-   "ts": 1796289635000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Anthropic, Google, Microsoft join US push for post-quantum cryptography",
-   "url": "<![CDATA[https://cointelegraph.com/news/anthropic-google-microsoft-back-quantum-resistant-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796289198000
-  },
-  {
-   "source": "CoinDesk",
-   "title": "Four wallets dormant for 17 years move 50 BTC each after NSA quantum alert",
-   "url": "https://www.coindesk.com/markets/2026/12/03/four-satoshi-era-wallets-move-50-btc-each-after-nearly-17-years",
-   "ts": 1796288187000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Bitcoin breaks below $56K after NSA urges quantum security upgrade",
-   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-price-drops-56-us-fuels-crypto-quantum-security-nerves?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796286063000
-  },
-  {
-   "source": "The Block",
-   "title": "Trump Media borrowed $450 million from Coinbase and Blockchain.com to pay off $883.5 million in debt: filing",
-   "url": "https://www.theblock.co/news/business/2026-12-03-trump-media-borrowed-450-million-from-coinbase-and-blockchain-com-to-pay-off-883-5-million-in-debt-filing-449605",
-   "ts": 1796280860000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Ex-White House crypto adviser leaves door open to partial CLARITY revival",
-   "url": "<![CDATA[https://cointelegraph.com/news/ex-white-house-crypto-adviser-leaves-door-open-to-partial-clarity-revival?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796276766000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "California becomes 14th state to sue Kalshi over sports contracts",
-   "url": "<![CDATA[https://cointelegraph.com/news/california-becomes-14th-state-to-sue-kalshi-over-sports-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796262114000
   }
  ],
  "narrative": null
