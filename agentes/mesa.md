@@ -38,16 +38,17 @@ registra o que mudou desde ontem, **(3) melhora** o projeto em um passo pequeno 
 - Reintroduzir "não tomar dívida em acumulação": o looping na queda é estratégia dele (corrigido em 25/11/2026).
 - Colocar endereço de carteira ou identificador único em URL. Commitar arquivo que não é da rotina.
 
-## Estado atual (03/12/2026)
-Regime: zona de fundo, tendência de baixa (score 0,08, F&G 12). **Queda forte em 24h:** BTC US$ 52,8 mil (−12%) · ETH
-US$ 1.519 · SOL US$ 64,19 · HYPE US$ 59,51. Liquidez americana neutra (2/5) → piso HF 3 / 2σ. Compra: BTC e SOL Excelente
-(91), HYPE Excelente (77), ETH Bom (73, 69% do risco). Venda: Evitar. Pools: **todas Evitar** (compra escalonada 31: vol de
-30d explodindo, queda sem perder força, taxa não paga o LVR, sem stable livre). Empréstimos: looping ETH na AAVE Bom (71;
-GHO 6,07%; espaço ~US$ 1.131 até HF 3, HF 8,53); Kamino Evitar (SOL liquida US$ 25,51, **1,49σ** — abaixo do piso de 2σ;
-voltar = repagar ~US$ 150 ou depositar ~10 SOL). LST Excelente (75). VaR95 30d −45%. CoinGecko em dia (US$ 0,38).
-Testes do motor de sugestões em `tests/mesa.test.js` (6 testes).
+## Estado atual (04/12/2026)
+Regime: zona de fundo, tendência de baixa (score 0,08, **F&G 6** — medo extremo mais fundo). BTC US$ 51,1 mil · ETH US$ 1.565 ·
+SOL US$ 67,09 · HYPE US$ 62,53. Liquidez americana neutra (2/5) → piso HF 3 / 2σ. Compra: SOL Excelente (100), BTC Excelente (91),
+HYPE Excelente (77), ETH Bom (82, 68% do risco). Venda: Evitar. Pools: **compra escalonada SOL/USDC Bom (63)** — falta só stable
+livre (US$ 0,25) e a taxa ainda não paga o LVR; ETH/USDC Neutro 44; demais Evitar. Empréstimos: looping ETH na AAVE Bom (71; GHO
+6,07%; espaço ~US$ 1.184, HF 8,79); Kamino Evitar (SOL liquida US$ 25,51, 1,58σ; voltar a 2σ = repagar ~US$ 126 ou depositar
+~8 SOL). LST Excelente (75). VaR95 30d −44%. **CoinGecko com US$ 238,78 a lançar** (BTC +0,001148 · ETH +0,0418 · SOL +1,7092).
+Dados chegaram pelo agendador externo às 08:02 UTC (1º dia com ele ligado).
 
 ## Diário (1 linha por dia, mais recente em cima, manter ~30)
+- 04/12/2026 — **Pools Evitar → Bom** (compra escalonada SOL/USDC 31 → 63: vol de 30d voltou a ≤ 1,15× a de 90d e a queda do SOL perdeu força; falta stable e a taxa ainda não paga o LVR). F&G 12 → 6. SOL 91 → 100 / BTC 91 / HYPE 77 Excelente · ETH 73 → 82 (segue Bom, 68% do risco) · Venda Evitar · looping ETH 71 Bom · Kamino Evitar (1,49σ → 1,58σ) · LST Excelente 75. Alertas: **novo** CoinGecko com US$ 238,78 a lançar (era US$ 0,38); demais iguais. Dados no horário (agendador externo, 08:02 UTC).
 - 03/12/2026 — **Pools Neutro → Evitar** (compra escalonada 50 → 31: vol de 30d explodiu acima de 1,15× a de 90d, queda sem perder força, LVR > taxa, sem stable). Queda forte: BTC −12% em 24h (US$ 52,8 mil). SOL 77 → 91 e BTC 100 → 91 (Excelente) · HYPE 77 Excelente · ETH 82 → 73 (segue Bom) · Venda Evitar · looping ETH 71 Bom · Kamino Evitar (1,70σ → 1,49σ) · LST Excelente 75. Alertas: os mesmos; Kamino piorou (repagar US$ 150 para voltar a 2σ); VaR95 30d −45%. Dados da Action não chegaram até 11:13 UTC → regerados à mão.
 - 02/12/2026 — **Pools Bom → Neutro** (compra escalonada SOL 63 → 50: RSI diário do SOL 41, taxa não paga o LVR, sem stable). SOL 100 → 77 (segue Excelente, perto do corte) · BTC 100 / HYPE 77 Excelente, ETH Bom 82 · Venda Evitar · looping ETH 88 → 71 (segue Bom; GHO a 6,07%) · Kamino Evitar · LST Excelente 75. Alertas: **resolvido** "fechamento do mês" (rodou hoje) e CoinGecko caiu de US$ 86 para US$ 0,39 (lançado); demais iguais. Sem rotina em 29/11–01/12. Dados das Actions de hoje chegaram no horário.
 - 28/11/2026 — sem mudança de faixa. SOL 86 → 100 (segue Excelente) · BTC 100 / HYPE 77 Excelente, ETH Bom 82 · Venda Evitar · Pools Bom (SOL e cbBTC 63) · Empréstimos Bom (looping ETH 88; Kamino Evitar 41) · LST Excelente 75. Alertas: **resolvido** o do aporte de sexta (aportes de 20 e 27/11 lançados); **novo** info "Fechamento do mês em 3 dias"; CoinGecko com US$ 86,07 a lançar. Actions de 27/11 rodaram tarde (19h UTC) e as de 28/11 não tinham rodado às 12:36 UTC → regerado à mão.
@@ -132,6 +133,7 @@ dele**.
   patrimônio/briefing de ontem, repetir a mesma receita neles.
 
 ## Histórico da rotina
+- 04/12/2026 — dados no horário (agendador externo funcionou no 1º dia); sem item `[auto]` aberto no Backlog → nada implementado, backtest proposto.
 - 03/12/2026 — Action sem rodar até 11:13 UTC → regerado à mão; melhoria: testes do motor de sugestões (`tests/mesa.test.js`).
 - 02/12/2026 — dados no horário; melhoria: CAGR da tendência da carteira (TWR). Preview recusado nesta execução → conferido por Node + testes.
 - 28/11/2026 — Actions da manhã sem rodar até 12:36 UTC → regerado à mão; melhoria: CAGR da tendência em janela longa (~4 anos).
