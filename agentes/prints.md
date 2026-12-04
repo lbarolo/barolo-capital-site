@@ -189,6 +189,64 @@ São **US$ 1,79 a menos** pelo mesmo dinheiro em três semanas (−9,1%). Não h
 da operação — ele aporta em reais —, mas se o real seguir nesse caminho a conversa vira o **tamanho
 do aporte em BRL**, não o ritmo. A régua combinada (R$ 50) hoje compra US$ 8,94.
 
+## Estado atual — 04/12/2026 (`asOf` 2026-12-04) — **ETH e BTC lançados EM DOBRO no CoinGecko**
+
+Semana de queda larga (BTC −18,6% em 7d, SOL −13,4%, ETH −8,0%) e de **maior aporte do ano**:
+4 lançamentos entre 03 e 04/12 somando **US$ 352,98**, todos já registrados por outras sessões.
+Nenhum aporte novo nestes prints — só juros, preço e o espelho do CoinGecko.
+
+### ⚠️ O achado: duas compras de 03/12 lançadas duas vezes
+A reconciliação fecha com precião cirúrgica e isola exatamente quais:
+
+| | espelho + compras brutas | print de hoje | excesso |
+|---|---:|---:|---:|
+| SOL | 29,15531532 | 29,15531532 | **0,00000000** ✅ |
+| ETH | 3,074702418 | 3,115714418 | **0,04101200** |
+| BTC | 0,01182871 | 0,01301955 | **0,00119084** |
+
+Os excessos são **exatamente** a compra de ETH (0,041012) e a de BTC (0,00119098) de 03/12 — não é
+deriva de arredondamento. **A corrigir no CoinGecko: apagar UMA das duas entradas de cada.**
+O `cgMirror` foi gravado com o que o CoinGecko TEM (não com o que deveria ter), de propósito: o delta
+negativo é o alarme, e o `yield-to-mirror` já marca “⚠️ NEGATIVO” nos dois. Mesmo caso de 21/11/2026.
+O saldo real confere por fora: BTC = OKX 0,0110052 + 0,00077823 de WBTC = 0,01178343, o holding exato.
+
+### AAVE — derivada do print (API bloqueada nesta sessão)
+| | |
+|---|---:|
+| oráculo = (4.607,62 − 39,11) / principal 2,994959 | **US$ 1.525,40** |
+| juro = 39,11 / 1.525,40 | **0,025639182 ETH** (print: 0,0256) |
+| supply = principal + juro | **3,020599** (print: 3,0206) |
+| colateral = supply × oráculo | US$ 4.607,62 — **exato** |
+| borrowing power × 0,84 − 451,05 | US$ 3.419 (print: **US$ 3,42K**) |
+| HF | **8,58** (era 9,27) |
+
+GHO 451,05: principal **inalterado** em 450 + 1,05 de juro, confirmado por fora pelo *Fees Paid*
+(1,62 lifetime − 0,574675 do ciclo anterior = 1,045325).
+
+### ⚠️ Borrow da AAVE: terceira alta seguida — 4,01% → 6,07% → **7,46%**
+A 7,46% os 450 GHO custam **US$ 34/ano** contra um colateral em ETH que rende 1,28%. A regra de 11/09
+(reavaliar acima de 5% por duas semanas) estourou há tempo. Mas o HF está em 8,58, muito acima do piso
+de 3 do looping, e quitar hoje significaria vender ETH no fundo — exatamente o oposto do que ele fez
+esta semana. A conta está na mesa; a decisão é dele.
+
+### Kamino — três caminhos batem em 27,43
+colateral/preço 27,4332 · dívida/(liqPx×liqLtv) 27,4387 · dívida/(ltv×preço) 27,4301. Borrow 560,10 USDC
+@5,43%, LTV 28,8% → **33,27%**, auto-repay **US$ 25,51** (−58%). O LTV subiu sem a dívida crescer:
+foi só o SOL caindo 13,4%. Fora da Kamino seguem 1,754215819 SOL = OKX 1,68858373 + 0,065632089 de
+poeira na Phantom — a mesma de 28/11, e é essa identidade que confirma que nada mais se moveu.
+
+### Posição
+Patrimônio líquido **~US$ 6.165** (bruto 7.124 + stables 53 − dívida 1.011,15). Pendente no CoinGecko:
+só **US$ 1,77** de yield do SOL — o resto é o negativo dos duplicados.
+
+### 🔸 Sem ação
+- **USDT 52,78 não aparece no print da OKX** (só BRL, BTC, SOL, ETH). A explicação mais provável é que
+  o painel não lista fundo preso em ordem aberta — e a ordem limite de SOL de fato não executou (o SOL
+  da OKX segue nos 1,68858373 da compra de 03/12). **Não alterei**; confirmar na próxima.
+- Fiscal já está em dia até 04/12 (R$ 40.832,97), coberto por outras sessões.
+
+---
+
 ## Estado atual — 28/11/2026 (`asOf` 2026-11-28) — **depósito de 0,19 ETH de colateral na AAVE**
 
 Sem aporte novo (o de 27/11 cobriu as duas sextas e já está lançado). O que ele fez hoje foi
@@ -1399,6 +1457,7 @@ de set/28-09, que eram rotação de USDT que já era dele). Lançado nos dois lu
 `contributions` do mês ao `invested` da curva, então o retorno de outubro já sai descontado disso.
 
 ## Histórico (mais recente no topo, 1 linha por execução)
+- 04/12/2026 — **review + diário da Semana 49**. Sem aporte novo (os 4 de 03–04/12, US$ 352,98, já estavam). AAVE derivada do print e fechando em três conferências (colateral US$ 4.607,62 exato, borrowing power 3.419 vs 3,42K, **HF 8,58**); GHO 451,05 com principal confirmado por fora pelo Fees Paid. Kamino 27,43 / 560,10 @5,43%, **LTV 33,27%**, auto-repay US$ 25,51. ⚠️ **ETH e BTC de 03/12 lançados EM DOBRO no CoinGecko** — excessos de 0,04101200 e 0,00119084, exatamente as duas compras; o SOL fechou com excesso ZERO. `cgMirror` gravado com o que o CoinGecko tem, para o delta negativo servir de alarme; `cgPendingBuys` zerada. ⚠️ Borrow da AAVE na **terceira alta seguida** (4,01% → 6,07% → 7,46%). Diário da Semana 49 registrado em `diario.js` (50 entradas). 🔹 Ele levantou **resistência quântica do BTC** como o driver da queda — primeiro tema técnico a entrar assim no diário.
 - 28/11/2026 — **depósito de 0,19 ETH de colateral na AAVE** (9:39 UTC, block 26513785, US$ 312,75). `principals.aave.WETH` 2,804959 → **2,994959** — o campo crítico. Supply derivado do print sem MCP (rede bloqueada) e **fechando em três conferências**: colateral US$ 4.970,96 exato, borrowing power US$ 3.725 contra os 3,73K do print, HF **9,27**. Holding ETH +0,000830283 (só o juro; o depósito não muda o holding) e a carteira cai exatamente 0,19. Kamino SOL 27,42 @3,51%, borrow 559,55 @5,74%, LTV **28,8%**, auto-repay US$ 25,51. ✅ **Ele lançou as duas compras pendentes no CoinGecko** (BTC 27/11 e SOL 25/11): os dois espelhos fecham na casa decimal e `cgPendingBuys` ficou **vazia**. Pendente US$ 2,83, tudo yield. ⚠️ **Borrow da AAVE 4,01% → 6,07% em oito dias** — passou das duas semanas acima de 5% que a regra de 11/09 manda reavaliar. ⚠️ Kamino com **só 2 casas no print** e API fora: banda [27,415; 27,421], ±US$ 0,35 — ajustar no próximo review. 🔸 Achado novo em `bugs.md`: o `emprestimos.html` não tira as quantidades do colateral do `data.js`.
 - 25/11/2026 (2) — **depósito de 0,740000000 SOL de colateral na Kamino** (17:31 UTC, valor exato no log do contrato). `principals.kamino.SOL` 25,128306937 → **25,868306937** — o campo crítico: sem ele o site mostraria o depósito como rendimento (bug de 14/08). Juro retido intacto em **1,5438 SOL** antes e depois. Supply 27,412095255 @3,42%, borrow 559,314842 @**5,79%** (subiu de 5,36%), LTV 31,58% → **29,64%**, liquidação do SOL US$ 26,21 → **US$ 25,50**. Holding +0,000240730 = juro do dia − gas, confere com supply + carteira no mesmo slot. 🔸 Corrigido de passagem o card **Colateral Total** do empréstimos, congelado em junho.
 - 25/11/2026 — **os 50 USDC que sobravam viraram 0,74695 SOL** (14:51 UTC) — rotação, não aporte; o custo migra. ⚠️ **3º caso de taxa de interface: a Phantom cobra 0,85%** (pagou US$ 66,94 com o mercado em US$ 66,37; pelo Jupiter direto em 20/11 a diferença foi 0,18%). 🔹 **Não sugerir Jupiter de novo:** a Phantom ligada na Ledger é a única via que consegue assinar — a transação do Jupiter não chega ao dispositivo. Decisão consciente dele. **Caixa zerado em todas as redes.**

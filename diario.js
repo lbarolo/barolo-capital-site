@@ -713,5 +713,19 @@ window.BAROLO_DIARY = [
       "risco",
       "aave"
     ]
+  },
+  {
+    "id": 1796342400000,
+    "date": "2026-12-04",
+    "type": "insight",
+    "title": "Diário Semanal — Semana 49 · 2026 (30 Nov – 6 Dez)",
+    "body": "🧠 REFLEXAO DA SEMANA\nComo me senti: Essa semana confesso um pouco de medo, porem um sentimento bom de poder comprar em precos mais descontados.\nO mercado ja precificou o cenario atual? Acredito que ainda esta precificando esta baixa.\nO consenso esta otimista demais? Consenso bem pessimista no momento.\n\n📊 REVISAO DE ESTRATEGIA\nA tese principal continua valida? Sim, continua forte, ETH como principal na minha visao sobre resistencia quant, que foi o problema maior da queda essa semana.\nAlguma mudanca exige revisao? Essa questao de seguranca quant no bitcoin merece uma observacao melhor.\nNovas ideias ou projetos para estudo? Nao.\n\n🔍 RISCOS ATUAIS\nEstamos em extremo risco? Extremo medo na verdade.\nO risco esta alto ou baixo? Risco baixo.\nO mercado esta complacente? Mercado muito pessimista no momento.\n\n📈 NUMEROS DA SEMANA (conferidos nos prints de 04/12)\nPatrimonio liquido ~US$ 6.165 (bruto 7.124 + stables 53 - divida 1.011). Semana de queda larga: BTC -18,6% em 7d, SOL -13,4%, ETH -8,0% - o ETH caiu bem menos que os outros dois, o que sustenta a leitura dele.\nAportes: 4 lancamentos entre 03 e 04/12 somando US$ 352,98 - a semana de maior aporte do ano. O 'sentimento bom de poder comprar descontado' virou dinheiro de fato, nao so intencao.\nAAVE: colateral 3,0206 ETH, divida 451,05 GHO, HF 8,58. O borrow subiu pela terceira semana seguida (4,01% -> 6,07% -> 7,46%) e ja custa US$ 34/ano contra um colateral que rende 1,28%.\nKamino: 27,43 SOL de colateral, divida 560,10 USDC, LTV 33,27%, auto-repay em US$ 25,51 (-58%). O LTV subiu de 28,8% sem a divida crescer: foi so o SOL caindo 13,4%.\n\n🔹 A ESTUDAR (levantado por ele nesta semana)\nResistencia quantica do Bitcoin - ele mesmo marcou como o ponto que 'merece uma observacao melhor'. Fica registrado aqui para nao se perder: e a primeira vez que um tema tecnico entra como driver de queda no diario.",
+    "pnl": null,
+    "tags": [
+      "semanal",
+      "reflexão",
+      "macro",
+      "risco"
+    ]
   }
 ];
