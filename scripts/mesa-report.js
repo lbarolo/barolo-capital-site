@@ -83,8 +83,14 @@ async function main() {
     regime: { nome: R.name, score: R.score, fng: R.fng, trend: R.trend },
     liquidez: S.q && S.q.liquidity ? { faixa: S.q.liquidity.band, aFavor: S.q.liquidity.favor, piso: S.q.liquidity.floor, data: S.q.liquidity.date } : null,
     posicao: { patrimonio: L.nw.netWorth, divida: L.aDebt + L.kDebt, hf: L.hf, kLtv: L.kLtv, liqSol: L.liqSol, liqEth: L.liqEth, carryMes: L.carryMo },
+    queda: crashOf(ctx),
     sugestoes: cards, alertas
   };
+}
+
+/* Aviso de queda forte (mesa.html → crashDrops, mesmo limite CRASH_PCT): [{ativo, var24h}] da pior para a melhor; vazio = sem aviso. */
+function crashOf(ctx) {
+  return JSON.parse(JSON.stringify(ctx.crashDrops().map(x => ({ ativo: x[0], var24h: x[1] }))));
 }
 
 function saveHistory(o) {
@@ -114,6 +120,7 @@ main().then(o => {
     L.push(c.titulo.toUpperCase());
     for (const r of c.itens) L.push('  ' + r.veredito.padEnd(18) + ' ' + String(r.nota).padStart(3) + '  ' + r.nome + (r.veto ? '  [' + r.veto + ']' : ''));
   }
+  L.push('', 'QUEDA FORTE (24h, limite da Mesa): ' + (o.queda.length ? o.queda.map(x => x.ativo + ' ' + (x.var24h * 100).toFixed(1) + '%').join(' · ') : 'nenhuma'));
   L.push('', 'ALERTAS');
   for (const a of o.alertas) L.push('  [' + a.nivel + '] ' + a.tag + ': ' + a.titulo);
   console.log(L.join('\n'));

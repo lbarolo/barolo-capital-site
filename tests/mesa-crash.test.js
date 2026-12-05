@@ -109,3 +109,14 @@ test('9. switch também pelo # da URL', () => {
   assert.strictEqual(ctx.simMode(), 'queda');
   assert.strictEqual(loadMesa({ search: '', hash: '#s-regime' }).simMode(), null);
 });
+
+test('10. relatório da rotina (scripts/mesa-report.js) traz a mesma queda da página', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'scripts', 'mesa-report.js'), 'utf8');
+  assert.ok(/queda: crashOf\(ctx\)/.test(src), 'mesa-report.js precisa expor o campo "queda"');
+  assert.ok(/ctx\.crashDrops\(\)/.test(src), 'a queda do relatório tem que vir do crashDrops da página, não de cópia');
+  const ctx = loadMesa(); ctx.S.q = {};
+  setMarket(ctx, { BTC: -0.197, ETH: -0.05, SOL: -0.183 });
+  const q = JSON.parse(JSON.stringify(ctx.crashDrops().map(x => ({ ativo: x[0], var24h: x[1] }))));
+  assert.deepStrictEqual(q.map(x => x.ativo), ['BTC', 'SOL']);
+  assert.ok(Math.abs(q[0].var24h + 0.197) < 1e-9);
+});
