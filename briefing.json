@@ -1,25 +1,19 @@
 {
- "updated": "2026-12-05T08:01:43.814Z",
- "date": "2026-12-05",
+ "updated": "2026-12-06T08:01:55.050Z",
+ "date": "2026-12-06",
  "source": "preço: coinbase/coinpaprika/coingecko · alternative.me · Bitcoin Lab (via btc-onchain.json) · RSS · narrativa por Claude Haiku",
  "market": {
   "btc": {
-   "price": 44816,
-   "d24": -11.3,
-   "d7": -24.96,
-   "d30": -44.39,
+   "price": 43965,
+   "d24": -1.81,
+   "d7": -25.98,
+   "d30": -41.83,
    "ath": 126080,
-   "athPct": -64.5,
+   "athPct": -65.1,
    "athDate": "2025-10-06",
-   "mcap": 901639253348,
-   "vol": 107340394792,
+   "mcap": 884393459279,
+   "vol": 71285912634,
    "spark": [
-    59811.67,
-    59192.98,
-    59454.48,
-    59312.98,
-    59331.45,
-    59255.71,
     59340.75,
     59045.46,
     59951.43,
@@ -56,26 +50,26 @@
     48710.97,
     45365.09,
     44089.95,
-    44911.75
+    44804.58,
+    43379.14,
+    42218.47,
+    43170.32,
+    43042.39,
+    44121.41,
+    43610.45
    ]
   },
   "eth": {
-   "price": 1408.69,
-   "d24": -8.81,
-   "d7": -14.95,
-   "d30": -41.97,
+   "price": 1400.2,
+   "d24": -0.49,
+   "d7": -15,
+   "d30": -37.03,
    "ath": 4946.05,
-   "athPct": -71.5,
+   "athPct": -71.7,
    "athDate": "2025-08-24",
-   "mcap": 172271242578,
-   "vol": 37350869892,
+   "mcap": 171176281592,
+   "vol": 31475793007,
    "spark": [
-    1657.88,
-    1647.11,
-    1649.53,
-    1646.07,
-    1646.13,
-    1642.4,
     1647.43,
     1636.92,
     1659.21,
@@ -112,26 +106,26 @@
     1546.59,
     1412.19,
     1388.24,
-    1405.17
+    1408.48,
+    1376.56,
+    1286.5,
+    1311.48,
+    1328.51,
+    1391.31,
+    1390.63
    ]
   },
   "sol": {
-   "price": 57.73,
-   "d24": -13.7,
-   "d7": -19.11,
-   "d30": -39.92,
+   "price": 59.23,
+   "d24": 2.64,
+   "d7": -16.14,
+   "d30": -33.78,
    "ath": 293.31,
-   "athPct": -80.3,
+   "athPct": -79.8,
    "athDate": "2025-01-19",
-   "mcap": 34231108891,
-   "vol": 9972428247,
+   "mcap": 35112914902,
+   "vol": 6542836398,
    "spark": [
-    71.23,
-    70.89,
-    70.64,
-    70.5,
-    70.46,
-    70.32,
     70.68,
     70.44,
     72.04,
@@ -168,105 +162,153 @@
     62.04,
     57.54,
     56.22,
-    57.55
+    57.74,
+    56.37,
+    54.1,
+    56.16,
+    56.57,
+    59.15,
+    58.49
    ]
   },
-  "stableMcap": 241319233258
+  "stableMcap": 241297303878
  },
  "fng": {
-  "value": 9,
+  "value": 8,
   "label": "Extreme Fear",
-  "prev": 6
+  "prev": 9
  },
  "broad": {
-  "btcDom": 53.4,
+  "btcDom": 52.8,
   "ethDom": 10.2,
-  "altDom": 36.4,
-  "totalMcap": 1684554218199.0984,
-  "totalVol": 219258347751.46182,
-  "mcapChange24h": -12.51,
-  "ethBtc": 0.03143,
-  "stableMcap": 241319233258
+  "altDom": 37,
+  "totalMcap": 1666850884962.8574,
+  "totalVol": 157628382344.5738,
+  "mcapChange24h": -4,
+  "ethBtc": 0.03185,
+  "stableMcap": 241297303878
  },
  "onchain": {
-  "t": "2026-12-03",
-  "price": 55350.39,
-  "mvrv": 1.021572,
-  "mvrv_sth": 0.769651,
-  "mvrv_lth": 1.119117,
-  "realized": 52496.61,
-  "realized_sth": 69679.73,
-  "realized_lth": 47920.88,
-  "sopr_lth": 0.702757,
-  "aviv": 0.714871,
-  "cvdd": 50140.01,
-  "sma200": 71235.75,
-  "mayer": 0.777
+  "t": "2026-12-04",
+  "price": 50880.46,
+  "mvrv": 0.879344,
+  "mvrv_sth": 0.669615,
+  "mvrv_lth": 0.960776,
+  "realized": 52249.69,
+  "realized_sth": 68614.7,
+  "realized_lth": 47821.22,
+  "sopr_lth": 0.692171,
+  "aviv": 0.616417,
+  "cvdd": 50248.16,
+  "sma200": 71105.82,
+  "mayer": 0.716
  },
  "risk": {
-  "score": 0.056,
+  "score": 0.03,
   "label": "fundo / capitulação",
   "components": [
    {
     "key": "MVRV",
-    "v": 1.021572,
-    "s": 0.076
+    "v": 0.879344,
+    "s": 0.027
    },
    {
     "key": "Mayer",
-    "v": 0.777,
-    "s": 0.098
+    "v": 0.716,
+    "s": 0.064
    },
    {
     "key": "STH MVRV",
-    "v": 0.769651,
+    "v": 0.669615,
     "s": 0
    },
    {
     "key": "AVIV",
-    "v": 0.714871,
-    "s": 0.107
+    "v": 0.616417,
+    "s": 0.058
    },
    {
     "key": "SOPR LTH",
-    "v": 0.702757,
+    "v": 0.692171,
     "s": 0
    }
   ]
  },
  "portfolio": {
-  "netWorth": 5650.34,
-  "gross": 6608.8,
-  "stables": 52.69,
+  "netWorth": 5900.94,
+  "gross": 6852.91,
+  "stables": 59.18,
   "lp": 0,
   "debt": 1011.15,
-  "invested": 10660.24,
-  "roi": -47,
-  "move24": -704.5,
-  "move24Pct": -11.09,
+  "invested": 10881.64,
+  "roi": -45.8,
+  "move24": 19.55,
+  "move24Pct": 0.33,
   "aave": {
    "hf": null,
-   "collateral": 4247.48,
+   "collateral": 4230.05,
    "debt": 0,
    "ltv": 0,
    "liqEth": null,
    "dropToLiq": null
   },
   "kamino": {
-   "ltv": 35.5,
+   "ltv": 34.5,
    "liqLtv": 80,
-   "collateral": 1579.42,
+   "collateral": 1623.03,
    "debt": 560.1,
    "liqSol": 24.9,
-   "dropToLiq": 56.8
+   "dropToLiq": 57.9
   },
   "carry": {
    "monthlyInterest": 2.53,
-   "monthlySupply": 8.47
+   "monthlySupply": 8.56
   },
-  "dataAsOf": "2026-12-04"
+  "dataAsOf": "2026-12-05"
  },
  "news": [
+  {
+   "source": "Cointelegraph",
+   "title": "OpenAI, Anthropic say cryptography has weaknesses but faces no immediate threat",
+   "url": "<![CDATA[https://cointelegraph.com/news/openai-anthropic-say-cryptography-has-weaknesses-but-faces-no-immediate-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796542800000
+  },
+  {
+   "source": "The Block",
+   "title": "OpenAI, Anthropic say their AI models found weaknesses in internet cryptography as Binance, River move coins",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786",
+   "ts": 1796506288000
+  },
+  {
+   "source": "The Block",
+   "title": "$414 million of the earliest bitcoin ever mined started moving for the first time this week",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-05-414-million-of-the-earliest-bitcoin-ever-mined-started-moving-for-the-first-time-this-week-450781",
+   "ts": 1796498781000
+  },
+  {
+   "source": "The Block",
+   "title": "Kraken parent Payward wins conditional OCC approval for national trust bank",
+   "url": "https://www.theblock.co/news/business/2026-12-05-kraken-parent-payward-wins-conditional-occ-approval-for-national-trust-bank-450777",
+   "ts": 1796489196000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Here’s what happened in crypto today",
+   "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796481060000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Binance announces post-quantum upgrade for blockchain security",
+   "url": "<![CDATA[https://cointelegraph.com/news/binance-announces-post-quantum-upgrade-for-blockchain-security?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796480580000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bronx man charged with $6M crypto theft in Coinbase impersonation fraud",
+   "url": "<![CDATA[https://cointelegraph.com/news/bronx-man-charged-with-6m-crypto-theft-in-coinbase-impersonation-fraud?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796466180000
+  },
   {
    "source": "Cointelegraph",
    "title": "Trump Media transfers $25M to cover margin call on Bitcoin-backed loan: Report",
@@ -298,22 +340,10 @@
    "ts": 1796424366000
   },
   {
-   "source": "Cointelegraph",
-   "title": "Here’s what happened in crypto today",
-   "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796423314000
-  },
-  {
    "source": "The Block",
    "title": "Strategy’s MSTR stock continues fall as unrealized bitcoin losses near $23 billion",
    "url": "https://www.theblock.co/news/markets/2026-12-04-strategy-mstr-stock-lowest-since-2024-bitcoin-unrealized-losses-450739",
    "ts": 1796422411000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels",
-   "url": "https://decrypt.co/384617/trump-media-could-get-rekt-bitcoin-breaches-estimated-loan-liquidation",
-   "ts": 1796421962000
   },
   {
    "source": "Cointelegraph",
@@ -334,12 +364,6 @@
    "ts": 1796419132000
   },
   {
-   "source": "Decrypt",
-   "title": "CFTC Draws the Line on Sports Betting Contracts in New Prediction-Market Rule",
-   "url": "https://decrypt.co/384615/cftc-draws-line-sports-betting-contracts-prediction-market-rule",
-   "ts": 1796418303000
-  },
-  {
    "source": "Cointelegraph",
    "title": "‘Memecoins had to walk’ so tokenized RWAs could run: Solana exec",
    "url": "<![CDATA[https://cointelegraph.com/interview/memecoins-had-to-walk-so-tokenized-rwas-could-run-solana-exec?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
@@ -356,12 +380,6 @@
    "title": "Bitcoin exchange inflows reach highest level since FTX collapse",
    "url": "<![CDATA[https://cointelegraph.com/news/bitcoin-exchange-inflows-hit-four-year-high-investor-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
    "ts": 1796415303000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Cathie Wood’s ARK Buys $37 Million in Crypto Stocks, Bitcoin ETF as Market Crashes",
-   "url": "https://decrypt.co/384602/cathie-woods-ark-buys-37-million-crypto-stocks-bitcoin-etf",
-   "ts": 1796414766000
   },
   {
    "source": "Cointelegraph",
@@ -382,106 +400,16 @@
    "ts": 1796411759000
   },
   {
-   "source": "Decrypt",
-   "title": "Bitcoin Crashes Below $50K as Crypto Fear Hits Record Low: What's Next?",
-   "url": "https://decrypt.co/384578/bitcoin-price-crashes-below-50k-crypto-fear-hits-record-low",
-   "ts": 1796409899000
-  },
-  {
    "source": "The Block",
    "title": "Standard Chartered halves bitcoin price targets through 2030 on AI and quantum risks",
    "url": "https://www.theblock.co/news/markets/2026-12-04-standard-chartered-bitcoin-price-targets-revised-ai-quantum-risks-450663",
    "ts": 1796408531000
   },
   {
-   "source": "Decrypt",
-   "title": "Elon Musk Says Bitcoin Faces 'No Immediate Risk' From AI as Crypto Security Fears Mount",
-   "url": "https://decrypt.co/384573/elon-muskbitcoin-faces-no-immediate-risk-ai-crypto-security-fears",
-   "ts": 1796408147000
-  },
-  {
    "source": "Cointelegraph",
    "title": "CFTC sets out public-interest test for prediction markets",
    "url": "<![CDATA[https://cointelegraph.com/news/cftc-public-interest-test-prediction-markets-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
    "ts": 1796406529000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Mark Cuban Turns Bearish on Bitcoin, But Holds Millions 'Just in Case'",
-   "url": "https://decrypt.co/384571/mark-cuban-bearish-bitcoin-holds-millions-just-in-case",
-   "ts": 1796405763000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "US economy loses 6,000 jobs in November ahead of Fed rate decision",
-   "url": "<![CDATA[https://cointelegraph.com/news/us-economy-loses-6000-jobs-november-fed-rate-decision?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796404737000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Bitcoin defends $50K as stocks ignore US jobs miss over Nvidia woes",
-   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-defends-50k-stocks-us-jobs-miss-nvidia-woes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796403777000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Google to Block Certain Elliptic Curve Cryptography Certificates: What It Means for Bitcoin",
-   "url": "https://decrypt.co/384555/google-block-elliptic-curve-cryptography-what-means-bitcoin",
-   "ts": 1796403430000
-  },
-  {
-   "source": "The Block",
-   "title": "CFTC moves to cement sports betting oversight with public interest rule",
-   "url": "https://www.theblock.co/news/regulation/2026-12-04-cftc-moves-to-cement-sports-betting-oversight-with-public-interest-rule-450651",
-   "ts": 1796402951000
-  },
-  {
-   "source": "The Block",
-   "title": "F2Pool cofounder backs post-quantum bitcoin upgrade as developers target January proposals",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-04-f2pool-cofounder-backs-post-quantum-bitcoin-upgrade-developers-target-january-proposals-450176",
-   "ts": 1796401731000
-  },
-  {
-   "source": "The Block",
-   "title": "‘Big comms failure’: Ethlabs researchers say opaque quantum warnings would never fly on Ethereum",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-04-ethlabs-opaque-quantum-warnings-comms-failure-450629",
-   "ts": 1796401007000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Espresso clocks 17-second average in quantum-resistant Bitcoin test",
-   "url": "<![CDATA[https://cointelegraph.com/news/espresso-clocks-average-quantum-resistant-bitcoin-test?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796400000000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Standard Chartered Halves Long-Term Bitcoin Forecasts Over AI, Quantum Risks",
-   "url": "https://decrypt.co/384551/standard-chartered-halves-long-term-bitcoin-forecasts-over-ai-quantum-risks",
-   "ts": 1796399142000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Morning Minute: Bitcoin Core Developers Promise Quantum Proposals by End of January",
-   "url": "https://decrypt.co/384548/morning-minute-bitcoin-core-developers-promise-quantum-proposals-by-end-of-january",
-   "ts": 1796390267000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Metaplanet Could Sell 15% of Its Bitcoin, Ditches 100,000 BTC Target",
-   "url": "https://decrypt.co/384545/metaplanet-could-sell-15-of-its-bitcoin-ditches-100000-btc-target",
-   "ts": 1796387255000
-  },
-  {
-   "source": "Decrypt",
-   "title": "'What Was the First Clue, Sherlock?': Senators Grill Jensen Huang Over China Chips",
-   "url": "https://decrypt.co/384542/what-was-the-first-clue-sherlock-senators-grill-jensen-huang-over-china-chips",
-   "ts": 1796380575000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Your Coins Are Fine? OpenAI and Anthropic Haven’t Broken RSA Encryption: Report",
-   "url": "https://decrypt.co/384540/your-coins-are-fine-openai-anthropic-havent-broken-encryption",
-   "ts": 1796335563000
   }
  ],
  "narrative": null
