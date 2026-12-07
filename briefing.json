@@ -1,25 +1,19 @@
 {
- "updated": "2026-12-06T08:01:55.050Z",
- "date": "2026-12-06",
+ "updated": "2026-12-07T08:01:47.136Z",
+ "date": "2026-12-07",
  "source": "preço: coinbase/coinpaprika/coingecko · alternative.me · Bitcoin Lab (via btc-onchain.json) · RSS · narrativa por Claude Haiku",
  "market": {
   "btc": {
-   "price": 43965,
-   "d24": -1.81,
-   "d7": -25.98,
-   "d30": -41.83,
+   "price": 47854,
+   "d24": 8.86,
+   "d7": -20.26,
+   "d30": -37.01,
    "ath": 126080,
-   "athPct": -65.1,
+   "athPct": -62,
    "athDate": "2025-10-06",
-   "mcap": 884393459279,
-   "vol": 71285912634,
+   "mcap": 962827660610,
+   "vol": 49453510053,
    "spark": [
-    59340.75,
-    59045.46,
-    59951.43,
-    60416.44,
-    59962.54,
-    60400.26,
     59650.64,
     59338.23,
     58863.02,
@@ -56,26 +50,26 @@
     43170.32,
     43042.39,
     44121.41,
-    43610.45
+    43964.82,
+    44974.04,
+    46396.77,
+    46641.53,
+    46403.46,
+    47166.22,
+    48088.57
    ]
   },
   "eth": {
-   "price": 1400.2,
-   "d24": -0.49,
-   "d7": -15,
-   "d30": -37.03,
+   "price": 1489.27,
+   "d24": 6.35,
+   "d7": -10.92,
+   "d30": -33.65,
    "ath": 4946.05,
-   "athPct": -71.7,
+   "athPct": -69.9,
    "athDate": "2025-08-24",
-   "mcap": 171176281592,
-   "vol": 31475793007,
+   "mcap": 182111035352,
+   "vol": 15874875052,
    "spark": [
-    1647.43,
-    1636.92,
-    1659.21,
-    1667.55,
-    1654.84,
-    1674.3,
     1662.89,
     1654.65,
     1633.64,
@@ -112,26 +106,26 @@
     1311.48,
     1328.51,
     1391.31,
-    1390.63
+    1400.2,
+    1404.59,
+    1435.26,
+    1449.34,
+    1431.28,
+    1467.64,
+    1488.96
    ]
   },
   "sol": {
-   "price": 59.23,
-   "d24": 2.64,
-   "d7": -16.14,
-   "d30": -33.78,
+   "price": 61.69,
+   "d24": 4.16,
+   "d7": -14.31,
+   "d30": -31.58,
    "ath": 293.31,
-   "athPct": -79.8,
+   "athPct": -79,
    "athDate": "2025-01-19",
-   "mcap": 35112914902,
-   "vol": 6542836398,
+   "mcap": 36626842055,
+   "vol": 4223215178,
    "spark": [
-    70.68,
-    70.44,
-    72.04,
-    72.22,
-    71.32,
-    71.96,
     71.67,
     70.98,
     70.69,
@@ -168,105 +162,213 @@
     56.16,
     56.57,
     59.15,
-    58.49
+    59.23,
+    59.97,
+    61.69,
+    61.91,
+    61.15,
+    61.4,
+    61.76
    ]
   },
-  "stableMcap": 241297303878
+  "stableMcap": 241513824046
  },
  "fng": {
-  "value": 8,
+  "value": 6,
   "label": "Extreme Fear",
-  "prev": 9
+  "prev": 8
  },
  "broad": {
-  "btcDom": 52.8,
-  "ethDom": 10.2,
-  "altDom": 37,
-  "totalMcap": 1666850884962.8574,
-  "totalVol": 157628382344.5738,
-  "mcapChange24h": -4,
-  "ethBtc": 0.03185,
-  "stableMcap": 241297303878
+  "btcDom": 55.1,
+  "ethDom": 10.4,
+  "altDom": 34.5,
+  "totalMcap": 1745020623067.8447,
+  "totalVol": 102398103498.57207,
+  "mcapChange24h": 2.01,
+  "ethBtc": 0.03112,
+  "stableMcap": 241513824046
  },
  "onchain": {
-  "t": "2026-12-04",
-  "price": 50880.46,
-  "mvrv": 0.879344,
-  "mvrv_sth": 0.669615,
-  "mvrv_lth": 0.960776,
-  "realized": 52249.69,
-  "realized_sth": 68614.7,
-  "realized_lth": 47821.22,
-  "sopr_lth": 0.692171,
-  "aviv": 0.616417,
-  "cvdd": 50248.16,
-  "sma200": 71105.82,
-  "mayer": 0.716
+  "t": "2026-12-05",
+  "price": 43659.03,
+  "mvrv": 0.82501,
+  "mvrv_sth": 0.640427,
+  "mvrv_lth": 0.896615,
+  "realized": 51928.58,
+  "realized_sth": 66895.34,
+  "realized_lth": 47781.48,
+  "sopr_lth": 0.782625,
+  "aviv": 0.579796,
+  "cvdd": 50386.7,
+  "sma200": 70940.11,
+  "mayer": 0.615
  },
  "risk": {
-  "score": 0.03,
+  "score": 0.011,
   "label": "fundo / capitulação",
   "components": [
    {
     "key": "MVRV",
-    "v": 0.879344,
-    "s": 0.027
+    "v": 0.82501,
+    "s": 0.009
    },
    {
     "key": "Mayer",
-    "v": 0.716,
-    "s": 0.064
+    "v": 0.615,
+    "s": 0.008
    },
    {
     "key": "STH MVRV",
-    "v": 0.669615,
+    "v": 0.640427,
     "s": 0
    },
    {
     "key": "AVIV",
-    "v": 0.616417,
-    "s": 0.058
+    "v": 0.579796,
+    "s": 0.04
    },
    {
     "key": "SOPR LTH",
-    "v": 0.692171,
+    "v": 0.782625,
     "s": 0
    }
   ]
  },
  "portfolio": {
-  "netWorth": 5900.94,
-  "gross": 6852.91,
-  "stables": 59.18,
+  "netWorth": 6309.85,
+  "gross": 7261.79,
+  "stables": 59.21,
   "lp": 0,
   "debt": 1011.15,
   "invested": 10881.64,
-  "roi": -45.8,
-  "move24": 19.55,
-  "move24Pct": 0.33,
+  "roi": -42,
+  "move24": 460.95,
+  "move24Pct": 7.88,
   "aave": {
    "hf": null,
-   "collateral": 4230.05,
+   "collateral": 4499.73,
    "debt": 0,
    "ltv": 0,
    "liqEth": null,
    "dropToLiq": null
   },
   "kamino": {
-   "ltv": 34.5,
+   "ltv": 33.1,
    "liqLtv": 80,
-   "collateral": 1623.03,
+   "collateral": 1691.61,
    "debt": 560.1,
    "liqSol": 24.9,
-   "dropToLiq": 57.9
+   "dropToLiq": 59.6
   },
   "carry": {
    "monthlyInterest": 2.53,
-   "monthlySupply": 8.56
+   "monthlySupply": 9.01
   },
   "dataAsOf": "2026-12-05"
  },
  "news": [
+  {
+   "source": "The Block",
+   "title": "Spot bitcoin ETFs shed $1.8 billion in second-largest weekly outflow on record",
+   "url": "https://www.theblock.co/news/markets/2026-12-07-spot-bitcoin-etfs-second-largest-weekly-outflow-450864",
+   "ts": 1796623911000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "BN254 explained: What Ethereum’s warning means for crypto",
+   "url": "<![CDATA[https://cointelegraph.com/news/bn254-explained-what-ethereums-warning-means-for-crypto?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796623211000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
+   "url": "<![CDATA[https://cointelegraph.com/news/nsa-mulls-restrictions-on-ai-powered-cryptography-research-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796605020000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
+   "url": "<![CDATA[https://cointelegraph.com/news/cryptography-behind-tornado-cash-can-no-longer-be-trusted-ef-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796600971000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
+   "url": "<![CDATA[https://cointelegraph.com/magazine/crypto-fights-back-did-ai-find-a-secret-nsa-backdoor-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796599098000
+  },
+  {
+   "source": "The Block",
+   "title": "Saylor says Bitcoin remains secure against quantum threats, hints at Strategy BTC purchase",
+   "url": "https://www.theblock.co/news/business/2026-12-06-michael-saylor-strategy-bitcoin-purchase-quantum-transition-450824",
+   "ts": 1796596741000
+  },
+  {
+   "source": "The Block",
+   "title": "NSA weighs restrictions on AI-powered cryptography research as Google, OpenAI and Anthropic pause work: Reuters",
+   "url": "https://www.theblock.co/news/regulation/2026-12-06-nsa-weighs-restrictions-on-ai-powered-cryptography-research-as-google-openai-and-anthropic-pause-work-reuters-450823",
+   "ts": 1796594001000
+  },
+  {
+   "source": "The Block",
+   "title": "Vitalik Buterin says cryptography behind Ethereum’s validators is ‘no longer comfortably safe’",
+   "url": "https://www.theblock.co/news/defi/2026-12-06-vitalik-buterin-says-cryptography-behind-ethereums-validators-is-no-longer-comfortably-safe-450816",
+   "ts": 1796588020000
+  },
+  {
+   "source": "The Block",
+   "title": "Ethereum Foundation says widely used cryptography is weak, urges Tornado Cash users to withdraw funds",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-06-ethereum-foundation-says-widely-used-cryptography-is-weak-urges-tornado-cash-users-to-withdraw-funds-450811",
+   "ts": 1796577284000
+  },
+  {
+   "source": "Decrypt",
+   "title": "This a16z-Backed Project Says It Can Shield Bitcoin From Quantum Attacks Today—With a Laptop",
+   "url": "https://decrypt.co/384650/a16z-espresso-shield-bitcoin-quantum-attacks",
+   "ts": 1796572863000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Tornado Cash Users Told to 'Calmly' Withdraw Funds as Ethereum Foundation Flags BN254 Flaw",
+   "url": "https://decrypt.co/384656/tornado-cash-users-told-to-calmly-withdraw-as-ethereum-foundation-flags-bn254-flaw",
+   "ts": 1796570300000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Here’s what happened in crypto today",
+   "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796566800000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Payward wins conditional OCC approval for US national trust bank",
+   "url": "<![CDATA[https://cointelegraph.com/news/payward-wins-conditional-occ-approval-for-us-national-trust-bank?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796566080000
+  },
+  {
+   "source": "Decrypt",
+   "title": "What Is Amazon Ergo? The Open-Weights AI Model Built for Coding",
+   "url": "https://decrypt.co/resources/what-is-amazon-ergo-the-open-weights-ai-model-built-for-coding",
+   "ts": 1796565662000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "France’s DeFi liability proposal could leave platforms paying",
+   "url": "<![CDATA[https://cointelegraph.com/opinion/frances-defi-liability-proposal-could-leave-platforms-paying?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796565600000
+  },
+  {
+   "source": "Decrypt",
+   "title": "AI-Found Cryptography Weaknesses Not an 'Immediate Threat,' Say Anthropic and OpenAI",
+   "url": "https://decrypt.co/384652/ai-found-cryptography-weaknesses-not-an-immediate-threat-say-anthropic-and-openai",
+   "ts": 1796557078000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Meta has cut 1.5M teen accounts following Australia social media ban: Reuters",
+   "url": "<![CDATA[https://cointelegraph.com/news/meta-has-cut-15m-teen-accounts-following-australia-social-media-ban-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796553600000
+  },
   {
    "source": "Cointelegraph",
    "title": "OpenAI, Anthropic say cryptography has weaknesses but faces no immediate threat",
@@ -286,16 +388,22 @@
    "ts": 1796498781000
   },
   {
+   "source": "Decrypt",
+   "title": "Ripple CEO Says 2028 'No Longer Soon Enough' for Quantum-Safe XRP",
+   "url": "https://decrypt.co/384641/ripple-ceo-2028-no-longer-soon-enough-quantum-safe-xrp",
+   "ts": 1796490062000
+  },
+  {
    "source": "The Block",
    "title": "Kraken parent Payward wins conditional OCC approval for national trust bank",
    "url": "https://www.theblock.co/news/business/2026-12-05-kraken-parent-payward-wins-conditional-occ-approval-for-national-trust-bank-450777",
    "ts": 1796489196000
   },
   {
-   "source": "Cointelegraph",
-   "title": "Here’s what happened in crypto today",
-   "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796481060000
+   "source": "Decrypt",
+   "title": "If an AI Helps Hack Your Company, Who Pays? Big Companies Don’t Really Know",
+   "url": "https://decrypt.co/384639/if-ai-helps-hack-your-company-who-pays-big-companies",
+   "ts": 1796486462000
   },
   {
    "source": "Cointelegraph",
@@ -304,112 +412,16 @@
    "ts": 1796480580000
   },
   {
+   "source": "Decrypt",
+   "title": "From Bitcoin to Zcash: How Crypto Projects Are Moving to Go Quantum-Safe",
+   "url": "https://decrypt.co/384554/from-bitcoin-to-zcash-how-crypto-projects-are-moving-to-go-quantum-safe",
+   "ts": 1796479264000
+  },
+  {
    "source": "Cointelegraph",
    "title": "Bronx man charged with $6M crypto theft in Coinbase impersonation fraud",
    "url": "<![CDATA[https://cointelegraph.com/news/bronx-man-charged-with-6m-crypto-theft-in-coinbase-impersonation-fraud?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
    "ts": 1796466180000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Trump Media transfers $25M to cover margin call on Bitcoin-backed loan: Report",
-   "url": "<![CDATA[https://cointelegraph.com/news/trump-media-transfers-25m-to-cover-margin-call-on-bitcoin-backed-loan-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796456760000
-  },
-  {
-   "source": "The Block",
-   "title": "StanChart slashes bitcoin price targets, Metaplanet could sell $320 million of its BTC, and more",
-   "url": "https://www.theblock.co/newsletters/the-daily/2026-12-04-stanchart-bitcoin-price-targets-metaplanet-btc-more-crypto-news-450718",
-   "ts": 1796445060000
-  },
-  {
-   "source": "The Block",
-   "title": "Bitcoin’s drop forces Trump Media to send $25M to cover Blockchain.com margin call: Reuters",
-   "url": "https://www.theblock.co/news/business/2026-12-04-trump-media-25-million-margin-call-blockchain-com-bitcoin-loan-450761",
-   "ts": 1796435310000
-  },
-  {
-   "source": "The Block",
-   "title": "Twenty One Capital leapfrogs Metaplanet as second-largest bitcoin treasury as BTC sinks to $48,000",
-   "url": "https://www.theblock.co/news/business/2026-12-04-twenty-one-capital-leapfrogs-metaplanet-second-largest-bitcoin-treasury-btc-sinks-48000-450750",
-   "ts": 1796424641000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Why Metaplanet might sell Bitcoin to buy back its stock",
-   "url": "<![CDATA[https://cointelegraph.com/news/why-metaplanet-might-sell-bitcoin-to-buy-back-its-stock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796424366000
-  },
-  {
-   "source": "The Block",
-   "title": "Strategy’s MSTR stock continues fall as unrealized bitcoin losses near $23 billion",
-   "url": "https://www.theblock.co/news/markets/2026-12-04-strategy-mstr-stock-lowest-since-2024-bitcoin-unrealized-losses-450739",
-   "ts": 1796422411000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "FinCEN delays MEXC transfer ban by 30 days as exchange seeks resolution",
-   "url": "<![CDATA[https://cointelegraph.com/news/fincen-delays-mexc-transfer-ban-30-days-exchange-seeks-resolution?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796420913000
-  },
-  {
-   "source": "The Block",
-   "title": "Wall Street giant Fidelity files for NEAR and Hyperliquid ETFs",
-   "url": "https://www.theblock.co/news/regulation/2026-12-04-wall-street-giant-fidelity-files-for-near-and-hyperliquid-etfs-450740",
-   "ts": 1796420805000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Binance warns Chrome flaw could expose Android users’ saved passwords",
-   "url": "<![CDATA[https://cointelegraph.com/news/binance-warns-chrome-flaw-could-expose-android-users-saved-passwords?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796419132000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "‘Memecoins had to walk’ so tokenized RWAs could run: Solana exec",
-   "url": "<![CDATA[https://cointelegraph.com/interview/memecoins-had-to-walk-so-tokenized-rwas-could-run-solana-exec?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796416785000
-  },
-  {
-   "source": "The Block",
-   "title": "Democrats push to block World Liberty Financial bank charter after crypto turmoil",
-   "url": "https://www.theblock.co/news/regulation/2026-12-04-democrats-push-to-block-world-liberty-financial-bank-charter-after-crypto-turmoil-450714",
-   "ts": 1796416663000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Bitcoin exchange inflows reach highest level since FTX collapse",
-   "url": "<![CDATA[https://cointelegraph.com/news/bitcoin-exchange-inflows-hit-four-year-high-investor-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796415303000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Token Terminal to acquire Artemis’ crypto data business",
-   "url": "<![CDATA[https://cointelegraph.com/news/token-terminal-acquire-artemis-crypto-data-business?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796413930000
-  },
-  {
-   "source": "The Block",
-   "title": "AI threat is ‘equally, if not more worrisome’ than quantum threat, Aptos CEO says",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-04-ai-threat-equally-if-not-more-worrisome-than-quantum-threat-aptos-ceo-says-450668",
-   "ts": 1796413240000
-  },
-  {
-   "source": "The Block",
-   "title": "Bitcoin falls under $49,000 for the first time since February 2024 as liquidations top $1 billion",
-   "url": "https://www.theblock.co/news/markets/2026-12-04-bitcoin-falls-under-49000-first-time-february-2024-liquidations-near-1-billion-450679",
-   "ts": 1796411759000
-  },
-  {
-   "source": "The Block",
-   "title": "Standard Chartered halves bitcoin price targets through 2030 on AI and quantum risks",
-   "url": "https://www.theblock.co/news/markets/2026-12-04-standard-chartered-bitcoin-price-targets-revised-ai-quantum-risks-450663",
-   "ts": 1796408531000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "CFTC sets out public-interest test for prediction markets",
-   "url": "<![CDATA[https://cointelegraph.com/news/cftc-public-interest-test-prediction-markets-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796406529000
   }
  ],
  "narrative": null
