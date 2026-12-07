@@ -38,17 +38,16 @@ registra o que mudou desde ontem, **(3) melhora** o projeto em um passo pequeno 
 - Reintroduzir "não tomar dívida em acumulação": o looping na queda é estratégia dele (corrigido em 25/11/2026).
 - Colocar endereço de carteira ou identificador único em URL. Commitar arquivo que não é da rotina.
 
-## Estado atual (05/12/2026)
-**Queda forte:** BTC −19,7% · ETH −19,2% · SOL −18,3% · HYPE −11,8% em 24h (conferido na Coinbase) — o aviso de queda da Mesa
-está aceso. BTC US$ 41,6 mil · ETH US$ 1.274 · SOL US$ 53,70 · HYPE US$ 55,48. Regime: zona de fundo, tendência de baixa (score
-0,06, F&G 9). Liquidez americana neutra (2/5) → piso HF 3 / 2σ. Compra: BTC Excelente (91), SOL Excelente (91), HYPE Excelente (77),
-ETH Bom (73, 68% do risco). Venda: Evitar. Pools: **todas Evitar** (vol de 30d explodiu, queda sem perder força, taxa não paga o
-LVR, stable livre US$ 52,72). Empréstimos: looping ETH na AAVE Bom (71; GHO 7,46%; espaço ~US$ 849, HF 7,17); Kamino Evitar (SOL
-liquida US$ 25,52, **1,17σ**; P(tocar em 1 ano) 24%; voltar a 2σ = repagar ~US$ 228 ou depositar ~18,9 SOL). LST Neutro (50). VaR95
-30d −49%. CoinGecko: **−US$ 100,32** (negativo — não é yield; vem do lançamento em dobro de ETH/BTC tratado no /prints de 04/12).
-Patrimônio ~US$ 5.091. Dados chegaram no horário (agendador externo, 08:02 UTC).
+## Estado atual (07/12/2026)
+Sem queda forte nas últimas 24h (aviso apagado). Regime: zona de fundo, tendência de baixa (score 0,01, F&G 6). Liquidez americana
+neutra (2/5) → piso HF 3 / 2σ. Compra: BTC Excelente (91), SOL Excelente (91), ETH Bom (73, 66% do risco), **HYPE Bom (68)**.
+Venda: Evitar. Pools: todas Evitar (compra escalonada 31). Empréstimos: looping ETH na AAVE Bom (71; espaço ~US$ 1.085, HF 8,32);
+Kamino Evitar (SOL liquida US$ 25,52, sem espaço até 2σ). **LST Excelente (75)**. VaR95 30d −46%. CoinGecko US$ 1,53 a lançar
+(o −US$ 100 de 05/12 foi resolvido no /prints). Patrimônio ~US$ 6.279, dívida US$ 1.011. Aportes de 03–05/12 (R$ 3.300) lançados.
+Dados chegaram no horário (agendador externo, 08:02 UTC).
 
 ## Diário (1 linha por dia, mais recente em cima, manter ~30)
+- 07/12/2026 — **HYPE Excelente → Bom** (77 → 68) e **LST Neutro → Excelente** (50 → 75). Sem queda forte (aviso apagado). BTC/SOL 91 Excelente · ETH 73 Bom · Venda Evitar · Pools Evitar (31) · looping ETH 71 Bom (espaço US$ 849 → 1.085, HF 7,17 → 8,32) · Kamino Evitar. F&G 9 → 6. Alertas: **resolvido** CoinGecko negativo (−US$ 100 → +US$ 1,53); VaR 30d −49% → −46%; alerta "aporte há 9 dias" era falso (corrigido hoje). Dados no horário.
 - 05/12/2026 — **queda forte de ~19% em 24h** (BTC 51,8 → 41,6 mil). **Pools Bom → Evitar** (compra escalonada SOL 63 → 31: vol de 30d explodiu, queda sem perder força). **LST Excelente → Neutro** (75 → 50: ganho anual caiu para US$ 24 e o LST melhor tem TVL 0,1 bi). SOL 100 → 91 / BTC 91 / HYPE 77 Excelente · ETH 82 → 73 (Bom) · Venda Evitar · looping ETH 71 Bom (GHO 6,07% → 7,46%) · Kamino Evitar (1,58σ → 1,17σ). F&G 6 → 9. Alertas: CoinGecko virou −US$ 100 (era +238); VaR 30d −44% → −49%; aviso de queda aceso. Dados no horário.
 - 04/12/2026 — **Pools Evitar → Bom** (compra escalonada SOL/USDC 31 → 63: vol de 30d voltou a ≤ 1,15× a de 90d e a queda do SOL perdeu força; falta stable e a taxa ainda não paga o LVR). F&G 12 → 6. SOL 91 → 100 / BTC 91 / HYPE 77 Excelente · ETH 73 → 82 (segue Bom, 68% do risco) · Venda Evitar · looping ETH 71 Bom · Kamino Evitar (1,49σ → 1,58σ) · LST Excelente 75. Alertas: **novo** CoinGecko com US$ 238,78 a lançar (era US$ 0,38); demais iguais. Dados no horário (agendador externo, 08:02 UTC).
 - 03/12/2026 — **Pools Neutro → Evitar** (compra escalonada 50 → 31: vol de 30d explodiu acima de 1,15× a de 90d, queda sem perder força, LVR > taxa, sem stable). Queda forte: BTC −12% em 24h (US$ 52,8 mil). SOL 77 → 91 e BTC 100 → 91 (Excelente) · HYPE 77 Excelente · ETH 82 → 73 (segue Bom) · Venda Evitar · looping ETH 71 Bom · Kamino Evitar (1,70σ → 1,49σ) · LST Excelente 75. Alertas: os mesmos; Kamino piorou (repagar US$ 150 para voltar a 2σ); VaR95 30d −45%. Dados da Action não chegaram até 11:13 UTC → regerados à mão.
@@ -126,6 +125,7 @@ dele**.
   (precisa de um token com escopo só de Actions, criado por ele). Alternativa sem token: a rotina local regerar
   (já faz).
 - [x] [auto] **Aviso de queda no relatório da rotina** — ✅ 05/12/2026: `mesa-report.js` traz o campo `queda` (mesmo `crashDrops()` da página) e a linha "QUEDA FORTE" no texto; teste 10 em `tests/mesa-crash.test.js`.
+- [x] [auto] **Alerta de aporte não reconhecia os aportes novos** — ✅ 07/12/2026: `lastDca()` só aceitava nota com "DCA"; os aportes de 03–05/12 vêm como "APORTE …" e o alerta dizia "há 9 dias". Agora aceita "DCA" ou "APORTE" e ignora "recebido" (pagamento de trabalho). Teste em `tests/mesa.test.js`. ⚠️ O comando de cobrança no CLAUDE.md (rotina 2) tem o mesmo filtro "DCA" — fora da Mesa, fica para o /corrigir.
 - [ ] **Funding e open interest** (velo/coinglass) como critério da venda fracionada e do looping — testar fonte no runner antes.
 - [x] [auto] Testes do motor de sugestões — ✅ 03/12/2026: `tests/mesa.test.js` (notas de corte, veto, teto de concentração, euforia veta, looping liberado em acumulação, piso pela liquidez). Sem rede; não fixa números do dia.
 - [x] **Dados no horário** — ✅ 03/12/2026 (pedido do Lucas): causa = o GitHub atrasa o cron (medido 24/11–03/12: as
@@ -136,6 +136,7 @@ dele**.
   patrimônio/briefing de ontem, repetir a mesma receita neles.
 
 ## Histórico da rotina
+- 07/12/2026 — dados no horário; melhoria: alerta de aporte reconhece notas "APORTE" (era falso alarme de 9 dias) + teste.
 - 05/12/2026 — dados no horário; melhoria: aviso de queda forte dentro do relatório da rotina (`mesa-report.js` + teste).
 - 04/12/2026 — dados no horário (agendador externo funcionou no 1º dia); sem item `[auto]` aberto no Backlog → nada implementado, backtest proposto.
 - 03/12/2026 — Action sem rodar até 11:13 UTC → regerado à mão; melhoria: testes do motor de sugestões (`tests/mesa.test.js`).

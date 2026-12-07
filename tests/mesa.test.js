@@ -95,3 +95,16 @@ test('piso do looping segue a liquidez americana, nunca abaixo de HF 2', () => {
   ctx.S.q.liquidity = { floor: { hf: 4, sigma: 2.5 }, hfMin: 2 }; const tight = ctx.loopCapacity(ctx.S.L).aave.room;
   assert.ok(tight <= loose, 'aperto deu mais espaço que expansão');
 });
+
+test('lastDca: conta todo aporte de fora (DCA ou "APORTE"), nunca o recebido de trabalho', () => {
+  const ctx = loadMesa();
+  ctx.D.contributions = [
+    { date: '2026-11-27', usd: 36.1, note: 'aporte DCA SEMANAL - cobre duas sextas' },
+    { date: '2026-12-04', usd: 17.47, note: 'APORTE SEMANAL DA SEXTA - R$ 100,00' },
+    { date: '2026-12-05', usd: 118.01, note: 'APORTE EM FIAT - R$ 700,00' },
+    { date: '2026-12-06', usd: 46.1, note: 'recebido — pagamento externo em USDC (nao DCA)' }
+  ];
+  assert.strictEqual(ctx.lastDca().date, '2026-12-05');
+  ctx.D.contributions = [{ date: '2026-12-06', usd: 46.1, note: 'recebido — pagamento de trabalho (nao DCA)' }];
+  assert.strictEqual(ctx.lastDca(), null);
+});

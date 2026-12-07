@@ -901,7 +901,8 @@ function setNwRange(n) { S.nwRange = n; renderNwChart(S.L); }
 
 /* ─── alertas ────────────────────────────────────────────────────────────── */
 function lastDca() {
-  var c = (D.contributions || []).filter(function (x) { return x.note && /DCA/i.test(x.note); }).sort(function (a, b) { return b.date.localeCompare(a.date); });
+  // aporte de fora = nota com "DCA" ou "APORTE"; "recebido" (pagamento de trabalho) não conta
+  var c = (D.contributions || []).filter(function (x) { return x.note && /DCA|APORTE/i.test(x.note) && !/^\s*recebido/i.test(x.note); }).sort(function (a, b) { return b.date.localeCompare(a.date); });
   return c[0] || null;
 }
 function nextFriday() { var d = new Date(); d.setHours(0, 0, 0, 0); var add = (5 - d.getDay() + 7) % 7; d.setDate(d.getDate() + add); return d; }
