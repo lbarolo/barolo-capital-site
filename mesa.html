@@ -17,7 +17,7 @@
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Barolo Capital · Mesa DeFi</title>
 <link rel="stylesheet" href="ui-polish.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="lib/vendor/chart-4.4.1.min.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap');
 :root{
@@ -1423,7 +1423,7 @@ function renderQuant(L) {
 
 /* ─── gráficos com as compras (lazy) ───────────────────────────────────── */
 // Velas da Binance (reserva: Coinbase) desenhadas pela lightweight-charts 4.2.3 (Apache 2.0); compras de compras.js.
-var BC_LIB = 'https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js';
+var BC_LIB = 'lib/vendor/lightweight-charts-4.2.3.min.js';
 var BC_TF = { D: 'Diário', W: 'Semanal', M: 'Mensal' };
 S.bc = { asset: 'ETH', tf: 'D' };
 function renderBcTabs() {

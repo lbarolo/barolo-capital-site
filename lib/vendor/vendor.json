@@ -1,0 +1,41 @@
+{
+  "_comment": "Bibliotecas de terceiros servidas pelo proprio site (sem CDN). Para atualizar: baixar a versao nova, conferir o hash numa segunda fonte (unpkg + jsdelivr/cdnjs), trocar o arquivo, atualizar este manifesto e as referencias nas paginas. tests/vendor.test.js recalcula os hashes.",
+  "files": [
+    {
+      "file": "chart-4.4.1.min.js",
+      "name": "Chart.js",
+      "version": "4.4.1",
+      "license": "MIT",
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js",
+      "sha384": "sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD",
+      "checked": "2026-12-09: identico ao arquivo que as paginas ja fixavam por SRI"
+    },
+    {
+      "file": "chartjs-plugin-zoom-2.0.1.min.js",
+      "name": "chartjs-plugin-zoom",
+      "version": "2.0.1",
+      "license": "MIT",
+      "source": "https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js",
+      "sha384": "sha384-zPzbVRXfR492Sd5D+HydTYCxxgHAfgVO8KERbLlpeH5unsmbAEXrscGUUqLZG9BM",
+      "checked": "2026-12-09: identico em jsdelivr e unpkg"
+    },
+    {
+      "file": "chartjs-plugin-annotation-3.1.0.min.js",
+      "name": "chartjs-plugin-annotation",
+      "version": "3.1.0",
+      "license": "MIT",
+      "source": "https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.1.0/dist/chartjs-plugin-annotation.min.js",
+      "sha384": "sha384-3N9GHhCtN3CQef6tNfqgZlv7sQLYIkcChN+uaTZ7xVdzKYp/SjBNPxa92+hM7EAY",
+      "checked": "2026-12-09: identico em jsdelivr e unpkg"
+    },
+    {
+      "file": "lightweight-charts-4.2.3.min.js",
+      "name": "lightweight-charts (TradingView)",
+      "version": "4.2.3",
+      "license": "Apache-2.0",
+      "source": "https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js",
+      "sha384": "sha384-stKllnUqA9AD0gsKCuUtf5XlqAW7PwIgDagoNsTWkjkBmJ/GZ/uHTgEBxdLV2VSK",
+      "checked": "2026-12-09: identico em jsdelivr e unpkg"
+    }
+  ]
+}

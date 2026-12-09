@@ -19,8 +19,9 @@
    só em `secrets.*` nas Actions.
 5. **Actions:** `permissions:` mínimas; nenhum `echo` de secret; versões de actions fixadas;
    scripts não imprimem endereço (o `eth-sweep` imprime só índice de carteira).
-6. **Scripts de CDN:** versão fixa (sem `@latest`), só de hosts conhecidos (cdnjs, jsdelivr,
-   fontes Google/Fontshare). Listar os que não têm SRI (informativo).
+6. **Scripts de CDN:** desde 09/12/2026 NENHUM `<script>` vem de CDN — Chart.js, plugins e
+   lightweight-charts ficam em `lib/vendor/` (manifesto `vendor.json` com hash; `tests/vendor.test.js`
+   barra CDN de volta). Só restam fontes Google/Fontshare (CSS, não script). Qualquer script externo novo = achado.
 7. **Address poisoning** (quando o Lucas pedir ou houver print de transação): conferir endereço
    **inteiro**, desconfiar de token com nome imitando USDT/ETH (caractere invisível, cirílico,
    Unicode), e de endereço que copia só o começo e o fim.
@@ -53,13 +54,14 @@
 - [MÉDIO · Lucas] **Extensão Pocket Universe injetando 1,600% nos swaps** (ver o caso de 10/11/2026 abaixo). Ação dele: desligar o *insurance/coverage* nas opções da extensão (a taxa só para 24h depois, por desenho) ou remover a extensão; e, no próximo swap, conferir se o coletor terminado em `a40ad9` ainda aparece. Em 3–4 swaps/mês a tarifa custa ~US$ 100/ano, mais que o yield líquido mensal do lending. (10/11/2026)
 - [MÉDIO · Lucas] Dado pessoal em `.md` público (os `.md` saíram do site em 07/11, mas o repo segue público no GitHub): idade ("31 anos"), renda necessária, saúde. Decidir se tira. (22/10/2026)
 - [INFO · Lucas] Login ADM/102030 do index é só client-side e não protege nada; assumir como atalho ou usar StatiCrypt/Cloudflare Access. (22/10/2026)
-- [BAIXA] SRI/versão fixa nas libs lazy (zoom/annotation em `ferramentas.html`, Chart.js em `pools.html` lazy) e `sync-emprestimos.yml` ainda em checkout/setup-node v4. (22/10/2026)
+- [BAIXA] `sync-emprestimos.yml` ainda em checkout/setup-node v4. (22/10/2026; a parte de SRI/libs lazy foi resolvida em 09/12/2026 — libs agora hospedadas no repo)
 - [MÉDIO · Lucas] Restringir por domínio as chaves Alchemy, Helius e Blockfrost nos painéis de
   cada provedor (pendente desde 14/09/2026).
 - [INFO] Repositório dentro do OneDrive (objetos temporários no `.git`) — considerar mover para
   fora do OneDrive (14/09/2026).
 
 ## Resolvidos
+- 09/12/2026 — **libs de gráfico hospedadas no repo, fora de CDN** (motivo: boato de invasão da Cloudflare, não confirmado; `cdnjs` é da Cloudflare e o jsDelivr também usa a rede dela). Chart.js 4.4.1, chartjs-plugin-zoom 2.0.1, chartjs-plugin-annotation 3.1.0 e lightweight-charts 4.2.3 em `lib/vendor/` (+ `vendor.json` com SHA-384 e fonte). Chart.js conferido contra o SRI que as páginas já fixavam; os outros 3 idênticos em jsDelivr e unpkg. 7 páginas + bundle de `emprestimos.html` (que carregava Chart.js 4.4.0 do jsDelivr SEM SRI) trocados; versão única 4.4.1 (antes 4.4.0 no `ferramentas` e `emprestimos`). DNS/hospedagem já não passavam pela Cloudflare (nameservers do Registro.br → GitHub Pages).
 - 24/11/2026 — gatilho `workflow_run` do `pages.yml` CONFIRMADO em produção: os runs #124–#134 vieram dele (após cada robô de dados) e publicaram sozinhos. Falhas intermitentes tratadas em `083872b` (ver caderno corrigir).
 - 07/11/2026 · `edca504` — Pages não serve mais o repo inteiro: `scripts/build-pages.js` monta `_site/` só com 6 `.html`, `lib/`, `data.js`, JSONs de dados, `ui-polish.css`, `robots.txt`, `CNAME`, `.nojekyll`; `pages.yml` publica (Source do Pages = GitHub Actions, trocado pelo Lucas). Verificado ao vivo: `CLAUDE.md`, `QUANT.md`, `agentes/`, `tests/`, `scripts/`, `.claude/`, `package.json`, `.github/` dão 404; site e dados 200. `tests/pages-build.test.js` barra arquivo privado e referência quebrada. **Arquivo novo que o site passa a usar → acrescentar em `FILES`/`DIRS` do `build-pages.js`** (o teste avisa). Reverter: Source = "Deploy from a branch".
 - 22/10/2026 · `31ad424` — XSS via nome de pool do GeckoTerminal (`pools.html`, `escHtml` + id [0-9A-Za-z]); Chart.js com SRI e 3 libs de CDN sem uso removidas; CSP mínima (object-src/base-uri/form-action); iframes de dApps com sandbox/referrerpolicy e sem `allow=*`; blocos mortos com NFT ID (pools) e chaves/carteiras (portfolio) removidos; escapes de dado local em `ferramentas.html`; `eth-sweep.yml` com `permissions: contents: read`.

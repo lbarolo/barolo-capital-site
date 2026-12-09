@@ -48,12 +48,13 @@ function build(outDir) {
 }
 
 // Referências locais (src/href/fetch/strings) a arquivos com extensão do site.
-const REF_RE = /(?:src=|href=|fetch\(|['"])\s*['"]?((?:\.\/)?(?:lib\/)?[A-Za-z0-9_-]+\.(?:js|css|json|html))['"]/g;
+const REF_RE = /(?:src=|href=|fetch\(|['"])\s*['"]?((?:lib\/vendor\/[A-Za-z0-9_.-]+?|(?:\.\/)?(?:lib\/)?[A-Za-z0-9_-]+)\.(?:js|css|json|html))['"]/g;
 
 function brokenRefs(out) {
   const bad = new Set();
   let refs = 0;
-  for (const f of walk(out).filter(f => /\.(html|js)$/.test(f))) {
+  // lib/vendor = código de terceiros (strings internas como require('chart.js') não são referências do site)
+  for (const f of walk(out).filter(f => /\.(html|js)$/.test(f) && !/[\\/]lib[\\/]vendor[\\/]/.test(f))) {
     const t = fs.readFileSync(f, 'utf8');
     let m;
     REF_RE.lastIndex = 0;

@@ -1034,6 +1034,10 @@ A Action `pages.yml` roda `scripts/build-pages.js`, que monta `_site/` só com o
 senão ele não vai ao ar e `tests/pages-build.test.js` falha apontando a referência quebrada. A Action também
 republica ao fim de cada robô de dados (`workflow_run`), porque commits feitos com `GITHUB_TOKEN` não disparam
 `push`. Reverter: Source = "Deploy from a branch".
+**Bibliotecas de terceiros (desde 09/12/2026):** Chart.js, plugins de zoom/annotation e lightweight-charts ficam em
+`lib/vendor/` (com `vendor.json`: versão, fonte e SHA-384) — **nenhum `<script>` vem de CDN**. `tests/vendor.test.js`
+barra CDN de volta e confere os hashes. Para atualizar uma lib: baixar, conferir o hash numa 2ª fonte, trocar o
+arquivo, atualizar `vendor.json` e as referências.
 
 ---
 
