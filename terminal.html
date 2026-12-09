@@ -88,13 +88,11 @@ nav .btn-sm{font-size:10px;padding:4px 10px;letter-spacing:.08em;}
 #tb .main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:12px;margin-bottom:12px}
 #tb .chartwrap{position:relative;height:540px;padding:0;overflow:hidden}
 #tb canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
-#tb .tip{position:absolute;pointer-events:none;background:var(--s1);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.45;display:none;z-index:3;width:310px;white-space:normal;box-shadow:0 8px 28px rgba(0,0,0,.35);font-family:inherit}
-#tb .tip .th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}#tb .tip .th b{font-size:13px}
-#tb .tip .og{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:2px 8px;font-family:var(--mono,ui-monospace,monospace);font-size:12px;margin-bottom:4px}#tb .tip .og span{color:var(--mut)}
-#tb .tip .sx{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:8px 0 3px;border-top:1px solid var(--ln);padding-top:6px}
-#tb .tip .ln{margin:2px 0}#tb .tip .ln i{font-style:normal;display:inline-block;width:16px}
-#tb .tip .pv{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:600;margin-bottom:4px}
-#tb .tip .pv.t{background:rgba(248,81,73,.15);color:var(--dn)}#tb .tip .pv.f{background:rgba(63,185,80,.15);color:var(--upc)}
+#tb .tip{position:absolute;pointer-events:none;background:var(--s1);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.4;display:none;z-index:3;width:228px;white-space:normal;box-shadow:0 6px 18px rgba(0,0,0,.3);font-family:inherit;opacity:.97}
+#tb .tip .th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;font-size:12.5px}
+#tb .tip .og{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:1px 6px;font-family:var(--mono,ui-monospace,monospace);font-size:11.5px}#tb .tip .og span{color:var(--mut);font-family:inherit;font-size:10.5px}
+#tb .tip .ln{margin-top:4px;font-size:11.5px}#tb .tip .ln i{font-style:normal;font-size:8px;margin-right:5px;vertical-align:2px}#tb .tip .ln i.in{color:#4DA6FF}
+#tb .tip .cur{margin-top:6px;padding-top:5px;border-top:1px solid var(--ln);font-size:10.5px;color:var(--mut)}#tb .tip .cur b{color:var(--tx)}
 #tb .gloss summary{cursor:pointer;font-size:13px;font-weight:500;list-style:none}#tb .gloss summary::-webkit-details-marker{display:none}
 #tb .gloss summary::before{content:'▸ ';color:var(--neon)}#tb .gloss[open] summary::before{content:'▾ '}
 #tb .gloss .gg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 24px;margin-top:10px;font-size:12.5px}
@@ -487,36 +485,23 @@ function tbCandle(v,pv){const body=Math.abs(v.c-v.o),rg=v.h-v.l;if(!(rg>0))retur
  if(pv&&!up&&pv.c>pv.o&&v.c<=pv.o&&v.o>=pv.c)return['Engolfo de baixa','corpo vermelho cobre toda a vela verde anterior: virada vendedora'];
  if(body/rg>0.7)return up?['Vela de força compradora','fechou perto da máxima, quase sem pavio']:['Vela de força vendedora','fechou perto da mínima, quase sem pavio'];
  return null}
-function tbTip(R,O,i,py){const b=O.b,v=b[i],pv=b[i-1],X=tbCtx(O),tfw=O.bpy<100,unit=tfw?'semanas':'dias';const L=[];const ln=(ic,t)=>`<div class="ln"><i>${ic}</i>${t}</div>`;
- const chg=pv?v.c/pv.c-1:null;
- let h=`<div class="th"><b>${dt(v.t)}</b><span class="mu">vela ${tfw?'semanal':'diária'}${i===b.length-1?' · em formação':''}</span></div>`;
- h+=`<div class="og"><span>Abertura</span><b>$${fp(v.o)}</b><span>Máxima</span><b>$${fp(v.h)}</b><span>Fechamento</span><b class="${cls(v.c-v.o)}">$${fp(v.c)}</b><span>Mínima</span><b>$${fp(v.l)}</b></div>`;
- h+=`<div class="mu" style="font-size:11.5px">${chg!=null?`<span class="${cls(chg)}">${pc(chg)}</span> vs fechamento anterior · `:''}amplitude ${pc(v.h/v.l-1)}${X.vavg[i]?` · volume <b class="${v.qv/X.vavg[i]>1.5?'al':''}">${f(v.qv/X.vavg[i],1)}×</b> a média`:''}</div>`;
- // padrão de topo/fundo
- const pz=[];if(X.piv[i]>0)pz.push(`<span class="pv t">TOPO LOCAL</span> maior máxima de ±${X.k} ${unit}. Topos passados viram <b>resistência</b> — zona onde a venda já apareceu.`);
- if(X.piv[i]<0)pz.push(`<span class="pv f">FUNDO LOCAL</span> menor mínima de ±${X.k} ${unit}. Fundos passados viram <b>suporte</b> — zona onde a compra já apareceu.`);
- if(!X.piv[i]&&i>=X.k&&i>b.length-1-X.k){const w=b.slice(Math.max(0,i-X.k),i+1);if(v.h>=Math.max(...w.map(x=>x.h)))pz.push(`<span class="mu">Máxima de ${X.k} ${unit} — topo ainda não confirmado (faltam velas depois).</span>`);if(v.l<=Math.min(...w.map(x=>x.l)))pz.push(`<span class="mu">Mínima de ${X.k} ${unit} — fundo ainda não confirmado (faltam velas depois).</span>`)}
- const w52=b.slice(Math.max(0,i-51),i+1),hi52=Math.max(...w52.map(x=>x.h)),lo52=Math.min(...w52.map(x=>x.l));
- pz.push(`Fechou ${pc(v.c/hi52-1,0)} da máxima e ${pc(v.c/lo52-1,0)} da mínima das últimas 52 velas.`);
- const cd=tbCandle(v,pv);if(cd)pz.push(`<b>${cd[0]}</b>: ${cd[1]}.`);
- h+=`<div class="sx">Padrão da vela</div>`+pz.map(t=>`<div class="ln">${t}</div>`).join('');
- // zonas
- h+=`<div class="sx">Em que zona fechou</div>`;
- const vp=O.vp,inVA=v.c>=vp.val&&v.c<=vp.vah;
- h+=ln('▥',inVA?`<b>Dentro da área de valor</b> ($${fp(vp.val)}–$${fp(vp.vah)}): zona de acumulação, onde 70% do volume das últimas ${tfw?52:180} velas negociou. ${pc(v.c/vp.poc-1,1)} do POC $${fp(vp.poc)}.`:v.c>vp.vah?`<b>Acima da área de valor</b>: preço aceito acima da acumulação; o topo dela ($${fp(vp.vah)}) vira suporte.`:`<b>Abaixo da área de valor</b>: fora da acumulação; o fundo dela ($${fp(vp.val)}) vira resistência.`);
- const ch=O.ch,j=i-ch.i0;if(j>=0){const sg=Math.log(v.c/ch.at(0,j))/ch.sd;const tx=sg<=-1.5?'esticado para baixo — região barata da tendência de 3 anos':sg<=-0.5?'metade de baixo do canal':sg<0.5?'meio do canal — preço justo da tendência':sg<1.5?'metade de cima do canal':'esticado para cima — região cara, perto de +2σ';h+=ln('∿',`Canal <b class="${sg<-1?'up':sg>1?'dn':''}">${sg>0?'+':''}${f(sg,1)}σ</b>: ${tx}.`)}
- const mas=O.ma.filter(m=>m.a[i]!=null).map(m=>`<span class="${v.c>m.a[i]?'up':'dn'}">${v.c>m.a[i]?'acima':'abaixo'}</span> ${m.n}`);if(mas.length)h+=ln('≈',mas.join(' · '));
- const r=X.rsi[i],z=X.z[i];const rt=r==null?'':r<30?' sobrevendido':r>70?' sobrecomprado':'';const zt=z==null?'':z<-2?' — queda esticada (gatilho da Reversão)':z>2?' — alta esticada':'';
- if(r!=null||z!=null)h+=ln('↕',`RSI <b class="${r<30?'up':r>70?'dn':''}">${f(r,0)}</b>${rt} · z-score <b class="${z<-2?'up':z>2?'dn':''}">${f(z,2)}</b>${zt}`);
- // sinais na vela
- const sg=[];[['A','Tendência'],['B','Reversão']].forEach(([s,n])=>O[s].tr.forEach(t=>{if(t.ei===i)sg.push(ln('▲',`<b class="up">Entrada ${n}</b> a $${fp(t.ep)}`));if(!t.open&&t.xi===i)sg.push(ln('▼',`<b class="${cls(t.ret)}">Saída ${n}</b> ${pc(t.ret)}${t.stop?' (stop)':''}`))}));
- if(sg.length)h+=`<div class="sx">Sinal nesta vela</div>`+sg.join('');
- // cursor
- const lv=[...O.targets.map((t,k)=>[`T${k+1}`,t.p]),...O.supports.map(s=>['S',s.p]),['STOP',O.stop],['POC',vp.poc],['VAH',vp.vah],['VAL',vp.val],...X.live.map(z=>[z.t>0?`topo ${dt(b[z.i].t)}`:`fundo ${dt(b[z.i].t)}`,z.p])];
- const nr=lv.map(([n,p])=>({n,p,d:Math.abs(Math.log(p/py))})).filter(x=>x.d<0.03).sort((a,b)=>a.d-b.d).slice(0,3);
- h+=`<div class="sx">Cursor em $${fp(py)}</div>`+ln('⌖',`${pc(py/R.P-1,1)} do preço atual${nr.length?` · perto de ${nr.map(x=>`<b>${x.n}</b> $${fp(x.p)}`).join(', ')}`:''}`);
+function tbTip(R,O,i,py){const b=O.b,v=b[i],pv=b[i-1],X=tbCtx(O),unit=O.bpy<100?'sem.':'dias';const chg=pv?v.c/pv.c-1:null;
+ let h=`<div class="th"><b>${dt(v.t)}</b>${chg!=null?`<b class="${cls(chg)}">${pc(chg)}</b>`:''}</div>`;
+ h+=`<div class="og"><span>Abertura</span><b>${fp(v.o)}</b><span>Máxima</span><b>${fp(v.h)}</b><span>Fechamento</span><b class="${cls(v.c-v.o)}">${fp(v.c)}</b><span>Mínima</span><b>${fp(v.l)}</b></div>`;
+ const L=[];const ln=(c,t)=>L.push(`<div class="ln"><i class="${c}">●</i>${t}</div>`);
+ if(X.piv[i]>0)ln('dn',`<b>Topo local</b> (±${X.k} ${unit}) — vira resistência`);
+ if(X.piv[i]<0)ln('up',`<b>Fundo local</b> (±${X.k} ${unit}) — vira suporte`);
+ [['A','Tendência'],['B','Reversão']].forEach(([s,n])=>O[s].tr.forEach(t=>{if(t.ei===i)ln('up',`<b>Entrada ${n}</b>`);if(!t.open&&t.xi===i)ln(t.ret>0?'up':'dn',`<b>Saída ${n}</b> ${pc(t.ret)}`)}));
+ const vp=O.vp;if(v.c>=vp.val&&v.c<=vp.vah)ln('in','Na <b>zona de acumulação</b>');
+ const ch=O.ch,j=i-ch.i0;if(j>=0){const sg=Math.log(v.c/ch.at(0,j))/ch.sd;if(sg<=-1.5)ln('up',`Canal ${f(sg,1)}σ — <b>barato</b> na tendência`);else if(sg>=1.5)ln('dn',`Canal +${f(sg,1)}σ — <b>esticado</b>`)}
+ const r=X.rsi[i];if(r!=null&&r<30)ln('up',`RSI ${f(r,0)} — sobrevendido`);if(r!=null&&r>70)ln('dn',`RSI ${f(r,0)} — sobrecomprado`);
+ if(X.vavg[i]&&v.qv/X.vavg[i]>1.5)ln('al',`Volume ${f(v.qv/X.vavg[i],1)}× a média`);
+ const cd=tbCandle(v,pv);if(cd&&L.length<4)ln('mu',cd[0]);
+ const lv=[...O.targets.map((t,k)=>[`T${k+1}`,t.p]),...O.supports.map(s=>['S',s.p]),['STOP',O.stop],['POC',vp.poc],...X.live.map(z=>[z.t>0?'topo':'fundo',z.p])];
+ const nr=lv.map(([n,p])=>({n,p,d:Math.abs(Math.log(p/py))})).filter(x=>x.d<0.015).sort((a,b)=>a.d-b.d)[0];
+ h+=L.slice(0,4).join('');
+ h+=`<div class="cur">cursor $${fp(py)}${nr?` · perto de <b>${nr.n}</b>`:''}</div>`;
  return h}
-
 // gráfico
 const cv=$('#tb-cv'),tip=$('#tb-tip');let G=null;
 function drawChart(){
@@ -567,7 +552,7 @@ function tbHover(cx,cy){if(!G)return;const r=cv.getBoundingClientRect();const mx
  drawChart();const x=cv.getContext('2d');x.strokeStyle=G.MU;x.setLineDash([3,3]);x.beginPath();x.moveTo(G.X(i),G.padT);x.lineTo(G.X(i),G.padT+G.chH);x.moveTo(G.padL,my);x.lineTo(G.padL+G.cw,my);x.stroke();x.setLineDash([]);
  const py=Math.exp(G.L1-(my-G.padT)/G.chH*(G.L1-G.L0));
  tip.innerHTML=tbTip(G.R,G.O,i,py);tip.style.display='block';
- const tw=tip.offsetWidth,th=tip.offsetHeight,W=cv.clientWidth,H=cv.clientHeight;let lx=mx+18;if(lx+tw>W-8)lx=mx-18-tw;if(lx<8)lx=8;let ty=my-th/2;ty=Math.max(8,Math.min(ty,H-th-8));tip.style.left=lx+'px';tip.style.top=ty+'px'}
+ const tw=tip.offsetWidth,th=tip.offsetHeight,W=cv.clientWidth,H=cv.clientHeight;let lx=mx+18;if(lx+tw>W-8)lx=mx-18-tw;if(lx<8)lx=8;let ty=my+16;if(ty+th>H-8)ty=my-16-th;ty=Math.max(8,Math.min(ty,H-th-8));tip.style.left=lx+'px';tip.style.top=ty+'px'}
 // zoom e arrasto (estilo TradingView)
 const CVD={drag:null};let TT=null;
 function tbResetView(){S.vn=null;S.voff=0;S.ys=1;tip.style.display='none';drawChart()}
