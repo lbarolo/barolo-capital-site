@@ -87,7 +87,7 @@ nav .btn-sm{font-size:10px;padding:4px 10px;letter-spacing:.08em;}
 #tb .grp span{font-size:11px;color:var(--mut);margin-right:4px;letter-spacing:.08em;text-transform:uppercase}
 #tb .main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:12px;margin-bottom:12px}
 #tb .chartwrap{position:relative;height:540px;padding:0;overflow:hidden}
-#tb canvas{display:block;width:100%;height:100%}
+#tb canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
 #tb .tip{position:absolute;pointer-events:none;background:var(--s1);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.45;display:none;z-index:3;width:310px;white-space:normal;box-shadow:0 8px 28px rgba(0,0,0,.35);font-family:inherit}
 #tb .tip .th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}#tb .tip .th b{font-size:13px}
 #tb .tip .og{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:2px 8px;font-family:var(--mono,ui-monospace,monospace);font-size:12px;margin-bottom:4px}#tb .tip .og span{color:var(--mut)}
@@ -169,9 +169,11 @@ nav .btn-sm{font-size:10px;padding:4px 10px;letter-spacing:.08em;}
  <div class="tools">
   <div class="grp"><span>Tempo</span><button data-tf="1w" class="on">1S</button><button data-tf="1d">1D</button></div>
   <div class="grp"><span>Janela</span><button data-rg="52">1a</button><button data-rg="104" class="on">2a</button><button data-rg="208">4a</button><button data-rg="9999">Tudo</button></div>
+  <div class="grp"><span>Zoom</span><button id="tb-zi" title="Aproximar">+</button><button id="tb-zo" title="Afastar">−</button><button id="tb-zr" title="Voltar à janela escolhida">⟲</button></div>
   <div class="grp"><span>Sinal no gráfico</span><button data-st="A" class="on">Tendência</button><button data-st="B">Reversão</button></div>
  </div>
 
+ <div class="mu" style="font-size:11.5px;margin:-4px 0 8px">Roda do mouse = zoom · arrastar o gráfico = voltar no tempo · arrastar a escala de preço (direita) = esticar/achatar · duplo clique = volta ao normal · no celular: arraste para o lado e pince para zoom</div>
  <div class="main">
   <div class="card chartwrap">
    <div class="legend" id="tb-legend"></div>
@@ -403,7 +405,7 @@ function renderRadar(){
   <div class="row mono" style="font-size:12px;margin-top:4px"><span class="mu">7d <span class="${cls(R.ch7)}">${pc(R.ch7)}</span> · 30d <span class="${cls(R.ch30)}">${pc(R.ch30)}</span></span><span>nota <b>${f(sc.tot,0)}</b></span></div>
   <div class="bar"><i style="width:${sc.tot}%;background:${c==='g'?'var(--upc)':c==='a'?'var(--al)':'var(--dn)'}"></i></div>
   <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><span class="tag ${sA?'g':''}">Tendência 1S: ${sA?'comprado':'fora'}</span><span class="tag ${sB?'g':''}">Reversão 1S: ${sB?'comprado':'fora'}</span></div></div>`}).join('');
- document.querySelectorAll('#tb .rc').forEach(el=>el.onclick=()=>{S.sel=el.dataset.k;renderAll()});
+ document.querySelectorAll('#tb .rc').forEach(el=>el.onclick=()=>{S.sel=el.dataset.k;S.vn=null;S.voff=0;S.ys=1;renderAll()});
 }
 function renderStatus(){
  const R=S.res[S.sel];if(!R)return;const O=R[S.tf],str=S.st==='A'?O.A:O.B,t=str.st.open,nm=S.st==='A'?'Tendência':'Reversão';const b=O.b;
@@ -521,18 +523,19 @@ function drawChart(){
  const R=S.res[S.sel];if(!R)return;const O=R[S.tf];const b=O.b;const dpr=window.devicePixelRatio||1;
  const CS=getComputedStyle(document.getElementById('tb'));const C_UP=CS.getPropertyValue('--upc').trim()||'#3fb950',C_DN=CS.getPropertyValue('--dn').trim()||'#f85149',C_BG=getComputedStyle(document.body).backgroundColor||'#0e0e12',C_AC=CS.getPropertyValue('--neon').trim()||'#c9a050',C_TX=CS.getPropertyValue('--tx').trim()||'#e8dfc8',C_MU=CS.getPropertyValue('--mut').trim()||'#8a7a62',C_LN=CS.getPropertyValue('--ln').trim()||'#2a2620';
  const W0=cv.clientWidth,H0=cv.clientHeight;cv.width=W0*dpr;cv.height=H0*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W0,H0);
- const n=Math.min(S.tf==='1w'?S.rg:Math.round(S.rg*7),b.length);const i0=b.length-n;const vis=b.slice(i0);
+ const nDef=Math.min(S.tf==='1w'?S.rg:Math.round(S.rg*7),b.length);const n=Math.max(12,Math.min(S.vn||nDef,b.length));S.voff=Math.max(0,Math.min(Math.round(S.voff||0),b.length-n));const end=b.length-S.voff;const i0=end-n;const vis=b.slice(i0,end);
  const padL=10,padR=150,padT=36,padB=28,VPW=70;const cw=W0-padL-padR,chH=H0-padT-padB;
  const lv=[...O.targets.map(t=>t.p),O.stop,...O.supports.map(s=>s.p)];
- let lo=Math.min(...vis.map(v=>v.l),...lv),hi=Math.max(...vis.map(v=>v.h),...lv);lo*=0.95;hi*=1.05;
- const L0=Math.log(lo),L1=Math.log(hi);const Y=p=>padT+(1-(Math.log(p)-L0)/(L1-L0))*chH;const bw=cw/n;const X=i=>padL+(i-i0+.5)*bw;
+ const lvU=S.voff?[]:lv;let lo=Math.min(...vis.map(v=>v.l),...lvU),hi=Math.max(...vis.map(v=>v.h),...lvU);lo*=0.95;hi*=1.05;
+ const Lm=(Math.log(lo)+Math.log(hi))/2,Lh=(Math.log(hi)-Math.log(lo))/2*(S.ys||1);const L0=Lm-Lh,L1=Lm+Lh;lo=Math.exp(L0);hi=Math.exp(L1);const Y=p=>padT+(1-(Math.log(p)-L0)/(L1-L0))*chH;const bw=cw/n;const X=i=>padL+(i-i0+.5)*bw;
  // grade
  x.font='11px ui-monospace,Menlo,monospace';x.strokeStyle=C_LN;x.fillStyle=C_MU;x.lineWidth=1;
  const raw=(hi-lo)/7,mag=Math.pow(10,Math.floor(Math.log10(raw)));const step=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw);const ticks=[];for(let p=Math.ceil(lo/step)*step;p<hi;p+=step)ticks.push(p);
  const tk=ticks.length>9?ticks.filter((_,i)=>i%Math.ceil(ticks.length/9)===0):ticks;
  tk.forEach(p=>{const y=Y(p);x.beginPath();x.moveTo(padL,y);x.lineTo(padL+cw,y);x.stroke();x.fillText('$'+fp(p),padL+cw+VPW+8,y+4)});
  // eixo x
- let lastM='',lastX=-999;vis.forEach((v,k)=>{const d=new Date(v.t);const m=S.tf==='1w'?(d.getMonth()%6===0?d.getFullYear()+'/'+(d.getMonth()+1):''):(d.getDate()<=1||(n<120&&d.getDate()===15)?d.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}):'');const key=S.tf==='1w'?d.getFullYear()+'-'+d.getMonth():m;if(m&&key!==lastM&&X(i0+k)-lastX>72){lastM=key;const xx=X(i0+k);lastX=xx;x.fillStyle=C_MU;x.fillText(m,xx-14,H0-9);x.strokeStyle=C_LN;x.beginPath();x.moveTo(xx,padT);x.lineTo(xx,padT+chH);x.stroke()}});
+ let lastM='',lastX=-999;vis.forEach((v,k)=>{const d=new Date(v.t);const m=S.tf==='1w'?((n<=80||d.getMonth()%6===0)?d.getFullYear()+'/'+(d.getMonth()+1):''):(n<120?([1,8,15,22].includes(d.getDate())?d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''):(d.getDate()<=1?d.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}):''));const key=S.tf==='1w'?d.getFullYear()+'-'+d.getMonth():m;if(m&&key!==lastM&&X(i0+k)-lastX>72){lastM=key;const xx=X(i0+k);lastX=xx;x.fillStyle=C_MU;x.fillText(m,xx-14,H0-9);x.strokeStyle=C_LN;x.beginPath();x.moveTo(xx,padT);x.lineTo(xx,padT+chH);x.stroke()}});
+ x.save();x.beginPath();x.rect(padL,padT,cw,chH);x.clip();
  // canal
  const ch=O.ch;const cs=Math.max(ch.i0,i0);
  [[2,'rgba(255,90,110,.55)'],[1,'rgba(255,176,32,.45)'],[0,'rgba(242,245,243,.25)'],[-1,'rgba(77,166,255,.45)'],[-2,'rgba(0,230,118,.55)']].forEach(([k,col])=>{x.strokeStyle=col;x.setLineDash(k===0?[2,4]:[6,4]);x.beginPath();for(let i=cs;i<b.length;i++){const p=ch.at(k,i-ch.i0);const yy=Y(p);i===cs?x.moveTo(X(i),yy):x.lineTo(X(i),yy)}x.stroke()});x.setLineDash([]);
@@ -543,36 +546,48 @@ function drawChart(){
  vis.forEach((v,k)=>{const i=i0+k,xx=X(i),up=v.c>=v.o;x.strokeStyle=x.fillStyle=up?C_UP:C_DN;x.beginPath();x.moveTo(xx,Y(v.h));x.lineTo(xx,Y(v.l));x.stroke();const y1=Y(Math.max(v.o,v.c)),y2=Y(Math.min(v.o,v.c));const ww=Math.max(1,bw*.62);if(up){x.fillRect(xx-ww/2,y1,ww,Math.max(1,y2-y1))}else x.fillRect(xx-ww/2,y1,ww,Math.max(1,y2-y1))});
  // topos e fundos locais + zonas de interesse ainda vivas
  const X_=tbCtx(O);x.lineWidth=1.2;for(let i=i0;i<b.length;i++){const t=X_.piv[i];if(!t)continue;const yy=t>0?Y(b[i].h)-5:Y(b[i].l)+5;x.strokeStyle=t>0?C_DN:C_UP;x.beginPath();x.arc(X(i),yy,3,0,7);x.stroke()}x.lineWidth=1;
- x.font='10px ui-monospace,Menlo,monospace';X_.live.slice(-12).forEach(zn=>{const st=Math.max(zn.i,i0),yy=Y(zn.p);if(yy<padT||yy>padT+chH)return;x.strokeStyle=zn.t>0?'rgba(248,81,73,.45)':'rgba(63,185,80,.45)';x.setLineDash([1,3]);x.beginPath();x.moveTo(X(st),yy);x.lineTo(padL+cw,yy);x.stroke();x.setLineDash([]);x.fillStyle=zn.t>0?C_DN:C_UP;x.globalAlpha=.8;x.fillText((zn.t>0?'topo ':'fundo ')+'$'+fp(zn.p),Math.min(X(st)+5,padL+cw-80),yy+(zn.t>0?-3:11));x.globalAlpha=1});x.font='11px ui-monospace,Menlo,monospace';
+ x.font='10px ui-monospace,Menlo,monospace';X_.live.slice(-12).forEach(zn=>{if(zn.i>=end)return;const st=Math.max(zn.i,i0),yy=Y(zn.p);if(yy<padT||yy>padT+chH)return;x.strokeStyle=zn.t>0?'rgba(248,81,73,.45)':'rgba(63,185,80,.45)';x.setLineDash([1,3]);x.beginPath();x.moveTo(X(st),yy);x.lineTo(padL+cw,yy);x.stroke();x.setLineDash([]);x.fillStyle=zn.t>0?C_DN:C_UP;x.globalAlpha=.8;x.fillText((zn.t>0?'topo ':'fundo ')+'$'+fp(zn.p),Math.min(X(st)+5,padL+cw-80),yy+(zn.t>0?-3:11));x.globalAlpha=1});x.font='11px ui-monospace,Menlo,monospace';
+ x.restore();
  // perfil de volume
  const vp=O.vp;const vx=padL+cw+2;for(let k=0;k<vp.bins;k++){const pa=Math.exp(vp.L0+k*vp.st),pb=Math.exp(vp.L0+(k+1)*vp.st);if(pb<lo||pa>hi)continue;const y1=Y(pb),y2=Y(pa);const inVA=pa>=vp.val*0.999&&pb<=vp.vah*1.001;x.fillStyle=inVA?'rgba(77,166,255,.38)':'rgba(138,149,143,.22)';x.fillRect(vx,y1+.5,vp.v[k]/vp.max*(VPW-6),Math.max(1,y2-y1-1))}
  x.strokeStyle='#4DA6FF';x.setLineDash([2,3]);x.beginPath();x.moveTo(padL,Y(vp.poc));x.lineTo(padL+cw+VPW,Y(vp.poc));x.stroke();x.setLineDash([]);
  // sinais
- const str=S.st==='A'?O.A:O.B;str.tr.forEach(t=>{if(t.ei>=i0){const xx=X(t.ei),yy=Y(b[t.ei].l)+10;x.fillStyle=C_UP;x.beginPath();x.moveTo(xx,yy-6);x.lineTo(xx-5,yy+3);x.lineTo(xx+5,yy+3);x.fill()}if(!t.open&&t.xi>=i0){const xx=X(t.xi),yy=Y(b[t.xi].h)-10;x.fillStyle=t.ret>0?C_AC:C_DN;x.beginPath();x.moveTo(xx,yy+6);x.lineTo(xx-5,yy-3);x.lineTo(xx+5,yy-3);x.fill()}});
+ const str=S.st==='A'?O.A:O.B;str.tr.forEach(t=>{if(t.ei>=i0&&t.ei<end){const xx=X(t.ei),yy=Y(b[t.ei].l)+10;x.fillStyle=C_UP;x.beginPath();x.moveTo(xx,yy-6);x.lineTo(xx-5,yy+3);x.lineTo(xx+5,yy+3);x.fill()}if(!t.open&&t.xi>=i0&&t.xi<end){const xx=X(t.xi),yy=Y(b[t.xi].h)-10;x.fillStyle=t.ret>0?C_AC:C_DN;x.beginPath();x.moveTo(xx,yy+6);x.lineTo(xx-5,yy-3);x.lineTo(xx+5,yy-3);x.fill()}});
  // níveis à direita
- const tags=[...O.targets.map((t,i)=>[t.p,`T${i+1} $${fp(t.p)}`,C_UP]),...O.supports.map(s=>[s.p,`S $${fp(s.p)}`,'#4DA6FF']),[O.stop,`STOP $${fp(O.stop)}`,C_DN],[R.P,null]].map(a=>({p:a[0],t:a[1],c:a[2],y:Y(a[0])})).sort((a,b)=>a.y-b.y);
+ const tags=[...O.targets.map((t,i)=>[t.p,`T${i+1} $${fp(t.p)}`,C_UP]),...O.supports.map(s=>[s.p,`S $${fp(s.p)}`,'#4DA6FF']),[O.stop,`STOP $${fp(O.stop)}`,C_DN],[R.P,null]].map(a=>({p:a[0],t:a[1],c:a[2],y:Y(a[0])})).filter(t=>t.y>=padT-4&&t.y<=padT+chH+4).sort((a,b)=>a.y-b.y);
  for(let k=1;k<tags.length;k++)if(tags[k].y-tags[k-1].y<19)tags[k].y=tags[k-1].y+19;
  const ly=new Map(tags.map(t=>[t.p,t.y]));
  const tag=(p,txt,col,dash)=>{const yy=Y(p),yl=ly.get(p)??yy;x.strokeStyle=col;x.setLineDash(dash?[4,4]:[]);x.globalAlpha=.7;x.beginPath();x.moveTo(padL,yy);x.lineTo(padL+cw,yy);x.stroke();x.globalAlpha=1;x.setLineDash([]);const tx=padL+cw+VPW+2;x.fillStyle=C_BG;x.fillRect(tx,yl-9,padR-VPW-4,18);x.strokeStyle=col;x.strokeRect(tx+.5,yl-8.5,padR-VPW-5,17);x.fillStyle=col;x.fillText(txt,tx+5,yl+4)};
  tags.forEach(t=>{if(t.t)tag(t.p,t.t,t.c,true)});
- const yy=ly.get(R.P);x.fillStyle=C_AC;x.fillRect(padL+cw+VPW+2,yy-10,padR-VPW-4,20);x.fillStyle='#000';x.font='bold 11px ui-monospace,Menlo,monospace';x.fillText('$'+fp(R.P),padL+cw+VPW+7,yy+4);
- G={i0,n,X,Y,bw,padL,cw,b,padT,chH,L0,L1,MU:C_MU,R,O};
- $('#tb-legend').innerHTML=O.ma.map(m=>`<span><i style="background:${m.col}"></i>${m.n}</span>`).join('')+`<span><i style="background:var(--dn)"></i>canal 3a ±σ</span><span><i style="background:#4DA6FF"></i>perfil de volume · POC</span><span class="mu">▲ entrada ▼ saída (${S.st==='A'?'Tendência':'Reversão'})</span>`;
+ const yy=ly.get(R.P);if(yy!=null){x.fillStyle=C_AC;x.fillRect(padL+cw+VPW+2,yy-10,padR-VPW-4,20);x.fillStyle='#000';x.font='bold 11px ui-monospace,Menlo,monospace';x.fillText('$'+fp(R.P),padL+cw+VPW+7,yy+4)}
+ G={i0,n,end,X,Y,bw,padL,cw,b,padT,chH,L0,L1,MU:C_MU,R,O};
+ $('#tb-legend').innerHTML=O.ma.map(m=>`<span><i style="background:${m.col}"></i>${m.n}</span>`).join('')+`<span><i style="background:var(--dn)"></i>canal 3a ±σ</span><span><i style="background:#4DA6FF"></i>perfil de volume · POC</span><span class="mu">▲ entrada ▼ saída (${S.st==='A'?'Tendência':'Reversão'})</span>`+((S.vn||S.voff||(S.ys&&S.ys!==1))?`<span class="al">zoom · ${n} velas${S.voff?' · '+S.voff+' para trás':''} (duplo clique volta)</span>`:'');
 }
-function tbHover(cx,cy){if(!G)return;const r=cv.getBoundingClientRect();const mx=cx-r.left,my=cy-r.top;const i=Math.floor((mx-G.padL)/G.bw)+G.i0;if(i<G.i0||i>=G.b.length||my<G.padT||my>G.padT+G.chH){tip.style.display='none';drawChart();return}
+function tbHover(cx,cy){if(!G)return;const r=cv.getBoundingClientRect();const mx=cx-r.left,my=cy-r.top;const i=Math.floor((mx-G.padL)/G.bw)+G.i0;if(i<G.i0||i>=G.end||my<G.padT||my>G.padT+G.chH){tip.style.display='none';drawChart();return}
  drawChart();const x=cv.getContext('2d');x.strokeStyle=G.MU;x.setLineDash([3,3]);x.beginPath();x.moveTo(G.X(i),G.padT);x.lineTo(G.X(i),G.padT+G.chH);x.moveTo(G.padL,my);x.lineTo(G.padL+G.cw,my);x.stroke();x.setLineDash([]);
  const py=Math.exp(G.L1-(my-G.padT)/G.chH*(G.L1-G.L0));
  tip.innerHTML=tbTip(G.R,G.O,i,py);tip.style.display='block';
  const tw=tip.offsetWidth,th=tip.offsetHeight,W=cv.clientWidth,H=cv.clientHeight;let lx=mx+18;if(lx+tw>W-8)lx=mx-18-tw;if(lx<8)lx=8;let ty=my-th/2;ty=Math.max(8,Math.min(ty,H-th-8));tip.style.left=lx+'px';tip.style.top=ty+'px'}
-cv.addEventListener('mousemove',e=>tbHover(e.clientX,e.clientY));
-cv.addEventListener('touchstart',e=>{const t=e.touches[0];if(t)tbHover(t.clientX,t.clientY)},{passive:true});
-cv.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)tbHover(t.clientX,t.clientY)},{passive:true});
+// zoom e arrasto (estilo TradingView)
+const CVD={drag:null};let TT=null;
+function tbResetView(){S.vn=null;S.voff=0;S.ys=1;tip.style.display='none';drawChart()}
+function tbZoom(fx,factor){if(!G)return;const len=G.b.length;const nn=Math.max(12,Math.min(Math.round(G.n*factor),len));const anchor=G.i0+fx*G.n;const end=Math.min(len,Math.round(anchor-fx*nn)+nn);S.vn=nn;S.voff=Math.max(0,len-end);drawChart()}
+cv.addEventListener('wheel',e=>{if(!G)return;e.preventDefault();const r=cv.getBoundingClientRect();const fx=Math.max(0,Math.min(1,(e.clientX-r.left-G.padL)/G.cw));tbZoom(fx,e.deltaY>0?1.12:1/1.12);tbHover(e.clientX,e.clientY)},{passive:false});
+cv.addEventListener('mousedown',e=>{if(!G||e.button!==0)return;const r=cv.getBoundingClientRect();const ax=e.clientX-r.left>G.padL+G.cw;CVD.drag={x:e.clientX,y:e.clientY,off:S.voff||0,ys:S.ys||1,ax};cv.style.cursor=ax?'ns-resize':'grabbing';e.preventDefault()});
+window.addEventListener('mousemove',e=>{const d=CVD.drag;if(!d||!G)return;if(d.ax)S.ys=Math.max(0.2,Math.min(5,d.ys*Math.exp((e.clientY-d.y)/250)));else S.voff=d.off+(e.clientX-d.x)/G.bw;tip.style.display='none';drawChart()});
+window.addEventListener('mouseup',()=>{if(CVD.drag){CVD.drag=null;cv.style.cursor='crosshair'}});
+cv.addEventListener('mousemove',e=>{if(CVD.drag)return;const r=cv.getBoundingClientRect();cv.style.cursor=G&&e.clientX-r.left>G.padL+G.cw?'ns-resize':'crosshair';tbHover(e.clientX,e.clientY)});
+cv.addEventListener('dblclick',tbResetView);
+cv.addEventListener('touchstart',e=>{if(!G)return;if(e.touches.length===2){const[a,c]=e.touches;TT={pinch:Math.hypot(a.clientX-c.clientX,a.clientY-c.clientY),n:G.n,cx:(a.clientX+c.clientX)/2}}else{const t=e.touches[0];TT={x:t.clientX,y:t.clientY,off:S.voff||0,moved:false};tbHover(t.clientX,t.clientY)}},{passive:true});
+cv.addEventListener('touchmove',e=>{if(!G||!TT)return;if(e.touches.length===2&&TT.pinch){e.preventDefault();const[a,c]=e.touches;const d=Math.hypot(a.clientX-c.clientX,a.clientY-c.clientY);const r=cv.getBoundingClientRect();const fx=Math.max(0,Math.min(1,(TT.cx-r.left-G.padL)/G.cw));tbZoom(fx,TT.n*TT.pinch/d/G.n);tip.style.display='none'}else if(e.touches.length===1&&TT.x!=null){const t=e.touches[0],dx=t.clientX-TT.x;if(TT.moved||Math.abs(dx)>10&&Math.abs(dx)>Math.abs(t.clientY-TT.y)){e.preventDefault();TT.moved=true;S.voff=TT.off+dx/G.bw;tip.style.display='none';drawChart()}else tbHover(t.clientX,t.clientY)}},{passive:false});
+cv.addEventListener('touchend',()=>{TT=null});
+$('#tb-zi').onclick=()=>tbZoom(1,1/1.4);$('#tb-zo').onclick=()=>tbZoom(1,1.4);$('#tb-zr').onclick=tbResetView;
 cv.addEventListener('mouseleave',()=>{tip.style.display='none';drawChart()});
 
 function renderAll(){if(!S.res[S.sel])return;renderRadar();renderStatus();drawChart();renderLevels();renderScore();renderQuant();renderBT();renderFund();renderRead()}
 
 // controles
-const bind=(attr,key,conv=x=>x)=>document.querySelectorAll(`#tb [data-${attr}]`).forEach(btn=>btn.onclick=()=>{document.querySelectorAll(`#tb [data-${attr}]`).forEach(z=>z.classList.remove('on'));btn.classList.add('on');S[key]=conv(btn.dataset[attr]);renderAll()});
+const bind=(attr,key,conv=x=>x)=>document.querySelectorAll(`#tb [data-${attr}]`).forEach(btn=>btn.onclick=()=>{document.querySelectorAll(`#tb [data-${attr}]`).forEach(z=>z.classList.remove('on'));btn.classList.add('on');S[key]=conv(btn.dataset[attr]);if(attr!=='st'){S.vn=null;S.voff=0;S.ys=1}renderAll()});
 bind('tf','tf');bind('rg','rg',Number);bind('st','st');
 $('#tb-hz').oninput=e=>{S.hz=+e.target.value;renderLevels();renderRead()};
 window.addEventListener('resize',()=>drawChart());window.tbRedraw=()=>renderAll();
