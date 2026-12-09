@@ -30,6 +30,14 @@ Todas as páginas são **HTML estático puro** (sem framework, sem build step). 
 > Dados: `mesa-dados.json` + `yields.json` gerados por `scripts/fetch-mesa.js` (Action `mesa.yml`, sem secrets; desde 03/12/2026 os 5 robôs de dados rodam pelo `dados-diarios.yml`, disparado por agendador externo — o cron do GitHub atrasava 7–22 h);
 > preços/AAVE/Kamino ao vivo no navegador. Alerta ou regra nova → `buildAlerts()` na própria página.
 
+> 📟 **`terminal.html` — Terminal Barolo (desde 09/12/2026)** — aba de análise BTC/ETH/SOL inspirada no
+> CHIU ALGO, mas com regras transparentes: canal de regressão log 3 anos (±σ), perfil de volume (POC/área de
+> valor), alvos com probabilidade de toque e de chegar antes do stop (log-normal), backtest dos sinais
+> Tendência (EMA21s) e Reversão (z<−2, stop 2,5×ATR) vs segurar, fundamentos DefiLlama e nota composta.
+> Velas ao vivo: Binance → Hyperliquid (fallback); se nenhuma responder, usa o **retrato embutido** (`tb-seed`,
+> 09/12/2026). Página autocontida (não usa data.js). Teste: `tests/terminal.test.js`. Ativos novos só quando o
+> Lucas pedir.
+
 > 🔎 **`FONTES-PESQUISA.md`** (raiz, desde 07/10/2026) — catálogo de 40 ferramentas gratuitas de
 > pesquisa on-chain (whale tracking, rug check, unlocks/vesting, funding e open interest, TVL e
 > receita, fluxo de ETF). **Consulta manual**; a lista canônica para automação continua sendo
