@@ -38,15 +38,17 @@ registra o que mudou desde ontem, **(3) melhora** o projeto em um passo pequeno 
 - Reintroduzir "não tomar dívida em acumulação": o looping na queda é estratégia dele (corrigido em 25/11/2026).
 - Colocar endereço de carteira ou identificador único em URL. Commitar arquivo que não é da rotina.
 
-## Estado atual (08/12/2026 — 09/12 sem leitura: máquina sem internet)
-Sem queda forte nas últimas 24h. Regime: zona de fundo, tendência de baixa (score 0,04, F&G 7). Liquidez americana
-neutra (2/5) → piso HF 3 / 2σ. Compra: BTC Excelente (91), SOL Excelente (91), ETH Bom (73, 66% do risco), HYPE Bom (68).
-Venda: Evitar. Pools: **melhor = Neutra ETH/USDC, Neutro (42)** — taxa empata o LVR por 1 p.p. (76% × 75%); compra escalonada
-segue Evitar (31). Empréstimos: looping ETH na AAVE Bom (71; espaço ~US$ 1.046, HF 8,14); Kamino Evitar (SOL liquida US$ 25,52,
-1,33σ). **LST Neutro (50)** — ganho anual de exatamente US$ 30 não passa do "> US$ 30". VaR95 30d −48%. CoinGecko US$ 1,44 a lançar.
-Patrimônio ~US$ 6.108, dívida US$ 1.012. Dados chegaram no horário (08:02 UTC).
+## Estado atual (10/12/2026)
+Sem queda forte nas últimas 24h. Regime: zona de fundo, tendência de baixa (score 0,04, F&G 5). Liquidez americana
+neutra (2/5) → piso HF 3 / 2σ. Compra: BTC Excelente (100), SOL Excelente (91), HYPE Bom (68), ETH Bom (59 — RSI 35 no
+limite, queda sem perder força, 66% do risco). Venda: Evitar. Pools: **melhor = compra escalonada cbBTC/USDC, Neutro (44)**
+(vol explodindo, taxa não paga o LVR, só US$ 59 de stable); Neutra ETH/USDC voltou a Evitar (17). Empréstimos: looping ETH
+na AAVE Bom (71; espaço ~US$ 1.077, HF 8,28); Kamino Evitar (SOL liquida US$ 25,52, 1,33σ; repagar US$ 195 volta a 2σ).
+**LST Excelente (75)** de novo — 3ª troca de faixa em 5 dias. VaR95 30d −46%. CoinGecko US$ 1,44 a lançar.
+Patrimônio ~US$ 6.203, dívida US$ 1.012. Dados no horário (08:02 UTC). `mesa-report.js` agora sai com "sem rede" em vez de travar.
 
 ## Diário (1 linha por dia, mais recente em cima, manter ~30)
+- 10/12/2026 — **LST Neutro → Excelente** (50 → 75, de novo na fronteira do "> US$ 30") e **Pools: melhor passou de Neutra ETH/USDC (42 → 17, Evitar) para compra escalonada cbBTC (44, Neutro)** — a frente segue Neutro. ETH 73 → 59 (segue Bom: RSI 35 no corte, queda ainda acelerando) · BTC 91 → 100 / SOL 91 Excelente · HYPE 68 Bom · Venda Evitar · looping ETH 71 Bom (espaço US$ 1.046 → 1.077, HF 8,14 → 8,28) · Kamino Evitar (1,33σ). F&G 7 → 5. Alertas: VaR 30d −48% → −46%; sem alerta novo. Dados no horário; internet de volta (o commit local de 09/12 subiu no rebase).
 - 09/12/2026 — **rotina sem internet** (GitHub, Coinbase e mcp.aave.com não resolvem DNS às 13:47 UTC). Sem pull, sem dados de hoje, sem leitura: `mesa-report.js` trava sem rede (timeout de 100 s). Vereditos não conferidos — valem os de 08/12. `npm test` 200/200 verde (local). Não dá para saber se a Action de hoje rodou.
 - 08/12/2026 — **LST Excelente → Neutro** (75 → 50: ganho anual caiu para US$ 30, bem no corte "> US$ 30") e **Pools Evitar → Neutro** (Neutra ETH/USDC 42: a taxa passou a empatar o LVR por 1 p.p.; ETH −32% em 30d). As duas mudanças estão na fronteira — podem voltar amanhã. BTC/SOL 91 Excelente · ETH 73 / HYPE 68 Bom · Venda Evitar · looping ETH 71 Bom (espaço US$ 1.085 → 1.046, HF 8,32 → 8,14) · Kamino Evitar (1,33σ). F&G 6 → 7. Alertas: VaR 30d −46% → −48%; sem alerta novo. Dados no horário.
 - 07/12/2026 — **HYPE Excelente → Bom** (77 → 68) e **LST Neutro → Excelente** (50 → 75). Sem queda forte (aviso apagado). BTC/SOL 91 Excelente · ETH 73 Bom · Venda Evitar · Pools Evitar (31) · looping ETH 71 Bom (espaço US$ 849 → 1.085, HF 7,17 → 8,32) · Kamino Evitar. F&G 9 → 6. Alertas: **resolvido** CoinGecko negativo (−US$ 100 → +US$ 1,53); VaR 30d −49% → −46%; alerta "aporte há 9 dias" era falso (corrigido hoje). Dados no horário.
@@ -131,7 +133,7 @@ dele**.
 - [ ] **Zona de tolerância nos vereditos** (proposta 08/12/2026) — LST, HYPE e pools trocam de faixa por US$ 1 ou 1 p.p.
   (ex.: LST com ganho de exatamente US$ 30 contra o corte "> US$ 30"). Ideia: só mudar de faixa se passar do corte por uma
   margem, ou se ficar 2 dias do outro lado. *(muda regra de veredito → precisa do OK do Lucas)*
-- [ ] [auto] **`mesa-report.js` travar sem rede** (achado 09/12/2026) — sem internet o script fica pendurado (fetch sem prazo em AAVE/Kamino/HYPE). Pôr prazo por chamada e, sem preço, sair com mensagem clara ("sem rede — leitura não feita") em vez de travar. Conferir com rede antes de dar como feito.
+- [x] [auto] **`mesa-report.js` travar sem rede** — ✅ 10/12/2026: prazo por chamada (`MESA_NET_TIMEOUT_MS`, padrão 60 s) e, sem preço NOVO de BTC/ETH/SOL (só último conhecido), sai com código 2 e "sem rede — leitura não feita" em vez de travar ou ler com preço de ontem. Teste `tests/mesa-report-offline.test.js` (fetch que nunca responde e fetch que falha na hora). A Action já tem `continue-on-error` no passo. Item original: (achado 09/12/2026) — sem internet o script fica pendurado (fetch sem prazo em AAVE/Kamino/HYPE). Pôr prazo por chamada e, sem preço, sair com mensagem clara ("sem rede — leitura não feita") em vez de travar. Conferir com rede antes de dar como feito.
 - [ ] **Funding e open interest** (velo/coinglass) como critério da venda fracionada e do looping — testar fonte no runner antes.
 - [x] [auto] Testes do motor de sugestões — ✅ 03/12/2026: `tests/mesa.test.js` (notas de corte, veto, teto de concentração, euforia veta, looping liberado em acumulação, piso pela liquidez). Sem rede; não fixa números do dia.
 - [x] **Dados no horário** — ✅ 03/12/2026 (pedido do Lucas): causa = o GitHub atrasa o cron (medido 24/11–03/12: as
@@ -142,6 +144,7 @@ dele**.
   patrimônio/briefing de ontem, repetir a mesma receita neles.
 
 ## Histórico da rotina
+- 10/12/2026 — dados no horário; melhoria: `mesa-report.js` com prazo de rede e saída "sem rede" (código 2) + teste; LST voltou a Excelente (fronteira).
 - 09/12/2026 — sem internet na máquina → sem pull/leitura/push; caderno commitado só localmente; proposto timeout no `mesa-report.js`.
 - 08/12/2026 — dados no horário; sem item `[auto]` aberto → nada implementado; propostos o backtest e uma "zona de tolerância" contra vereditos que piscam na fronteira.
 - 07/12/2026 — dados no horário; melhoria: alerta de aporte reconhece notas "APORTE" (era falso alarme de 9 dias) + teste.

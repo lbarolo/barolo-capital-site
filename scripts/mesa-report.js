@@ -19,6 +19,10 @@ const D = global.window.BAROLO_DATA;
 const Core = require(path.join(ROOT, 'lib/barolo-core.js'));
 const Chain = require(path.join(ROOT, 'lib/barolo-chain.js'));
 const { spotPrices } = require('./lib/spot-prices.js');
+/* Sem internet: cada chamada de rede tem prazo; estourou = null (achado da rotina de 09/12/2026, ficava pendurado). */
+const NET_MS = +process.env.MESA_NET_TIMEOUT_MS || 60000;
+const withTimeout = p => Promise.race([Promise.resolve(p).catch(() => null), new Promise(res => { const t = setTimeout(() => res(null), NET_MS); t.unref && t.unref(); })]);
+class SemRede extends Error {}
 const readJSON = f => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')); } catch (e) { return null; } };
 
 function pageScript() {
@@ -44,15 +48,18 @@ async function main() {
   const last = nwHist && nwHist.history && nwHist.history[nwHist.history.length - 1];
   const _log = console.log, _warn = console.warn; console.log = console.warn = () => {};   // as libs logam cada leitura
   const [sp, aave, kam] = await Promise.all([
-    spotPrices(assets, { lastKnown: (last && last.prices) || {}, log: () => {} }).catch(() => null),
-    Chain.fetchAave().catch(() => null),
-    Chain.fetchKamino({ withApys: true }).catch(() => null)
+    withTimeout(spotPrices(assets, { lastKnown: (last && last.prices) || {}, log: () => {} })),
+    withTimeout(Chain.fetchAave()),
+    withTimeout(Chain.fetchKamino({ withApys: true }))
   ]);
   console.log = _log; console.warn = _warn;
+  /* Sem preço NOVO (de agora) de BTC/ETH/SOL não há leitura: preço de ontem daria vereditos falsos. */
+  const fresh = id => sp && sp.usd[id] != null && sp.source && !['ultimo-conhecido', 'peg'].includes(sp.source[id]);
+  if (!['bitcoin', 'ethereum', 'solana'].every(fresh)) throw new SemRede('sem rede — leitura não feita (sem preço novo de BTC/ETH/SOL; prazo ' + Math.round(NET_MS / 1000) + ' s por chamada)');
   const px = {};
   if (sp) for (const id of ids) if (sp.usd[id] != null) px[id] = { usd: sp.usd[id], usd_24h_change: sp.change24[id] };
   let hype = null;
-  try { const r = await fetch('https://api.exchange.coinbase.com/products/HYPE-USD/stats', { headers: { 'User-Agent': 'Mozilla/5.0' } }); const h = await r.json(); if (+h.last > 0) hype = { usd: +h.last, chg: +h.open > 0 ? h.last / h.open - 1 : null }; } catch (e) {}
+  try { const r = await withTimeout(fetch('https://api.exchange.coinbase.com/products/HYPE-USD/stats', { headers: { 'User-Agent': 'Mozilla/5.0' } })); const h = await withTimeout(r.json()); if (+h.last > 0) hype = { usd: +h.last, chg: +h.open > 0 ? h.last / h.open - 1 : null }; } catch (e) {}
 
   const ctx = vm.createContext({
     console: { log() {}, warn() {}, error() {} }, Intl, Math, Date, JSON, Number, String, Object, Array, isFinite, parseInt, parseFloat, encodeURIComponent,
@@ -124,4 +131,10 @@ main().then(o => {
   L.push('', 'ALERTAS');
   for (const a of o.alertas) L.push('  [' + a.nivel + '] ' + a.tag + ': ' + a.titulo);
   console.log(L.join('\n'));
-}).catch(e => { console.error('ERRO', e.message); process.exit(1); });
+}).catch(e => {
+  if (e instanceof SemRede) { console.error(e.message); process.exitCode = 2; }
+  else { console.error('ERRO', e.message); process.exitCode = 1; }
+}).finally(() => {
+  /* Uma chamada que estourou o prazo pode deixar o socket aberto e prender o processo: sai mesmo assim. */
+  setTimeout(() => process.exit(), 3000).unref();
+});
