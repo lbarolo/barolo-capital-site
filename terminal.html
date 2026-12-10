@@ -67,7 +67,7 @@ nav .btn-sm{font-size:10px;padding:4px 10px;letter-spacing:.08em;}
 #tb .dot{width:7px;height:7px;border-radius:50%;background:var(--al)}
 #tb .dot.ok{background:var(--upc);box-shadow:0 0 8px var(--upc)}#tb .dot.err{background:var(--dn)}
 #tb button{background:var(--s1);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:6px 11px;font:inherit;font-size:12px;cursor:pointer}
-#tb button:hover{border-color:#2f3b35}
+#tb button:disabled{opacity:.35;cursor:not-allowed}#tb button:hover{border-color:#2f3b35}
 #tb button.on{background:rgba(201,160,80,.12);color:var(--accent);border-color:var(--accent);font-weight:700}
 #tb .card{background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:14px}
 #tb .radar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
@@ -86,7 +86,9 @@ nav .btn-sm{font-size:10px;padding:4px 10px;letter-spacing:.08em;}
 #tb .grp{display:flex;gap:4px;align-items:center}
 #tb .grp span{font-size:11px;color:var(--mut);margin-right:4px;letter-spacing:.08em;text-transform:uppercase}
 #tb .main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:12px;margin-bottom:12px}
-#tb .chartwrap{position:relative;height:540px;padding:0;overflow:hidden}
+#tb .chartwrap{position:relative;height:clamp(560px,78vh,880px);padding:0;overflow:hidden;margin-bottom:12px}
+#tb .plan{margin-bottom:12px}#tb .plan-g{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}#tb .plan-c .note{margin-top:12px}#tb .plan table{font-size:13px}#tb .plan td,#tb .plan th{padding:7px 10px}
+@media(max-width:900px){#tb .plan-g{grid-template-columns:1fr;gap:12px}}
 #tb canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
 #tb .tip{position:absolute;pointer-events:none;background:var(--s1);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.4;display:none;z-index:3;width:228px;white-space:normal;box-shadow:0 6px 18px rgba(0,0,0,.3);font-family:inherit;opacity:.97}
 #tb .tip .th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;font-size:12.5px}
@@ -119,7 +121,7 @@ nav .btn-sm{font-size:10px;padding:4px 10px;letter-spacing:.08em;}
 #tb .status .card{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 #tb .status b{font-size:15px}
 @media(max-width:1100px){#tb .main{grid-template-columns:1fr}#tb .grid3{grid-template-columns:1fr}}
-@media(max-width:700px){#tb .radar{grid-template-columns:1fr}#tb .chartwrap{height:420px}}
+@media(max-width:700px){#tb .radar{grid-template-columns:1fr}#tb .chartwrap{height:480px}}
 
 </style>
 </head>
@@ -166,27 +168,27 @@ nav .btn-sm{font-size:10px;padding:4px 10px;letter-spacing:.08em;}
  <div class="status" id="tb-status"></div>
 
  <div class="tools">
-  <div class="grp"><span>Tempo</span><button data-tf="1w" class="on">1S</button><button data-tf="1d">1D</button></div>
-  <div class="grp"><span>Janela</span><button data-rg="52">1a</button><button data-rg="104" class="on">2a</button><button data-rg="208">4a</button><button data-rg="9999">Tudo</button></div>
+  <div class="grp"><span>Tempo</span><button data-tf="4h">4H</button><button data-tf="1d">1D</button><button data-tf="3d">3D</button><button data-tf="1w" class="on">1S</button></div>
+  <div class="grp"><span>Janela</span><button data-rg="52" class="on">1 ano</button><button data-rg="9999">Tudo</button></div>
   <div class="grp"><span>Zoom</span><button id="tb-zi" title="Aproximar">+</button><button id="tb-zo" title="Afastar">−</button><button id="tb-zr" title="Voltar à janela escolhida">⟲</button></div>
   <div class="grp"><span>Sinal no gráfico</span><button data-st="A" class="on">Tendência</button><button data-st="B">Reversão</button></div>
  </div>
 
  <div class="mu" style="font-size:11.5px;margin:-4px 0 8px">Clique nos nomes da legenda para esconder/mostrar cada indicador · Roda do mouse = zoom · arrastar o gráfico = voltar no tempo · arrastar a escala de preço (direita) = esticar/achatar · duplo clique = volta ao normal · no celular: arraste para o lado e pince para zoom</div>
- <div class="main">
-  <div class="card chartwrap">
+ <div class="card chartwrap">
    <div class="legend" id="tb-legend"></div>
    <canvas id="tb-cv"></canvas>
    <div class="tip mono" id="tb-tip"></div>
-  </div>
-  <div class="side">
-   <div class="card">
-    <h3>Plano de níveis · probabilidades</h3>
-    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span class="mu">Horizonte</span><b class="mono" id="tb-hz-l">90 dias</b></div>
+ </div>
+
+ <div class="card plan">
+  <h3>Plano de níveis · probabilidades</h3>
+  <div class="plan-g">
+   <div class="plan-c"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span class="mu">Horizonte</span><b class="mono" id="tb-hz-l">90 dias</b></div>
     <input type="range" id="tb-hz" min="7" max="365" step="1" value="90">
-    <table class="mono" style="margin-top:8px"><thead><tr><th>Nível</th><th>Preço</th><th>Dist.</th><th>Toca</th><th>Antes do stop</th></tr></thead><tbody id="tb-lv"></tbody></table>
     <div class="note">"Toca" = chance de o preço encostar no nível dentro do horizonte. "Antes do stop" = chance de chegar ao alvo antes de bater no stop. Modelo log-normal sem tendência, com a vol. realizada de 30 dias. Mede risco; não prevê direção.</div>
    </div>
+   <div><table class="mono"><thead><tr><th>Nível</th><th>Preço</th><th>Dist.</th><th>Toca</th><th>Antes do stop</th></tr></thead><tbody id="tb-lv"></tbody></table></div>
   </div>
  </div>
 
@@ -205,7 +207,7 @@ nav .btn-sm{font-size:10px;padding:4px 10px;letter-spacing:.08em;}
    <div><b>POC</b>preço com mais volume negociado (linha azul pontilhada): o "ímã" do período</div>
    <div><b>Área de valor</b>faixa azul do perfil à direita, onde 70% do volume negociou: a zona de acumulação</div>
    <div><b>VAH / VAL</b>topo e fundo da área de valor. Fora dela, o preço costuma voltar ou acelerar</div>
-   <div><b>Canal ±σ</b>regressão de 3 anos (log). −2σ = esticado para baixo (barato na tendência), +2σ = esticado para cima</div>
+   <div><b>Canal ±σ</b>regressão em log (3 anos no 1S e 3D, 1 ano no 1D, 90 dias no 4H). −2σ = esticado para baixo (barato na tendência), +2σ = esticado para cima</div>
    <div><b>EMA / MM</b>médias móveis. Preço acima de média subindo = tendência de alta</div>
    <div><b>T1 T2 T3</b>alvos acima do preço (próximas resistências: canal, volume, máxima)</div>
    <div><b>S</b>suportes abaixo do preço (onde a queda pode parar)</div>
@@ -251,7 +253,12 @@ const SNAP={date:'09/12/2026',
  ETH:{mcap:180.6e9,fees30:16.86e6,fees1y:176.5e6,rev30:10.67e6,rev1y:54.7e6,tvl:{now:32.6e9,d30:41.8e9,d365:66.3e9},stable:{now:128.8e9,d30:134.5e9,d365:159.6e9},dex30:53.7e9,dexPrev:48.2e9},
  SOL:{mcap:36.9e9,fees30:11.59e6,fees1y:224.8e6,rev30:0.87e6,rev1y:23.7e6,tvl:{now:4.2e9,d30:5.1e9,d365:8.8e9},stable:{now:13.4e9,d30:14.4e9,d365:15.8e9},dex30:44.1e9,dexPrev:55.4e9}};
 const SUPPLY={BTC:20.13e6,ETH:122.3e6,SOL:594e6};
-const S={sel:'BTC',tf:'1w',rg:104,st:'A',hz:90,data:{},fund:{},fundLive:{},res:{}};
+const TF={'4h':{nm:'4 horas',lb:'4H',bpy:2190,bpw:42,ema:50,emaN:'EMA50',ch:540,vp:270,pk:12,unit:'velas',ma:[['EMA50','e',50,'#c9a050'],['MM200','s',200,'#B58CFF']]},
+ '1d':{nm:'diário',lb:'1D',bpy:365,bpw:7,ema:50,emaN:'EMA50',ch:365,vp:180,pk:10,unit:'dias',ma:[['EMA50','e',50,'#c9a050'],['MM200','s',200,'#B58CFF']]},
+ '3d':{nm:'3 dias',lb:'3D',bpy:121.75,bpw:7/3,ema:21,emaN:'EMA21',ch:365,vp:122,pk:6,unit:'velas',ma:[['EMA21','e',21,'#c9a050'],['MM50','s',50,'#4DA6FF'],['MM200','s',200,'#B58CFF']]},
+ '1w':{nm:'semanal',lb:'1S',bpy:52.18,bpw:1,ema:21,emaN:'EMA21s',ch:156,vp:52,pk:4,unit:'sem.',ma:[['EMA21s','e',21,'#c9a050'],['MM50s','s',50,'#4DA6FF'],['MM200s','s',200,'#B58CFF']]}};
+function agg3(d){const m=new Map();for(const b of d){const k=Math.floor(b.t/2592e5)*2592e5;const w=m.get(k);if(!w)m.set(k,{t:k,o:b.o,h:b.h,l:b.l,c:b.c,qv:b.qv});else{w.h=Math.max(w.h,b.h);w.l=Math.min(w.l,b.l);w.c=b.c;w.qv+=b.qv}}return[...m.values()].sort((a,b)=>a.t-b.t)}
+const S={sel:'BTC',tf:'1w',rg:52,st:'A',hz:90,data:{},fund:{},fundLive:{},res:{}};
 
 // utilidades
 const f=(x,d=2)=>x==null||!isFinite(x)?'–':x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -310,12 +317,12 @@ function tfetch(url,opt={},ms=9000){const c=new AbortController();const t=setTim
 function decodeSeed(str){const[iv,t0,o0,body]=str.split(':');const step=iv==='1w'?6048e5:864e5;let prev=+o0;return body.split(';').map((r,i)=>{const[h,l,c,v]=r.split(',').map(Number);const bar={t:+t0+i*step,o:prev,h,l,c,qv:v*1e6};prev=c;return bar})}
 const SEED=(()=>{try{return JSON.parse(document.getElementById('tb-seed').textContent)}catch(e){return null}})();
 async function klBinance(sym,int,lim){let err;for(const h of HOSTS){try{const r=await tfetch(`${h}/api/v3/klines?symbol=${sym}&interval=${int}&limit=${lim}`);if(!r.ok)throw new Error(r.status);const j=await r.json();if(!Array.isArray(j)||!j.length)throw new Error('vazio');return j.map(k=>({t:k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],qv:+k[7]}))}catch(e){err=e}}throw err}
-async function klHyper(coin){const r=await tfetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'candleSnapshot',req:{coin,interval:'1d',startTime:Date.now()-4900*864e5,endTime:Date.now()}})});if(!r.ok)throw new Error(r.status);const j=await r.json();if(!Array.isArray(j)||!j.length)throw new Error('vazio');return j.map(k=>({t:k.t,o:+k.o,h:+k.h,l:+k.l,c:+k.c,qv:+k.v*+k.c}))}
+async function klHyper(coin,int='1d',days=4900){const r=await tfetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'candleSnapshot',req:{coin,interval:int,startTime:Date.now()-days*864e5,endTime:Date.now()}})});if(!r.ok)throw new Error(r.status);const j=await r.json();if(!Array.isArray(j)||!j.length)throw new Error('vazio');return j.map(k=>({t:k.t,o:+k.o,h:+k.h,l:+k.l,c:+k.c,qv:+k.v*+k.c}))}
 function toWeekly(d){const m=new Map();for(const b of d){const dd=new Date(b.t);const ws=b.t-((dd.getUTCDay()+6)%7)*864e5;const w=m.get(ws);if(!w)m.set(ws,{t:ws,o:b.o,h:b.h,l:b.l,c:b.c,qv:b.qv});else{w.h=Math.max(w.h,b.h);w.l=Math.min(w.l,b.l);w.c=b.c;w.qv+=b.qv}}return[...m.values()].sort((a,b)=>a.t-b.t)}
 const mergeOld=(old,neu)=>old?[...old.filter(b=>b.t<neu[0].t),...neu]:neu;
 async function getBars(a){
- try{const[d,w]=await Promise.all([klBinance(a.sym,'1d',1000),klBinance(a.sym,'1w',1000)]);return{d,w,src:'Binance'}}catch(e){console.warn('Binance falhou',a.k,e)}
- try{const d=await klHyper(a.k);const sd=SEED&&SEED[a.k]?decodeSeed(SEED[a.k].w):null;return{d,w:mergeOld(sd,toWeekly(d)),src:'Hyperliquid'}}catch(e){console.warn('Hyperliquid falhou',a.k,e)}
+ try{const[d,w,h4,d3]=await Promise.all([klBinance(a.sym,'1d',1000),klBinance(a.sym,'1w',1000),klBinance(a.sym,'4h',1000).catch(()=>null),klBinance(a.sym,'3d',1000).catch(()=>null)]);return{d,w,h4,d3,src:'Binance'}}catch(e){console.warn('Binance falhou',a.k,e)}
+ try{const d=await klHyper(a.k);const h4=await klHyper(a.k,'4h',170).catch(()=>null);const sd=SEED&&SEED[a.k]?decodeSeed(SEED[a.k].w):null;return{d,w:mergeOld(sd,toWeekly(d)),h4,src:'Hyperliquid'}}catch(e){console.warn('Hyperliquid falhou',a.k,e)}
  throw new Error('sem fonte ao vivo');
 }
 async function fees(chain,type){const r=await tfetch(`https://api.llama.fi/summary/fees/${chain}?dataType=${type}&excludeTotalDataChartBreakdown=true`);const j=await r.json();const ch=j.totalDataChart||[];const now=Date.now()/1e3;const sum=(a,b)=>ch.filter(p=>p[0]>now-a*864e2&&p[0]<=now-b*864e2).reduce((s,p)=>s+p[1],0);return{d30:sum(30,0),y1:sum(365,0)}}
@@ -346,18 +353,18 @@ function analyze(k){
  out.rsiD=rsi(cd).at(-1);out.rsiW=rsi(cw).at(-1);out.zD=zlog(cd,20).at(-1);out.zW=zlog(cw,20).at(-1);
  const e21=ema(cw,21);out.e21w=e21.at(-1);out.e21wUp=e21.at(-1)>e21.at(-5);
  // por timeframe
- for(const tf of ['1w','1d']){
-  const b=tf==='1w'?w:d;const c=b.map(x=>x.c);const bpy=tf==='1w'?52.18:365;
-  const A=stratA(b,{ema:tf==='1w'?21:50}),B=stratB(b);
-  const o={b,c,bpy,A:{...A,st:stats(b,A.tr,bpy)},B:{...B,st:stats(b,B.tr,bpy)},
-   ch:regchan(c,tf==='1w'?156:365),vp:vprofile(b,tf==='1w'?52:180),atr:atr(b,14).at(-1),
-   ma:tf==='1w'?[{n:'EMA21s',a:ema(c,21),col:'#c9a050'},{n:'MM50s',a:sma(c,50),col:'#4DA6FF'},{n:'MM200s',a:sma(c,200),col:'#B58CFF'}]:[{n:'EMA50',a:ema(c,50),col:'#c9a050'},{n:'MM200',a:sma(c,200),col:'#B58CFF'}]};
+ for(const tf of ['1w','3d','1d','4h']){const T=TF[tf];const b=tf==='1w'?w:tf==='1d'?d:tf==='3d'?(D.d3||agg3(d)):D.h4;if(!b||b.length<80){out[tf]=null;continue}
+  const c=b.map(x=>x.c);const bpy=T.bpy;
+  const A=stratA(b,{ema:T.ema}),B=stratB(b);
+  const o={b,c,bpy,tf,pk:T.pk,unit:T.unit,A:{...A,st:stats(b,A.tr,bpy)},B:{...B,st:stats(b,B.tr,bpy)},
+   ch:regchan(c,T.ch),vp:vprofile(b,Math.min(T.vp,b.length)),atr:atr(b,14).at(-1),
+   ma:T.ma.map(([n,k,pp,col])=>({n,a:k==='e'?ema(c,pp):sma(c,pp),col}))};
   // níveis
   const ch=o.ch,j=ch.n-1;const lv=[];
   const add=(n,p,t)=>{if(p&&isFinite(p))lv.push({n,p,t})};
   add('POC (volume)',o.vp.poc,'vp');add('Topo área de valor',o.vp.vah,'vp');add('Fundo área de valor',o.vp.val,'vp');
   add('Canal +1σ',ch.at(1,j),'ch');add('Canal +2σ',ch.at(2,j),'ch');add('Canal médio',ch.at(0,j),'ch');add('Canal −1σ',ch.at(-1,j),'ch');add('Canal −2σ',ch.at(-2,j),'ch');
-  add(tf==='1w'?'MM200 semanal':'MM200 diária',o.ma.at(-1).a.at(-1),'ma');
+  add('MM200 '+T.nm,o.ma.at(-1).a.at(-1),'ma');
   const hiN=Math.max(...b.slice(-52).map(x=>x.h));add('Máx. 52 velas',hiN,'hl');
   const up=lv.filter(x=>x.p>P*1.005).sort((a,b)=>a.p-b.p),dn=lv.filter(x=>x.p<P*.995).sort((a,b)=>b.p-a.p);
   // dedup alvos próximos (<3%)
@@ -410,10 +417,10 @@ function renderStatus(){
  const R=S.res[S.sel];if(!R)return;const O=R[S.tf],str=S.st==='A'?O.A:O.B,t=str.st.open,nm=S.st==='A'?'Tendência':'Reversão';const b=O.b;
  let h;
  if(t){const gmax=t.mx/t.ep-1,cur=R.P/t.ep-1,giv=gmax>0?(gmax-cur)/gmax:0;
-  h=`<span class="tag g">${nm} ${S.tf==='1w'?'1S':'1D'} · comprado</span><div><span class="mu">Entrada</span> <b class="mono">$${fp(t.ep)}</b> <span class="mu">em ${dt(b[t.ei].t)}</span></div><div><span class="mu">Resultado agora</span> <b class="mono ${cls(cur)}">${pc(cur)}</b></div><div><span class="mu">Máx. desde a entrada</span> <b class="mono up">${pc(gmax)}</b></div><div><span class="mu">Devolvido do ganho máximo</span> <b class="mono ${giv>.5?'dn':giv>.25?'al':'up'}">${gmax<=0?'–':giv>1?'todo o ganho e mais':f(giv*100,0)+'%'}</b></div>${S.st==='B'?`<div><span class="mu">Stop do sinal</span> <b class="mono dn">$${fp(t.sl)}</b></div>`:''}`}
+  h=`<span class="tag g">${nm} ${TF[S.tf].lb} · comprado</span><div><span class="mu">Entrada</span> <b class="mono">$${fp(t.ep)}</b> <span class="mu">em ${dt(b[t.ei].t)}</span></div><div><span class="mu">Resultado agora</span> <b class="mono ${cls(cur)}">${pc(cur)}</b></div><div><span class="mu">Máx. desde a entrada</span> <b class="mono up">${pc(gmax)}</b></div><div><span class="mu">Devolvido do ganho máximo</span> <b class="mono ${giv>.5?'dn':giv>.25?'al':'up'}">${gmax<=0?'–':giv>1?'todo o ganho e mais':f(giv*100,0)+'%'}</b></div>${S.st==='B'?`<div><span class="mu">Stop do sinal</span> <b class="mono dn">$${fp(t.sl)}</b></div>`:''}`}
  else{const last=str.tr.filter(x=>!x.open).at(-1);
-  h=`<span class="tag">${nm} ${S.tf==='1w'?'1S':'1D'} · fora</span>${last?`<div><span class="mu">Última operação</span> <b class="mono">$${fp(last.ep)} → $${fp(last.xp)}</b> <span class="mu">(${dt(b[last.ei].t)} → ${dt(b[last.xi].t)})</span></div><div><span class="mu">Resultado</span> <b class="mono ${cls(last.ret)}">${pc(last.ret)}</b>${last.stop?' <span class="mu">· stop</span>':''}</div>`:'<div class="mu">Nenhuma operação no histórico.</div>'}
-  <div class="mu" style="font-size:12px">${S.st==='A'?`Gatilho: fechamento acima da ${S.tf==='1w'?'EMA21s':'EMA50'} (hoje $${fp(O.A.line.at(-1))}) com a média subindo.`:`Gatilho: z-score de 20 velas abaixo de −2 (hoje ${f(zlog(O.c,20).at(-1),2)}).`}</div>`}
+  h=`<span class="tag">${nm} ${TF[S.tf].lb} · fora</span>${last?`<div><span class="mu">Última operação</span> <b class="mono">$${fp(last.ep)} → $${fp(last.xp)}</b> <span class="mu">(${dt(b[last.ei].t)} → ${dt(b[last.xi].t)})</span></div><div><span class="mu">Resultado</span> <b class="mono ${cls(last.ret)}">${pc(last.ret)}</b>${last.stop?' <span class="mu">· stop</span>':''}</div>`:'<div class="mu">Nenhuma operação no histórico.</div>'}
+  <div class="mu" style="font-size:12px">${S.st==='A'?`Gatilho: fechamento acima da ${TF[S.tf].emaN} (hoje $${fp(O.A.line.at(-1))}) com a média subindo.`:`Gatilho: z-score de 20 velas abaixo de −2 (hoje ${f(zlog(O.c,20).at(-1),2)}).`}</div>`}
  $('#tb-status').innerHTML=`<div class="card">${h}</div>`;
 }
 function renderLevels(){
@@ -422,7 +429,7 @@ function renderLevels(){
  let h=O.targets.map((x,i)=>row(`T${i+1} · ${x.n}`,x.p,'up',pFirst(P,x.p,O.stop))).reverse().join('');
  h+=`<tr><td><b>Preço</b></td><td><b>$${fp(P)}</b></td><td></td><td></td><td></td></tr>`;
  h+=O.supports.map(x=>row('Suporte · '+x.n,x.p,'in',null)).join('');
- h+=row(`Stop (2×ATR ${S.tf==='1w'?'1S':'1D'})`,O.stop,'dn',null);
+ h+=row(`Stop (2×ATR ${TF[S.tf].lb})`,O.stop,'dn',null);
  $('#tb-lv').innerHTML=h;
 }
 function renderScore(){
@@ -438,14 +445,14 @@ function renderQuant(){
  $('#tb-q').innerHTML=kv('Regime',reg[0],reg[1])+kv('RSI 14 · diário / semanal',`${f(R.rsiD,0)} / ${f(R.rsiW,0)}`,R.rsiD<30?'up':R.rsiD>70?'dn':'')+kv('Z-score 20 · diário / semanal',`${f(R.zD,2)} / ${f(R.zW,2)}`)+kv('Posição no canal de 3 anos',`${f(W.ch.pos,2)}σ`,W.ch.pos<-1?'up':W.ch.pos>1?'dn':'')+kv('Tendência do canal (ao ano)',pc(Math.exp(W.ch.slopeY*52.18)-1,0),cls(W.ch.slopeY))+kv('Vol. realizada 30d / 1a',`${f(R.vol30*100,0)}% / ${f(R.vol365*100,0)}%`,R.vol30>R.volMed*1.2?'al':'')+kv('Momento 30d / 90d',`${pc(R.ch30)} / ${pc(R.ch90)}`,cls(R.ch90))+kv('Distância da MM200 diária',pc(R.P/R.m200-1),cls(R.P/R.m200-1))+kv('ATR 14 · semanal',`$${fp(W.atr)} (${f(W.atr/R.P*100,1)}%)`);
 }
 function renderBT(){
- const R=S.res[S.sel],O=R[S.tf];$('#tb-bt-tf').textContent=(S.tf==='1w'?'semanal':'diário')+' · '+f(O.A.st.yrs,1)+' anos';
+ const R=S.res[S.sel],O=R[S.tf];$('#tb-bt-tf').textContent=(TF[S.tf].nm)+' · '+f(O.A.st.yrs,1)+' anos';
  const a=O.A.st,b=O.B.st;const r=(n,x,y,z,c)=>`<tr><td>${n}</td><td class="${c?cls(x):''}">${x==null?'–':typeof x==='string'?x:c?pc(x):x}</td><td class="${c?cls(y):''}">${y==null?'–':typeof y==='string'?y:c?pc(y):y}</td><td class="${c?cls(z):''}">${z==null?'–':typeof z==='string'?z:c?pc(z):z}</td></tr>`;
  $('#tb-bt').innerHTML=`<table class="mono"><thead><tr><th></th><th>Tendência</th><th>Reversão</th><th>Segurar</th></tr></thead><tbody>
  ${r('Operações',String(a.n),String(b.n),'—')}${r('Acerto',a.win==null?null:f(a.win*100,0)+'%',b.win==null?null:f(b.win*100,0)+'%','—')}
  ${r('Ganho médio',a.avgW,b.avgW,null,1)}${r('Perda média',a.avgL,b.avgL,null,1)}${r('Expectância/op.',a.exp,b.exp,null,1)}
  ${r('Retorno ao ano',a.cagr,b.cagr,a.hodlCagr,1)}${r('Pior queda',a.dd,b.dd,a.hodlDD,1)}
  ${r('Tempo exposto',f(a.expo*100,0)+'%',f(b.expo*100,0)+'%','100%')}${r('Duração média',a.hold==null?null:f(a.hold,0)+' velas',b.hold==null?null:f(b.hold,0)+' velas','—')}</tbody></table>
- <div class="note">Tendência: compra no fechamento acima da ${S.tf==='1w'?'EMA21s':'EMA50'} com a média subindo, vende no fechamento abaixo. Reversão: compra com z-score &lt; −2, vende na volta à média (z ≥ 0) ou no stop de 2,5×ATR. Execução no fechamento, sem custos.</div>`;
+ <div class="note">Tendência: compra no fechamento acima da ${TF[S.tf].emaN} com a média subindo, vende no fechamento abaixo. Reversão: compra com z-score &lt; −2, vende na volta à média (z ≥ 0) ou no stop de 2,5×ATR. Execução no fechamento, sem custos.</div>`;
 }
 function renderFund(){
  const k=S.sel,F=S.fund[k],R=S.res[k];if(!F){$('#tb-f').innerHTML='<div class="mu">sem dados</div>';return}
@@ -472,7 +479,7 @@ function renderRead(){
 }
 
 // contexto por vela (cacheado por timeframe): pivôs, RSI, z-score, volume médio
-function tbCtx(O){if(O._x)return O._x;const b=O.b,c=O.c,n=b.length,k=O.bpy>100?10:4;const piv=new Array(n).fill(0);
+function tbCtx(O){if(O._x)return O._x;const b=O.b,c=O.c,n=b.length,k=O.pk||(O.bpy>100?10:4);const piv=new Array(n).fill(0);
  for(let i=k;i<n-k;i++){let top=true,bot=true;for(let j=i-k;j<=i+k;j++){if(j===i)continue;if(b[j].h>=b[i].h)top=false;if(b[j].l<=b[i].l)bot=false}piv[i]=top?1:bot?-1:0}
  const vavg=new Array(n).fill(null);let sv=0;for(let i=0;i<n;i++){sv+=b[i].qv||0;if(i>=20)sv-=b[i-20].qv||0;if(i>=19)vavg[i]=sv/20}
  // zonas vivas: topos/fundos confirmados que o preço não rompeu depois
@@ -486,8 +493,8 @@ function tbCandle(v,pv){const body=Math.abs(v.c-v.o),rg=v.h-v.l;if(!(rg>0))retur
  if(pv&&!up&&pv.c>pv.o&&v.c<=pv.o&&v.o>=pv.c)return['Engolfo de baixa','corpo vermelho cobre toda a vela verde anterior: virada vendedora'];
  if(body/rg>0.7)return up?['Vela de força compradora','fechou perto da máxima, quase sem pavio']:['Vela de força vendedora','fechou perto da mínima, quase sem pavio'];
  return null}
-function tbTip(R,O,i,py){const b=O.b,v=b[i],pv=b[i-1],X=tbCtx(O),unit=O.bpy<100?'sem.':'dias';const chg=pv?v.c/pv.c-1:null;
- let h=`<div class="th"><b>${dt(v.t)}</b>${chg!=null?`<b class="${cls(chg)}">${pc(chg)}</b>`:''}</div>`;
+function tbTip(R,O,i,py){const b=O.b,v=b[i],pv=b[i-1],X=tbCtx(O),unit=O.unit||(O.bpy<100?'sem.':'dias');const chg=pv?v.c/pv.c-1:null;
+ let h=`<div class="th"><b>${dt(v.t)}${O.tf==='4h'?' '+new Date(v.t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''}</b>${chg!=null?`<b class="${cls(chg)}">${pc(chg)}</b>`:''}</div>`;
  h+=`<div class="og"><span>Abertura</span><b>${fp(v.o)}</b><span>Máxima</span><b>${fp(v.h)}</b><span>Fechamento</span><b class="${cls(v.c-v.o)}">${fp(v.c)}</b><span>Mínima</span><b>${fp(v.l)}</b></div>`;
  const L=[];const ln=(c,t)=>L.push(`<div class="ln"><i class="${c}">●</i>${t}</div>`);
  if(X.piv[i]>0)ln('dn',`<b>Topo local</b> (±${X.k} ${unit}) — vira resistência`);
@@ -511,8 +518,8 @@ function drawChart(){
  const R=S.res[S.sel];if(!R)return;const O=R[S.tf];const b=O.b;const dpr=window.devicePixelRatio||1;
  const CS=getComputedStyle(document.getElementById('tb'));const C_UP=CS.getPropertyValue('--upc').trim()||'#3fb950',C_DN=CS.getPropertyValue('--dn').trim()||'#f85149',C_BG=getComputedStyle(document.body).backgroundColor||'#0e0e12',C_AC=CS.getPropertyValue('--neon').trim()||'#c9a050',C_TX=CS.getPropertyValue('--tx').trim()||'#e8dfc8',C_MU=CS.getPropertyValue('--mut').trim()||'#8a7a62',C_LN=CS.getPropertyValue('--ln').trim()||'#2a2620';
  const W0=cv.clientWidth,H0=cv.clientHeight;cv.width=W0*dpr;cv.height=H0*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W0,H0);
- const nDef=Math.min(S.tf==='1w'?S.rg:Math.round(S.rg*7),b.length);const n=Math.max(12,Math.min(S.vn||nDef,b.length));S.voff=Math.max(0,Math.min(Math.round(S.voff||0),b.length-n));const end=b.length-S.voff;const i0=end-n;const vis=b.slice(i0,end);
- const padL=10,padR=150,padT=36,padB=28,VPW=70;const cw=W0-padL-padR,chH=H0-padT-padB;
+ const nDef=Math.min(Math.round(S.rg*TF[S.tf].bpw),b.length);const n=Math.max(12,Math.min(S.vn||nDef,b.length));S.voff=Math.max(0,Math.min(Math.round(S.voff||0),b.length-n));const end=b.length-S.voff;const i0=end-n;const vis=b.slice(i0,end);
+ const padL=10,padR=172,padT=40,padB=30,VPW=74;const cw=W0-padL-padR,chH=H0-padT-padB;
  const lv=[...O.targets.map(t=>t.p),O.stop,...O.supports.map(s=>s.p)];
  const lvU=S.voff?[]:lv;let lo=Math.min(...vis.map(v=>v.l),...lvU),hi=Math.max(...vis.map(v=>v.h),...lvU);lo*=0.95;hi*=1.05;
  const Lm=(Math.log(lo)+Math.log(hi))/2,Lh=(Math.log(hi)-Math.log(lo))/2*(S.ys||1);const L0=Lm-Lh,L1=Lm+Lh;lo=Math.exp(L0);hi=Math.exp(L1);const Y=p=>padT+(1-(Math.log(p)-L0)/(L1-L0))*chH;const bw=cw/n;const X=i=>padL+(i-i0+.5)*bw;
@@ -520,9 +527,9 @@ function drawChart(){
  x.font='11px ui-monospace,Menlo,monospace';x.strokeStyle=C_LN;x.fillStyle=C_MU;x.lineWidth=1;
  const raw=(hi-lo)/7,mag=Math.pow(10,Math.floor(Math.log10(raw)));const step=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw);const ticks=[];for(let p=Math.ceil(lo/step)*step;p<hi;p+=step)ticks.push(p);
  const tk=ticks.length>9?ticks.filter((_,i)=>i%Math.ceil(ticks.length/9)===0):ticks;
- tk.forEach(p=>{const y=Y(p);x.beginPath();x.moveTo(padL,y);x.lineTo(padL+cw,y);x.stroke();x.fillText('$'+fp(p),padL+cw+VPW+8,y+4)});
+ x.font='12px ui-monospace,Menlo,monospace';tk.forEach(p=>{const y=Y(p);x.beginPath();x.moveTo(padL,y);x.lineTo(padL+cw,y);x.stroke();x.fillStyle=C_TX;x.globalAlpha=.8;x.fillText('$'+fp(p),padL+cw+VPW+10,y+4);x.globalAlpha=1});
  // eixo x
- let lastM='',lastX=-999;vis.forEach((v,k)=>{const d=new Date(v.t);const m=S.tf==='1w'?((n<=80||d.getMonth()%6===0)?d.getFullYear()+'/'+(d.getMonth()+1):''):(n<120?([1,8,15,22].includes(d.getDate())?d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''):(d.getDate()<=1?d.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}):''));const key=S.tf==='1w'?d.getFullYear()+'-'+d.getMonth():m;if(m&&key!==lastM&&X(i0+k)-lastX>72){lastM=key;const xx=X(i0+k);lastX=xx;x.fillStyle=C_MU;x.fillText(m,xx-14,H0-9);x.strokeStyle=C_LN;x.beginPath();x.moveTo(xx,padT);x.lineTo(xx,padT+chH);x.stroke()}});
+ let lastM='',lastX=-999;vis.forEach((v,k)=>{const d=new Date(v.t);const tf_=S.tf,lng=tf_==='1w'||tf_==='3d',wk=n/TF[tf_].bpw;const m=lng?((wk<=80||d.getMonth()%6===0)?d.getFullYear()+'/'+(d.getMonth()+1):''):tf_==='1d'?(n<120?([1,8,15,22].includes(d.getDate())?d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''):(d.getDate()<=1?d.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}):'')):(d.getHours()<4?((n<=240||[1,8,15,22].includes(d.getDate()))?d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''):'');const key=lng?d.getFullYear()+'-'+d.getMonth():m;if(m&&key!==lastM&&X(i0+k)-lastX>72){lastM=key;const xx=X(i0+k);lastX=xx;x.fillStyle=C_MU;x.font='12px ui-monospace,Menlo,monospace';x.fillText(m,xx-16,H0-10);x.strokeStyle=C_LN;x.beginPath();x.moveTo(xx,padT);x.lineTo(xx,padT+chH);x.stroke()}});
  x.save();x.beginPath();x.rect(padL,padT,cw,chH);x.clip();
  // canal
  const ch=O.ch;const cs=Math.max(ch.i0,i0);if(tbOn('canal')){
@@ -534,7 +541,7 @@ function drawChart(){
  vis.forEach((v,k)=>{const i=i0+k,xx=X(i),up=v.c>=v.o;x.strokeStyle=x.fillStyle=up?C_UP:C_DN;x.beginPath();x.moveTo(xx,Y(v.h));x.lineTo(xx,Y(v.l));x.stroke();const y1=Y(Math.max(v.o,v.c)),y2=Y(Math.min(v.o,v.c));const ww=Math.max(1,bw*.62);if(up){x.fillRect(xx-ww/2,y1,ww,Math.max(1,y2-y1))}else x.fillRect(xx-ww/2,y1,ww,Math.max(1,y2-y1))});
  // topos e fundos locais + zonas de interesse ainda vivas
  const X_=tbCtx(O);x.lineWidth=1.2;for(let i=i0;i<b.length;i++){const t=tbOn('piv')&&X_.piv[i];if(!t)continue;const yy=t>0?Y(b[i].h)-5:Y(b[i].l)+5;x.strokeStyle=t>0?C_DN:C_UP;x.beginPath();x.arc(X(i),yy,3,0,7);x.stroke()}x.lineWidth=1;
- x.font='10px ui-monospace,Menlo,monospace';X_.live.slice(-12).forEach(zn=>{if(zn.i>=end||!tbOn('zon'))return;const st=Math.max(zn.i,i0),yy=Y(zn.p);if(yy<padT||yy>padT+chH)return;x.strokeStyle=zn.t>0?'rgba(248,81,73,.45)':'rgba(63,185,80,.45)';x.setLineDash([1,3]);x.beginPath();x.moveTo(X(st),yy);x.lineTo(padL+cw,yy);x.stroke();x.setLineDash([]);x.fillStyle=zn.t>0?C_DN:C_UP;x.globalAlpha=.8;x.fillText((zn.t>0?'topo ':'fundo ')+'$'+fp(zn.p),Math.min(X(st)+5,padL+cw-80),yy+(zn.t>0?-3:11));x.globalAlpha=1});x.font='11px ui-monospace,Menlo,monospace';
+ x.font='11px ui-monospace,Menlo,monospace';X_.live.slice(-12).forEach(zn=>{if(zn.i>=end||!tbOn('zon'))return;const st=Math.max(zn.i,i0),yy=Y(zn.p);if(yy<padT||yy>padT+chH)return;x.strokeStyle=zn.t>0?'rgba(248,81,73,.45)':'rgba(63,185,80,.45)';x.setLineDash([1,3]);x.beginPath();x.moveTo(X(st),yy);x.lineTo(padL+cw,yy);x.stroke();x.setLineDash([]);x.fillStyle=zn.t>0?C_DN:C_UP;x.globalAlpha=.8;x.fillText((zn.t>0?'topo ':'fundo ')+'$'+fp(zn.p),Math.min(X(st)+5,padL+cw-80),yy+(zn.t>0?-3:11));x.globalAlpha=1});x.font='11px ui-monospace,Menlo,monospace';
  x.restore();
  // perfil de volume
  const vp=O.vp;const vx=padL+cw+2;if(tbOn('vp'))for(let k=0;k<vp.bins;k++){const pa=Math.exp(vp.L0+k*vp.st),pb=Math.exp(vp.L0+(k+1)*vp.st);if(pb<lo||pa>hi)continue;const y1=Y(pb),y2=Y(pa);const inVA=pa>=vp.val*0.999&&pb<=vp.vah*1.001;x.fillStyle=inVA?'rgba(77,166,255,.38)':'rgba(138,149,143,.22)';x.fillRect(vx,y1+.5,vp.v[k]/vp.max*(VPW-6),Math.max(1,y2-y1-1))}
@@ -543,11 +550,11 @@ function drawChart(){
  const str=S.st==='A'?O.A:O.B;if(tbOn('sig'))str.tr.forEach(t=>{if(t.ei>=i0&&t.ei<end){const xx=X(t.ei),yy=Y(b[t.ei].l)+10;x.fillStyle=C_UP;x.beginPath();x.moveTo(xx,yy-6);x.lineTo(xx-5,yy+3);x.lineTo(xx+5,yy+3);x.fill()}if(!t.open&&t.xi>=i0&&t.xi<end){const xx=X(t.xi),yy=Y(b[t.xi].h)-10;x.fillStyle=t.ret>0?C_AC:C_DN;x.beginPath();x.moveTo(xx,yy+6);x.lineTo(xx-5,yy-3);x.lineTo(xx+5,yy-3);x.fill()}});
  // níveis à direita
  const tags=[...O.targets.map((t,i)=>[t.p,`T${i+1} $${fp(t.p)}`,C_UP]),...O.supports.map(s=>[s.p,`S $${fp(s.p)}`,'#4DA6FF']),[O.stop,`STOP $${fp(O.stop)}`,C_DN],[R.P,null]].map(a=>({p:a[0],t:a[1],c:a[2],y:Y(a[0])})).filter(t=>t.y>=padT-4&&t.y<=padT+chH+4).sort((a,b)=>a.y-b.y);
- for(let k=1;k<tags.length;k++)if(tags[k].y-tags[k-1].y<19)tags[k].y=tags[k-1].y+19;
+ for(let k=1;k<tags.length;k++)if(tags[k].y-tags[k-1].y<24)tags[k].y=tags[k-1].y+24;
  const ly=new Map(tags.map(t=>[t.p,t.y]));
- const tag=(p,txt,col,dash)=>{const yy=Y(p),yl=ly.get(p)??yy;x.strokeStyle=col;x.setLineDash(dash?[4,4]:[]);x.globalAlpha=.7;x.beginPath();x.moveTo(padL,yy);x.lineTo(padL+cw,yy);x.stroke();x.globalAlpha=1;x.setLineDash([]);const tx=padL+cw+VPW+2;x.fillStyle=C_BG;x.fillRect(tx,yl-9,padR-VPW-4,18);x.strokeStyle=col;x.strokeRect(tx+.5,yl-8.5,padR-VPW-5,17);x.fillStyle=col;x.fillText(txt,tx+5,yl+4)};
+ const tag=(p,txt,col,dash)=>{const yy=Y(p),yl=ly.get(p)??yy;x.strokeStyle=col;x.setLineDash(dash?[4,4]:[]);x.globalAlpha=.7;x.beginPath();x.moveTo(padL,yy);x.lineTo(padL+cw,yy);x.stroke();x.globalAlpha=1;x.setLineDash([]);const tx=padL+cw+VPW+2;x.fillStyle=C_BG;x.font='600 12px ui-monospace,Menlo,monospace';x.fillRect(tx,yl-11,padR-VPW-4,22);x.strokeStyle=col;x.lineWidth=1.2;x.strokeRect(tx+.5,yl-10.5,padR-VPW-5,21);x.lineWidth=1;x.fillStyle=col;x.fillText(txt,tx+6,yl+4.5)};
  tags.forEach(t=>{if(t.t&&tbOn('lv'))tag(t.p,t.t,t.c,true)});
- const yy=ly.get(R.P);if(yy!=null){x.fillStyle=C_AC;x.fillRect(padL+cw+VPW+2,yy-10,padR-VPW-4,20);x.fillStyle='#000';x.font='bold 11px ui-monospace,Menlo,monospace';x.fillText('$'+fp(R.P),padL+cw+VPW+7,yy+4)}
+ const yy=ly.get(R.P);if(yy!=null){x.fillStyle=C_AC;x.fillRect(padL+cw+VPW+2,yy-12,padR-VPW-4,24);x.fillStyle='#000';x.font='bold 13px ui-monospace,Menlo,monospace';x.fillText('$'+fp(R.P),padL+cw+VPW+8,yy+5)}
  G={i0,n,end,X,Y,bw,padL,cw,b,padT,chH,L0,L1,MU:C_MU,R,O};
  const chip=(k,sw,lab)=>`<span class="ly${tbOn(k)?'':' off'}" data-ly="${k}" title="clique para ${tbOn(k)?'esconder':'mostrar'}">${sw}${lab}</span>`,swc=c=>`<i style="background:${c}"></i>`;
  $('#tb-legend').innerHTML=O.ma.map(m=>chip('ma:'+m.n,swc(m.col),m.n)).join('')+chip('canal',swc(C_DN),'canal ±σ')+chip('vp',swc('#4DA6FF'),'volume · POC')+chip('piv',`<b style="color:${C_DN}">○</b> `,'topos/fundos')+chip('zon','┄ ','zonas')+chip('sig','▲▼ ',`sinais (${S.st==='A'?'Tendência':'Reversão'})`)+chip('lv','T/S ','alvos/stop')+(Object.values(LY).some(v=>v===false)?`<span class="ly" data-ly="*">mostrar tudo</span>`:'')+((S.vn||S.voff||(S.ys&&S.ys!==1))?`<span class="al">zoom · ${n} velas${S.voff?' · '+S.voff+' para trás':''} (duplo clique volta)</span>`:'');
@@ -573,7 +580,8 @@ cv.addEventListener('touchend',()=>{TT=null});
 $('#tb-zi').onclick=()=>tbZoom(1,1/1.4);$('#tb-zo').onclick=()=>tbZoom(1,1.4);$('#tb-zr').onclick=tbResetView;
 cv.addEventListener('mouseleave',()=>{tip.style.display='none';drawChart()});
 
-function renderAll(){if(!S.res[S.sel])return;renderRadar();renderStatus();drawChart();renderLevels();renderScore();renderQuant();renderBT();renderFund();renderRead()}
+function tfGuard(){const R=S.res[S.sel]||{};document.querySelectorAll('#tb [data-tf]').forEach(bt=>{const ok=!!R[bt.dataset.tf];bt.disabled=!ok;bt.title=ok?'':'Sem dados: o 4H precisa de conexão ao vivo (Binance ou Hyperliquid)'});if(!R[S.tf]){S.tf='1w';document.querySelectorAll('#tb [data-tf]').forEach(z=>z.classList.toggle('on',z.dataset.tf==='1w'))}}
+function renderAll(){if(!S.res[S.sel])return;tfGuard();renderRadar();renderStatus();drawChart();renderLevels();renderScore();renderQuant();renderBT();renderFund();renderRead()}
 
 // controles
 const bind=(attr,key,conv=x=>x)=>document.querySelectorAll(`#tb [data-${attr}]`).forEach(btn=>btn.onclick=()=>{document.querySelectorAll(`#tb [data-${attr}]`).forEach(z=>z.classList.remove('on'));btn.classList.add('on');S[key]=conv(btn.dataset[attr]);if(attr!=='st'){S.vn=null;S.voff=0;S.ys=1}renderAll()});
@@ -589,7 +597,7 @@ async function load(){
  $('#tb-dot').className='dot';$('#tb-stat').textContent='buscando dados ao vivo…';
  const srcs=[];
  await Promise.all(ASSETS.map(async a=>{
-  try{const r=await getBars(a);S.data[a.k]={d:r.d,w:r.w,src:r.src};srcs.push(r.src)}catch(e){}
+  try{const r=await getBars(a);S.data[a.k]={d:r.d,w:r.w,h4:r.h4,d3:r.d3,src:r.src};srcs.push(r.src)}catch(e){}
   try{S.fund[a.k]=await loadFund(a)}catch(e){}
  }));
  finish();busy=false;
