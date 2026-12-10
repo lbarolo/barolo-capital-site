@@ -1,21 +1,19 @@
 {
- "updated": "2026-12-10T01:00:11.409Z",
+ "updated": "2026-12-10T08:01:47.094Z",
  "date": "2026-12-10",
  "source": "preço: coinbase/coinpaprika/coingecko · alternative.me · Bitcoin Lab (via btc-onchain.json) · RSS · narrativa por Claude Haiku",
  "market": {
   "btc": {
-   "price": 49784,
-   "d24": 5.01,
-   "d7": -14.67,
-   "d30": -32.89,
+   "price": 48477,
+   "d24": 0.57,
+   "d7": -14.87,
+   "d30": -34.97,
    "ath": 126080,
-   "athPct": -60.5,
+   "athPct": -61.6,
    "athDate": "2025-10-06",
-   "mcap": 1001813977678,
-   "vol": 42814610245,
+   "mcap": 975504376658,
+   "vol": 43065104062,
    "spark": [
-    58890.49,
-    59309.49,
     56088.33,
     52440.56,
     54528.03,
@@ -56,22 +54,22 @@
     48559.76,
     50559.88,
     49894.02,
-    50365.8
+    50425.16,
+    48881.45,
+    48808.19
    ]
   },
   "eth": {
-   "price": 1497.92,
-   "d24": 4.76,
-   "d7": -8.75,
-   "d30": -29.17,
+   "price": 1481.64,
+   "d24": 3.17,
+   "d7": -7.06,
+   "d30": -29.94,
    "ath": 4946.05,
-   "athPct": -69.7,
+   "athPct": -70,
    "athDate": "2025-08-24",
-   "mcap": 183178257244,
-   "vol": 14502407459,
+   "mcap": 181190834078,
+   "vol": 14214115843,
    "spark": [
-    1645.41,
-    1661.69,
     1575.19,
     1519.7,
     1608.01,
@@ -112,22 +110,22 @@
     1441.84,
     1526.63,
     1492.66,
-    1510.06
+    1510,
+    1480.66,
+    1486.82
    ]
   },
   "sol": {
-   "price": 61.45,
-   "d24": 2.65,
-   "d7": -12.42,
-   "d30": -28.06,
+   "price": 60.65,
+   "d24": 0.74,
+   "d7": -10.39,
+   "d30": -29.48,
    "ath": 293.31,
-   "athPct": -79,
+   "athPct": -79.3,
    "athDate": "2025-01-19",
-   "mcap": 36498919767,
-   "vol": 3745808899,
+   "mcap": 36020611082,
+   "vol": 3977617269,
    "spark": [
-    70.46,
-    71.19,
     66.96,
     64.11,
     67.96,
@@ -168,10 +166,12 @@
     60.71,
     62.81,
     61.6,
-    62.22
+    62.36,
+    60.8,
+    60.96
    ]
   },
-  "stableMcap": 241804707143
+  "stableMcap": 241753719362
  },
  "fng": {
   "value": 5,
@@ -179,105 +179,129 @@
   "prev": 5
  },
  "broad": {
-  "btcDom": 55.2,
-  "ethDom": 10.1,
-  "altDom": 34.7,
-  "totalMcap": 1811406601372.8965,
-  "totalVol": 95434055634.81065,
-  "mcapChange24h": 0.79,
-  "ethBtc": 0.03009,
-  "stableMcap": 241804707143
+  "btcDom": 55.4,
+  "ethDom": 10.3,
+  "altDom": 34.3,
+  "totalMcap": 1759216149507.0908,
+  "totalVol": 92647958856.73828,
+  "mcapChange24h": -0.85,
+  "ethBtc": 0.03056,
+  "stableMcap": 241753719362
  },
  "onchain": {
-  "t": "2026-12-08",
-  "price": 47254.32,
-  "mvrv": 0.922147,
-  "mvrv_sth": 0.741149,
-  "mvrv_lth": 0.999779,
-  "realized": 51556.75,
-  "realized_sth": 64147.61,
-  "realized_lth": 47553.42,
-  "sopr_lth": 0.572131,
-  "aviv": 0.65741,
-  "cvdd": 51415.03,
-  "sma200": 70480.45,
-  "mayer": 0.67
+  "t": "2026-12-09",
+  "price": 48859.77,
+  "mvrv": 0.979315,
+  "mvrv_sth": 0.78966,
+  "mvrv_lth": 1.060992,
+  "realized": 51430.73,
+  "realized_sth": 63783,
+  "realized_lth": 47471.52,
+  "sopr_lth": 0.587572,
+  "aviv": 0.698644,
+  "cvdd": 51454.37,
+  "sma200": 70346.94,
+  "mayer": 0.695
  },
  "risk": {
-  "score": 0.032,
+  "score": 0.043,
   "label": "fundo / capitulação",
   "components": [
    {
     "key": "MVRV",
-    "v": 0.922147,
-    "s": 0.042
+    "v": 0.979315,
+    "s": 0.062
    },
    {
     "key": "Mayer",
-    "v": 0.67,
-    "s": 0.039
+    "v": 0.695,
+    "s": 0.053
    },
    {
     "key": "STH MVRV",
-    "v": 0.741149,
+    "v": 0.78966,
     "s": 0
    },
    {
     "key": "AVIV",
-    "v": 0.65741,
-    "s": 0.079
+    "v": 0.698644,
+    "s": 0.099
    },
    {
     "key": "SOPR LTH",
-    "v": 0.572131,
+    "v": 0.587572,
     "s": 0
    }
   ]
  },
  "portfolio": {
-  "netWorth": 6343.03,
-  "gross": 7294.95,
-  "stables": 59.23,
+  "netWorth": 6249.3,
+  "gross": 7201.24,
+  "stables": 59.21,
   "lp": 0,
   "debt": 1011.15,
   "invested": 10881.64,
-  "roi": -41.7,
-  "move24": 308.68,
-  "move24Pct": 5.12,
+  "roi": -42.6,
+  "move24": 117.35,
+  "move24Pct": 1.91,
   "aave": {
    "hf": null,
-   "collateral": 4520.18,
+   "collateral": 4468.86,
    "debt": 0,
    "ltv": 0,
    "liqEth": null,
    "dropToLiq": null
   },
   "kamino": {
-   "ltv": 33.3,
+   "ltv": 33.7,
    "liqLtv": 80,
-   "collateral": 1683.93,
+   "collateral": 1661.71,
    "debt": 560.1,
    "liqSol": 24.9,
-   "dropToLiq": 59.4
+   "dropToLiq": 58.9
   },
   "carry": {
    "monthlyInterest": 2.53,
-   "monthlySupply": 9.02
+   "monthlySupply": 8.91
   },
   "dataAsOf": "2026-12-05"
  },
  "news": [
   {
    "source": "Cointelegraph",
-   "title": "Broadridge pilots stock tokenization for employee shareholders",
-   "url": "<![CDATA[https://cointelegraph.com/news/broadridge-pilots-stock-tokenization-employee-shareholders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796857825000
+   "title": "Here’s what happened in crypto today",
+   "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796882400000
+  },
+  {
+   "source": "The Block",
+   "title": "CryptoQuant says Bitcoin’s quantum upgrade could take all of 2027 or longer, 83 crypto firms join forces on post-quantum security, and more",
+   "url": "https://www.theblock.co/newsletters/the-daily/2026-12-10-cryptoquant-bitcoin-quantum-upgrade-2027-or-longer-83-crypto-firms-post-quantum-security-more-news-453114",
+   "ts": 1796880000000
+  },
+  {
+   "source": "The Block",
+   "title": "SEC’s Trading and Markets Division to prioritize framework for self-custodial wallets",
+   "url": "https://www.theblock.co/news/regulation/2026-12-09-sec-framework-for-self-custodial-wallets-453156",
+   "ts": 1796872640000
   },
   {
    "source": "Cointelegraph",
-   "title": "Here’s what happened in crypto today",
-   "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796855212000
+   "title": "Hong Kong passes crypto tax break, courting funds and family offices",
+   "url": "<![CDATA[https://cointelegraph.com/news/hong-kong-passes-crypto-tax-break-courting-funds-and-family-offices?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796871826000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Anthropic’s elliptic curve attack could cost ‘hundreds of millions to billions’",
+   "url": "<![CDATA[https://cointelegraph.com/news/anthropics-elliptic-curve-attack-could-cost-hundreds-of-millions-to-billions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796864604000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Broadridge pilots stock tokenization for employee shareholders",
+   "url": "<![CDATA[https://cointelegraph.com/news/broadridge-pilots-stock-tokenization-employee-shareholders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796857825000
   },
   {
    "source": "Cointelegraph",
@@ -424,12 +448,6 @@
    "ts": 1796834544000
   },
   {
-   "source": "The Block",
-   "title": "Cboe and Ondo Finance sign MOU to explore tokenized equities and ETFs",
-   "url": "https://www.theblock.co/news/business/2026-12-09-cboe-ondo-finance-tokenized-equities-etfs-mou-452638",
-   "ts": 1796834060000
-  },
-  {
    "source": "Cointelegraph",
    "title": "Bitcoin reclaims $50K as markets await Fed rate decision",
    "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-passes-50k-btc-price-gains-near-8-fed-rates-decision?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
@@ -446,24 +464,6 @@
    "title": "French Lawmakers Propose Five-Year Jail Terms for Using Privacy Coins and Crypto Mixers",
    "url": "https://decrypt.co/384887/french-lawmakers-propose-five-year-jail-terms-for-using-privacy-coins-and-crypto-mixers",
    "ts": 1796831812000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Polymarket says secured funds and pledges top fundraising target",
-   "url": "<![CDATA[https://cointelegraph.com/news/polymarket-raise-delay-concerns-mount-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796827275000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Google researchers’ Bitcoin quantum attack scenario needs up to 37 machines",
-   "url": "<![CDATA[https://cointelegraph.com/news/google-researchers-bitcoin-attack-needs-up-to-37-hypothetical-machines?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796825806000
-  },
-  {
-   "source": "The Block",
-   "title": "Ethereum Foundation and Bitmine back DC policy group as quantum fears put Ethereum in ‘war mode’",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-09-ethereum-foundation-bitmine-fund-decentralization-research-center-2027-451585",
-   "ts": 1796824800000
   },
   {
    "source": "Decrypt",
