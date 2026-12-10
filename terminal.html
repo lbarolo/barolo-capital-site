@@ -120,6 +120,7 @@ nav .btn-sm{font-size:10px;padding:4px 10px;letter-spacing:.08em;}
 #tb .status{margin-bottom:12px}
 #tb .status .card{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 #tb .status b{font-size:15px}
+#tb .tb-go{border-color:var(--neon);color:var(--neon);font-weight:600;margin-left:auto}#tb .tb-go:hover{background:var(--neon);color:#000}
 @media(max-width:1100px){#tb .main{grid-template-columns:1fr}#tb .grid3{grid-template-columns:1fr}}
 @media(max-width:700px){#tb .radar{grid-template-columns:1fr}#tb .chartwrap{height:480px}}
 
@@ -421,7 +422,8 @@ function renderStatus(){
  else{const last=str.tr.filter(x=>!x.open).at(-1);
   h=`<span class="tag">${nm} ${TF[S.tf].lb} · fora</span>${last?`<div><span class="mu">Última operação</span> <b class="mono">$${fp(last.ep)} → $${fp(last.xp)}</b> <span class="mu">(${dt(b[last.ei].t)} → ${dt(b[last.xi].t)})</span></div><div><span class="mu">Resultado</span> <b class="mono ${cls(last.ret)}">${pc(last.ret)}</b>${last.stop?' <span class="mu">· stop</span>':''}</div>`:'<div class="mu">Nenhuma operação no histórico.</div>'}
   <div class="mu" style="font-size:12px">${S.st==='A'?`Gatilho: fechamento acima da ${TF[S.tf].emaN} (hoje $${fp(O.A.line.at(-1))}) com a média subindo.`:`Gatilho: z-score de 20 velas abaixo de −2 (hoje ${f(zlog(O.c,20).at(-1),2)}).`}</div>`}
- $('#tb-status').innerHTML=`<div class="card">${h}</div>`;
+ const tgo=t||str.tr.filter(x=>!x.open).at(-1);if(tgo)h+=`<button class="tb-go" title="Mostra no gráfico onde foi a entrada${t?'':' e a saída'}">📍 ${t?'Ver entrada no gráfico':'Ver operação no gráfico'}</button>`;
+ $('#tb-status').innerHTML=`<div class="card">${h}</div>`;const gb=$('#tb-status .tb-go');if(gb)gb.onclick=()=>tbFocus(tgo);
 }
 function renderLevels(){
  const R=S.res[S.sel];if(!R)return;const O=R[S.tf],P=R.P,sig=R.vol30,H=S.hz;$('#tb-hz-l').textContent=H+' dias';
@@ -513,7 +515,7 @@ function tbTip(R,O,i,py){const b=O.b,v=b[i],pv=b[i-1],X=tbCtx(O),unit=O.unit||(O
 // gráfico
 const cv=$('#tb-cv'),tip=$('#tb-tip');let G=null;
 const LY=(()=>{try{return JSON.parse(localStorage.getItem('tb-layers')||'{}')}catch(e){return{}}})();const tbOn=k=>LY[k]!==false;
-$('#tb-legend').addEventListener('click',e=>{const el=e.target.closest('[data-ly]');if(!el)return;const k=el.dataset.ly;if(k==='*')Object.keys(LY).forEach(z=>delete LY[z]);else LY[k]=!tbOn(k);try{localStorage.setItem('tb-layers',JSON.stringify(LY))}catch(_){}tip.style.display='none';drawChart()});
+$('#tb-legend').addEventListener('click',e=>{const el=e.target.closest('[data-ly]');if(!el)return;const k=el.dataset.ly;if(k==='hl'){S.hl=null;tip.style.display='none';drawChart();return}if(k==='*')Object.keys(LY).forEach(z=>delete LY[z]);else LY[k]=!tbOn(k);try{localStorage.setItem('tb-layers',JSON.stringify(LY))}catch(_){}tip.style.display='none';drawChart()});
 function drawChart(){
  const R=S.res[S.sel];if(!R)return;const O=R[S.tf];const b=O.b;const dpr=window.devicePixelRatio||1;
  const CS=getComputedStyle(document.getElementById('tb'));const C_UP=CS.getPropertyValue('--upc').trim()||'#3fb950',C_DN=CS.getPropertyValue('--dn').trim()||'#f85149',C_BG=getComputedStyle(document.body).backgroundColor||'#0e0e12',C_AC=CS.getPropertyValue('--neon').trim()||'#c9a050',C_TX=CS.getPropertyValue('--tx').trim()||'#e8dfc8',C_MU=CS.getPropertyValue('--mut').trim()||'#8a7a62',C_LN=CS.getPropertyValue('--ln').trim()||'#2a2620';
@@ -542,6 +544,9 @@ function drawChart(){
  // topos e fundos locais + zonas de interesse ainda vivas
  const X_=tbCtx(O);x.lineWidth=1.2;for(let i=i0;i<b.length;i++){const t=tbOn('piv')&&X_.piv[i];if(!t)continue;const yy=t>0?Y(b[i].h)-5:Y(b[i].l)+5;x.strokeStyle=t>0?C_DN:C_UP;x.beginPath();x.arc(X(i),yy,3,0,7);x.stroke()}x.lineWidth=1;
  x.font='11px ui-monospace,Menlo,monospace';X_.live.slice(-12).forEach(zn=>{if(zn.i>=end||!tbOn('zon'))return;const st=Math.max(zn.i,i0),yy=Y(zn.p);if(yy<padT||yy>padT+chH)return;x.strokeStyle=zn.t>0?'rgba(248,81,73,.45)':'rgba(63,185,80,.45)';x.setLineDash([1,3]);x.beginPath();x.moveTo(X(st),yy);x.lineTo(padL+cw,yy);x.stroke();x.setLineDash([]);x.fillStyle=zn.t>0?C_DN:C_UP;x.globalAlpha=.8;x.fillText((zn.t>0?'topo ':'fundo ')+'$'+fp(zn.p),Math.min(X(st)+5,padL+cw-80),yy+(zn.t>0?-3:11));x.globalAlpha=1});x.font='11px ui-monospace,Menlo,monospace';
+ const H_=S.hl;if(H_&&H_.k===S.sel&&H_.tf===S.tf&&H_.st===S.st&&H_.ei<b.length){const xe=H_.xi==null?b.length-1:H_.xi;const xa=X(H_.ei)-bw/2,xb=X(xe)+bw/2;x.fillStyle=C_AC;x.globalAlpha=.10;x.fillRect(xa,padT,xb-xa,chH);x.globalAlpha=1;x.strokeStyle=C_AC;x.lineWidth=1.3;x.setLineDash([5,4]);x.beginPath();x.moveTo(xa,Y(H_.ep));x.lineTo(H_.xi==null?padL+cw:xb,Y(H_.ep));x.stroke();x.setLineDash([]);
+  const lab=(xx,yy,txt,col,up)=>{x.font=FN(700,12);const w=x.measureText(txt).width+14;const bx=Math.max(padL+2,Math.min(xx-w/2,padL+cw-w-2));const by=Math.max(padT+2,Math.min(up?yy-34:yy+12,padT+chH-24));x.strokeStyle=col;x.beginPath();x.moveTo(xx,up?by+22:by);x.lineTo(xx,yy);x.stroke();x.fillStyle=col;x.fillRect(bx,by,w,22);x.fillStyle=col===C_DN?'#fff':'#07110b';x.textAlign='center';x.fillText(txt,bx+w/2,by+15.5);x.textAlign='left'};
+  lab(X(H_.ei),Y(b[H_.ei].l)+4,'ENTRADA $'+fp(H_.ep),C_UP,false);if(H_.xi!=null)lab(X(H_.xi),Y(b[H_.xi].h)-4,'SAÍDA $'+fp(H_.xp)+' · '+pc(H_.ret),H_.ret>0?C_AC:C_DN,true);x.lineWidth=1}
  x.restore();
  // perfil de volume
  const vp=O.vp;const vx=padL+cw+2;if(tbOn('vp'))for(let k=0;k<vp.bins;k++){const pa=Math.exp(vp.L0+k*vp.st),pb=Math.exp(vp.L0+(k+1)*vp.st);if(pb<lo||pa>hi)continue;const y1=Y(pb),y2=Y(pa);const inVA=pa>=vp.val*0.999&&pb<=vp.vah*1.001;x.fillStyle=inVA?'rgba(77,166,255,.38)':'rgba(138,149,143,.22)';x.fillRect(vx,y1+.5,vp.v[k]/vp.max*(VPW-6),Math.max(1,y2-y1-1))}
@@ -557,7 +562,7 @@ function drawChart(){
  const yy=ly.get(R.P);if(yy!=null){const tx=padL+cw+VPW+6,tw=W0-tx-4;x.fillStyle=C_AC;x.beginPath();x.moveTo(tx-7,yy);x.lineTo(tx,yy-12);x.lineTo(tx+tw,yy-12);x.lineTo(tx+tw,yy+12);x.lineTo(tx,yy+12);x.closePath();x.fill();x.fillStyle='#000';x.font=FN(700,13.5);x.textAlign='right';x.fillText('$'+fp(R.P),tx+tw-7,yy+5);x.textAlign='left'}
  G={i0,n,end,X,Y,bw,padL,cw,b,padT,chH,L0,L1,MU:C_MU,TX:C_TX,BG:C_BG,AX,W0,H0,FN,R,O};
  const chip=(k,sw,lab)=>`<span class="ly${tbOn(k)?'':' off'}" data-ly="${k}" title="clique para ${tbOn(k)?'esconder':'mostrar'}">${sw}${lab}</span>`,swc=c=>`<i style="background:${c}"></i>`;
- $('#tb-legend').innerHTML=O.ma.map(m=>chip('ma:'+m.n,swc(m.col),m.n)).join('')+chip('canal',swc(C_DN),'canal ±σ')+chip('vp',swc('#4DA6FF'),'volume · POC')+chip('piv',`<b style="color:${C_DN}">○</b> `,'topos/fundos')+chip('zon','┄ ','zonas')+chip('sig','▲▼ ',`sinais (${S.st==='A'?'Tendência':'Reversão'})`)+chip('lv','T/S ','alvos/stop')+(Object.values(LY).some(v=>v===false)?`<span class="ly" data-ly="*">mostrar tudo</span>`:'')+((S.vn||S.voff||S.yl)?`<span class="al">${n} velas${S.voff>0?' · '+S.voff+' para trás':S.voff<0?' · espaço à frente':''}${S.yl?' · escala manual (2 cliques nos preços = ajustar)':''} · 2 cliques no gráfico = voltar</span>`:'');
+ $('#tb-legend').innerHTML=O.ma.map(m=>chip('ma:'+m.n,swc(m.col),m.n)).join('')+chip('canal',swc(C_DN),'canal ±σ')+chip('vp',swc('#4DA6FF'),'volume · POC')+chip('piv',`<b style="color:${C_DN}">○</b> `,'topos/fundos')+chip('zon','┄ ','zonas')+chip('sig','▲▼ ',`sinais (${S.st==='A'?'Tendência':'Reversão'})`)+chip('lv','T/S ','alvos/stop')+(S.hl?`<span class="ly" data-ly="hl" style="color:${C_AC}">✕ limpar destaque</span>`:'')+(Object.values(LY).some(v=>v===false)?`<span class="ly" data-ly="*">mostrar tudo</span>`:'')+((S.vn||S.voff||S.yl)?`<span class="al">${n} velas${S.voff>0?' · '+S.voff+' para trás':S.voff<0?' · espaço à frente':''}${S.yl?' · escala manual (2 cliques nos preços = ajustar)':''} · 2 cliques no gráfico = voltar</span>`:'');
 }
 function tbHover(cx,cy){if(!G)return;const r=cv.getBoundingClientRect();const mx=cx-r.left,my=cy-r.top;const i=Math.floor((mx-G.padL)/G.bw)+G.i0;if(mx<G.padL||mx>G.padL+G.cw||my<G.padT||my>G.padT+G.chH){tip.style.display='none';drawChart();return}
  drawChart();const x=cv.getContext('2d');const xi=G.X(i);x.strokeStyle=G.MU;x.setLineDash([3,3]);x.beginPath();x.moveTo(xi,G.padT);x.lineTo(xi,G.padT+G.chH);x.moveTo(G.padL,my);x.lineTo(G.AX,my);x.stroke();x.setLineDash([]);
@@ -571,6 +576,7 @@ function tbHover(cx,cy){if(!G)return;const r=cv.getBoundingClientRect();const mx
 // zoom e arrasto (estilo TradingView)
 const CVD={drag:null};let TT=null;
 function tbResetView(){S.vn=null;S.voff=0;S.yl=null;tip.style.display='none';drawChart()}
+function tbFocus(tr){const R=S.res[S.sel];if(!R||!tr)return;const b=R[S.tf].b,len=b.length;const xe=tr.open?len-1:tr.xi;const span=xe-tr.ei+1;const n=Math.min(len,Math.max(40,Math.round(span*1.8)));const pad=Math.max(3,Math.round((n-span)/2));const end=tr.open?len+4:Math.min(len,xe+1+pad);S.vn=n;S.voff=len-end;S.yl=null;S.hl={k:S.sel,tf:S.tf,st:S.st,ei:tr.ei,xi:tr.open?null:tr.xi,ep:tr.ep,xp:tr.open?null:tr.xp,ret:tr.ret};tip.style.display='none';drawChart();const cw_=document.querySelector('#tb .chartwrap');if(cw_&&cw_.scrollIntoView)cw_.scrollIntoView({behavior:'smooth',block:'center'})}
 function tbLockY(){if(G&&!S.yl)S.yl=[G.L0,G.L1]}
 function tbZoom(fx,factor){if(!G)return;const len=G.b.length;const nn=Math.max(12,Math.min(Math.round(G.n*factor),len));const anchor=G.i0+fx*G.n;const end=Math.round(anchor-fx*nn)+nn;tbLockY();S.vn=nn;S.voff=len-end;drawChart()}
 cv.addEventListener('wheel',e=>{if(!G)return;e.preventDefault();const r=cv.getBoundingClientRect();const fx=Math.max(0,Math.min(1,(e.clientX-r.left-G.padL)/G.cw));tbZoom(fx,e.deltaY>0?1.12:1/1.12);tbHover(e.clientX,e.clientY)},{passive:false});
