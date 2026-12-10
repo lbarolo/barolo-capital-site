@@ -213,6 +213,8 @@ nav .btn-sm{font-size:10px;padding:4px 10px;letter-spacing:.08em;}
    <div><b>T1 T2 T3</b>alvos acima do preço (próximas resistências: canal, volume, máxima)</div>
    <div><b>S</b>suportes abaixo do preço (onde a queda pode parar)</div>
    <div><b>STOP</b>invalidação: abaixo disso a tese do plano deixa de valer</div>
+   <div><b>REAL</b>Realized Price (só BTC): custo médio on-chain de todas as moedas. Topo do range de fundo — abaixo dele o mercado inteiro está, em média, no prejuízo</div>
+   <div><b>BAL</b>Balanced Price (só BTC): Realized menos o preço de transferência. Piso de capitulação — os 4 fundos de bear (2011, 2015, 2018, 2022) fecharam na linha ou abaixo dela</div>
    <div><b>▲ / ▼</b>entrada e saída do sinal escolhido (Tendência ou Reversão) no backtest</div>
    <div><b>RSI</b>força do movimento, 0–100. &lt;30 sobrevendido, &gt;70 sobrecomprado</div>
    <div><b>z-score</b>quantos desvios o preço está da média de 20 velas. &lt;−2 = queda esticada (gatilho da Reversão)</div>
@@ -253,6 +255,8 @@ const SNAP={date:'09/12/2026',
  BTC:{mcap:999e9,fees30:6.28e6,fees1y:76.8e6,rev30:null,rev1y:null,tvl:null,stable:null,dex30:null,dexPrev:null},
  ETH:{mcap:180.6e9,fees30:16.86e6,fees1y:176.5e6,rev30:10.67e6,rev1y:54.7e6,tvl:{now:32.6e9,d30:41.8e9,d365:66.3e9},stable:{now:128.8e9,d30:134.5e9,d365:159.6e9},dex30:53.7e9,dexPrev:48.2e9},
  SOL:{mcap:36.9e9,fees30:11.59e6,fees1y:224.8e6,rev30:0.87e6,rev1y:23.7e6,tvl:{now:4.2e9,d30:5.1e9,d365:8.8e9},stable:{now:13.4e9,d30:14.4e9,d365:15.8e9},dex30:44.1e9,dexPrev:55.4e9}};
+const OC_SNAP={date:'2026-12-09',realized:51430.73,balanced:36087,cvdd:51454.37};
+function ocBalanced(o){if(o.balanced!=null)return o.balanced;const t=Date.parse(o.t+'T00:00:00Z');const sup=19687500+450*(t-Date.UTC(2024,3,20))/864e5;return o.realized-o.cvdd*6e6/sup}
 const SUPPLY={BTC:20.13e6,ETH:122.3e6,SOL:594e6};
 const TF={'4h':{nm:'4 horas',lb:'4H',bpy:2190,bpw:42,ema:50,emaN:'EMA50',ch:540,vp:270,pk:12,unit:'velas',ma:[['EMA50','e',50,'#c9a050'],['MM200','s',200,'#B58CFF']]},
  '1d':{nm:'diário',lb:'1D',bpy:365,bpw:7,ema:50,emaN:'EMA50',ch:365,vp:180,pk:10,unit:'dias',ma:[['EMA50','e',50,'#c9a050'],['MM200','s',200,'#B58CFF']]},
@@ -507,7 +511,7 @@ function tbTip(R,O,i,py){const b=O.b,v=b[i],pv=b[i-1],X=tbCtx(O),unit=O.unit||(O
  const r=X.rsi[i];if(r!=null&&r<30)ln('up',`RSI ${f(r,0)} — sobrevendido`);if(r!=null&&r>70)ln('dn',`RSI ${f(r,0)} — sobrecomprado`);
  if(X.vavg[i]&&v.qv/X.vavg[i]>1.5)ln('al',`Volume ${f(v.qv/X.vavg[i],1)}× a média`);
  const cd=tbCandle(v,pv);if(cd&&L.length<4)ln('mu',cd[0]);
- const lv=[...O.targets.map((t,k)=>[`T${k+1}`,t.p]),...O.supports.map(s=>['S',s.p]),['STOP',O.stop],['POC',vp.poc],...X.live.map(z=>[z.t>0?'topo':'fundo',z.p])];
+ const lv=[...(O.b===(S.res.BTC||{})[O.tf]?.b&&S.oc&&tbOn('oc')?[['Realized',S.oc.realized],['Balanced',S.oc.balanced]]:[]),...O.targets.map((t,k)=>[`T${k+1}`,t.p]),...O.supports.map(s=>['S',s.p]),['STOP',O.stop],['POC',vp.poc],...X.live.map(z=>[z.t>0?'topo':'fundo',z.p])];
  const nr=lv.map(([n,p])=>({n,p,d:Math.abs(Math.log(p/py))})).filter(x=>x.d<0.015).sort((a,b)=>a.d-b.d)[0];
  h+=L.slice(0,4).join('');
  h+=`<div class="cur">cursor $${fp(py)}${nr?` · perto de <b>${nr.n}</b>`:''}</div>`;
@@ -522,7 +526,7 @@ function drawChart(){
  const W0=cv.clientWidth,H0=cv.clientHeight;cv.width=W0*dpr;cv.height=H0*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W0,H0);
  const nDef=Math.min(Math.round(S.rg*TF[S.tf].bpw),b.length);const n=Math.max(12,Math.min(S.vn||nDef,b.length));S.voff=Math.max(-Math.round(n*0.85),Math.min(Math.round(S.voff||0),b.length-n));const end=b.length-S.voff;const i0=end-n;const vis=b.slice(i0,Math.min(end,b.length));const FN=(w,z)=>w+' '+z+'px "JetBrains Mono",ui-monospace,Menlo,monospace';
  const padL=10,padR=184,padT=40,padB=30,VPW=74;const cw=W0-padL-padR,chH=H0-padT-padB;
- const lv=[...O.targets.map(t=>t.p),O.stop,...O.supports.map(s=>s.p)];
+ const lv=[...O.targets.map(t=>t.p),O.stop,...O.supports.map(s=>s.p),...(S.sel==='BTC'&&S.oc&&tbOn('oc')?[S.oc.balanced,S.oc.realized]:[])];
  const lvU=S.voff>0?[]:lv;let lo=Math.min(...vis.map(v=>v.l),...lvU),hi=Math.max(...vis.map(v=>v.h),...lvU);lo*=0.95;hi*=1.05;
  const Lm=(Math.log(lo)+Math.log(hi))/2,Lh=(Math.log(hi)-Math.log(lo))/2;const L0=S.yl?S.yl[0]:Lm-Lh,L1=S.yl?S.yl[1]:Lm+Lh;lo=Math.exp(L0);hi=Math.exp(L1);const Y=p=>padT+(1-(Math.log(p)-L0)/(L1-L0))*chH;const bw=cw/n;const X=i=>padL+(i-i0+.5)*bw;
  // grade
@@ -539,6 +543,7 @@ function drawChart(){
  if(cs<b.length){x.fillStyle='rgba(13,15,14,.85)';[[2,'+2σ'],[-2,'−2σ']].forEach(([k,t])=>{x.fillStyle=k>0?C_DN:C_UP;x.fillText('canal '+t,X(cs)+4,Y(ch.at(k,cs-ch.i0))+(k>0?-5:13))})}}
  // médias
  O.ma.forEach(m=>{if(!tbOn('ma:'+m.n))return;x.strokeStyle=m.col;x.lineWidth=1.3;x.globalAlpha=.85;x.beginPath();let st=false;for(let i=i0;i<b.length;i++){const v=m.a[i];if(v==null)continue;const yy=Y(v);st?x.lineTo(X(i),yy):(x.moveTo(X(i),yy),st=true)}x.stroke();x.globalAlpha=1});x.lineWidth=1;
+ const OCon=S.sel==='BTC'&&S.oc&&tbOn('oc');if(OCon){const ya=Y(S.oc.realized),yb=Y(S.oc.balanced);x.fillStyle='rgba(38,208,206,.08)';x.fillRect(padL,ya,cw,yb-ya);x.fillStyle='#26D0CE';x.globalAlpha=.75;x.font=FN(500,11);if(yb>padT+14&&ya<padT+chH)x.fillText('range de fundo · Realized → Balanced (on-chain)',padL+8,Math.min(yb,padT+chH)-6);x.globalAlpha=1}
  // velas
  vis.forEach((v,k)=>{const i=i0+k,xx=X(i),up=v.c>=v.o;x.strokeStyle=x.fillStyle=up?C_UP:C_DN;x.beginPath();x.moveTo(xx,Y(v.h));x.lineTo(xx,Y(v.l));x.stroke();const y1=Y(Math.max(v.o,v.c)),y2=Y(Math.min(v.o,v.c));const ww=Math.max(1,bw*.62);if(up){x.fillRect(xx-ww/2,y1,ww,Math.max(1,y2-y1))}else x.fillRect(xx-ww/2,y1,ww,Math.max(1,y2-y1))});
  // topos e fundos locais + zonas de interesse ainda vivas
@@ -554,15 +559,15 @@ function drawChart(){
  // sinais
  const str=S.st==='A'?O.A:O.B;if(tbOn('sig'))str.tr.forEach(t=>{if(t.ei>=i0&&t.ei<end){const xx=X(t.ei),yy=Y(b[t.ei].l)+10;x.fillStyle=C_UP;x.beginPath();x.moveTo(xx,yy-6);x.lineTo(xx-5,yy+3);x.lineTo(xx+5,yy+3);x.fill()}if(!t.open&&t.xi>=i0&&t.xi<end){const xx=X(t.xi),yy=Y(b[t.xi].h)-10;x.fillStyle=t.ret>0?C_AC:C_DN;x.beginPath();x.moveTo(xx,yy+6);x.lineTo(xx-5,yy-3);x.lineTo(xx+5,yy-3);x.fill()}});
  // níveis à direita
- const tags=[...O.targets.map((t,i)=>[t.p,`T${i+1} $${fp(t.p)}`,C_UP]),...O.supports.map(s=>[s.p,`S $${fp(s.p)}`,'#4DA6FF']),[O.stop,`STOP $${fp(O.stop)}`,C_DN],[R.P,null]].map(a=>({p:a[0],t:a[1],c:a[2],y:Y(a[0])})).filter(t=>t.y>=padT-4&&t.y<=padT+chH+4).sort((a,b)=>a.y-b.y);
+ const tags=[...O.targets.map((t,i)=>[t.p,`T${i+1} $${fp(t.p)}`,C_UP]),...O.supports.map(s=>[s.p,`S $${fp(s.p)}`,'#4DA6FF']),[O.stop,`STOP $${fp(O.stop)}`,C_DN],...(OCon?[[S.oc.realized,`REAL $${fp(S.oc.realized)}`,'#7CC4FF',1],[S.oc.balanced,`BAL $${fp(S.oc.balanced)}`,'#26D0CE',1]]:[]),[R.P,null]].map(a=>({p:a[0],t:a[1],c:a[2],oc:a[3],y:Y(a[0])})).filter(t=>t.y>=padT-4&&t.y<=padT+chH+4).sort((a,b)=>a.y-b.y);
  for(let k=1;k<tags.length;k++)if(tags[k].y-tags[k-1].y<24)tags[k].y=tags[k-1].y+24;
  const ly=new Map(tags.map(t=>[t.p,t.y]));
  const tag=(p,txt,col,dash)=>{const yy=Y(p),yl=ly.get(p)??yy;x.strokeStyle=col;x.setLineDash(dash?[4,4]:[]);x.globalAlpha=.7;x.beginPath();x.moveTo(padL,yy);x.lineTo(padL+cw,yy);x.stroke();x.globalAlpha=1;x.setLineDash([]);const tx=padL+cw+VPW+6,tw=W0-tx-4;x.fillStyle=col;x.beginPath();x.moveTo(tx-6,yl);x.lineTo(tx,yl-10);x.lineTo(tx+tw,yl-10);x.lineTo(tx+tw,yl+10);x.lineTo(tx,yl+10);x.closePath();x.fill();x.fillStyle=col===C_DN?'#fff':'#07110b';x.font=FN(600,12);x.textAlign='right';x.fillText(txt,tx+tw-7,yl+4.5);x.textAlign='left'};
- tags.forEach(t=>{if(t.t&&tbOn('lv'))tag(t.p,t.t,t.c,true)});
+ tags.forEach(t=>{if(t.t&&(t.oc||tbOn('lv')))tag(t.p,t.t,t.c,!t.oc)});
  const yy=ly.get(R.P);if(yy!=null){const tx=padL+cw+VPW+6,tw=W0-tx-4;x.fillStyle=C_AC;x.beginPath();x.moveTo(tx-7,yy);x.lineTo(tx,yy-12);x.lineTo(tx+tw,yy-12);x.lineTo(tx+tw,yy+12);x.lineTo(tx,yy+12);x.closePath();x.fill();x.fillStyle='#000';x.font=FN(700,13.5);x.textAlign='right';x.fillText('$'+fp(R.P),tx+tw-7,yy+5);x.textAlign='left'}
  G={i0,n,end,X,Y,bw,padL,cw,b,padT,chH,L0,L1,MU:C_MU,TX:C_TX,BG:C_BG,AX,W0,H0,FN,R,O};
  const chip=(k,sw,lab)=>`<span class="ly${tbOn(k)?'':' off'}" data-ly="${k}" title="clique para ${tbOn(k)?'esconder':'mostrar'}">${sw}${lab}</span>`,swc=c=>`<i style="background:${c}"></i>`;
- $('#tb-legend').innerHTML=O.ma.map(m=>chip('ma:'+m.n,swc(m.col),m.n)).join('')+chip('canal',swc(C_DN),'canal ±σ')+chip('vp',swc('#4DA6FF'),'volume · POC')+chip('piv',`<b style="color:${C_DN}">○</b> `,'topos/fundos')+chip('zon','┄ ','zonas')+chip('sig','▲▼ ',`sinais (${S.st==='A'?'Tendência':'Reversão'})`)+chip('lv','T/S ','alvos/stop')+(S.hl?`<span class="ly" data-ly="hl" style="color:${C_AC}">✕ limpar destaque</span>`:'')+(Object.values(LY).some(v=>v===false)?`<span class="ly" data-ly="*">mostrar tudo</span>`:'')+((S.vn||S.voff||S.yl)?`<span class="al">${n} velas${S.voff>0?' · '+S.voff+' para trás':S.voff<0?' · espaço à frente':''}${S.yl?' · escala manual (2 cliques nos preços = ajustar)':''} · 2 cliques no gráfico = voltar</span>`:'');
+ $('#tb-legend').innerHTML=O.ma.map(m=>chip('ma:'+m.n,swc(m.col),m.n)).join('')+chip('canal',swc(C_DN),'canal ±σ')+chip('vp',swc('#4DA6FF'),'volume · POC')+chip('piv',`<b style="color:${C_DN}">○</b> `,'topos/fundos')+chip('zon','┄ ','zonas')+chip('sig','▲▼ ',`sinais (${S.st==='A'?'Tendência':'Reversão'})`)+chip('lv','T/S ','alvos/stop')+(S.sel==='BTC'?chip('oc',swc('#26D0CE'),'Realized · Balanced'):'')+(S.hl?`<span class="ly" data-ly="hl" style="color:${C_AC}">✕ limpar destaque</span>`:'')+(Object.values(LY).some(v=>v===false)?`<span class="ly" data-ly="*">mostrar tudo</span>`:'')+((S.vn||S.voff||S.yl)?`<span class="al">${n} velas${S.voff>0?' · '+S.voff+' para trás':S.voff<0?' · espaço à frente':''}${S.yl?' · escala manual (2 cliques nos preços = ajustar)':''} · 2 cliques no gráfico = voltar</span>`:'');
 }
 function tbHover(cx,cy){if(!G)return;const r=cv.getBoundingClientRect();const mx=cx-r.left,my=cy-r.top;const i=Math.floor((mx-G.padL)/G.bw)+G.i0;if(mx<G.padL||mx>G.padL+G.cw||my<G.padT||my>G.padT+G.chH){tip.style.display='none';drawChart();return}
  drawChart();const x=cv.getContext('2d');const xi=G.X(i);x.strokeStyle=G.MU;x.setLineDash([3,3]);x.beginPath();x.moveTo(xi,G.padT);x.lineTo(xi,G.padT+G.chH);x.moveTo(G.padL,my);x.lineTo(G.AX,my);x.stroke();x.setLineDash([]);
@@ -619,7 +624,8 @@ async function load(){
  else{$('#tb-dot').className='dot err';$('#tb-stat').textContent=`Sem conexão · mostrando retrato de ${SEED?SEED.date:'–'}`;$('#tb-upd').textContent='Retrato '+(SEED?SEED.date:'')+' · clique em Atualizar dados para tentar de novo'}
 }
 $('#tb-refresh').onclick=load;
-window.TB=S;loadSeed();$('#tb-stat').textContent='retrato de '+(SEED?SEED.date:'')+' · buscando ao vivo…';load();
+S.oc=OC_SNAP;function loadOC(){fetch('btc-onchain.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{const o=j.series.at(-1);if(o&&o.realized>0){S.oc={date:o.t,realized:o.realized,balanced:ocBalanced(o),cvdd:o.cvdd};if(S.sel==='BTC')drawChart()}}).catch(()=>{})}
+window.TB=S;loadSeed();loadOC();$('#tb-stat').textContent='retrato de '+(SEED?SEED.date:'')+' · buscando ao vivo…';load();
 })();
 </script>
 <script>function toggleTheme(){BaroloUI.toggleTheme(function(){if(window.tbRedraw)window.tbRedraw();});}</script>

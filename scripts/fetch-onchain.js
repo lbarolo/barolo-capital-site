@@ -14,6 +14,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const Core = require('../lib/barolo-core.js');
 
 const TOKEN = process.env.RB_TOKEN;
 if (!TOKEN) { console.error('ERRO: defina RB_TOKEN no ambiente.'); process.exit(1); }
@@ -108,7 +109,8 @@ async function fetchMetric(pathSeg) {
       realized_lth: num(maps.realized_lth[d]),
       sopr_lth: num(maps.sopr_lth[d]),
       aviv:     num(maps.aviv[d]),
-      cvdd:     num(cvdd)
+      cvdd:     num(cvdd),
+      balanced: num(Core.balancedPrice(maps.realized[d], cvdd, d))   // Realized − Transferred (lib/barolo-core.js)
     };
   });
 

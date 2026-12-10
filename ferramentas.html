@@ -1983,7 +1983,7 @@ body, input, button, select, textarea {
   <div class="status-row">
     <div class="status-item"><span class="status-l">BTC Agora</span><span class="status-v" id="cy-st-price">—</span></div>
     <div class="status-item"><span class="status-l">Realized Price</span><span class="status-v" id="cy-st-realized">—</span></div>
-    <div class="status-item"><span class="status-l">CVDD (piso)</span><span class="status-v" id="cy-st-cvdd">—</span></div>
+    <div class="status-item"><span class="status-l">Balanced (piso)</span><span class="status-v" id="cy-st-bal">—</span></div>
     <div class="status-item"><span class="status-l">Posição no Ciclo</span><span class="status-v" id="cy-st-cycle">—</span></div>
     <div class="status-item"><span class="status-l"><span class="live-dot"></span>Atualizado</span><span class="status-v" id="cy-st-updated" style="font-size:12px;color:var(--muted);">—</span></div>
   </div>
@@ -2004,7 +2004,7 @@ body, input, button, select, textarea {
     </div>
     <div class="ov-card">
       <h4>Overlays On-Chain</h4>
-      <p>Linhas planas = o preço de BTC que dispara cada zona <b>hoje</b>. As curvas (Realized, CVDD) são séries temporais.</p>
+      <p>Linhas planas = o preço de BTC que dispara cada zona <b>hoje</b>. As curvas (Realized, Balanced, CVDD) são séries temporais; a faixa azul entre Realized e Balanced é o range de fundo.</p>
       <div class="ov-mini"><button onclick="Ciclo.setAllOverlays(true)">Mostrar todos</button><button onclick="Ciclo.setAllOverlays(false)">Ocultar</button></div>
       <div id="cy-ovList"></div>
     </div>
@@ -2022,7 +2022,10 @@ body, input, button, select, textarea {
       <li><b>Realized Price</b> — custo médio on-chain da rede (preço em que cada moeda se moveu pela última vez).</li>
       <li><b>LTH SOPR</b> — lucro/prejuízo realizado pelos holders de longo prazo. &lt;1 = vendendo no prejuízo (capitulação/fundo).</li>
       <li><b>AVIV</b> — Active Value to Investor Value (framework Cointime). &lt;0,8 subvalorizado; &gt;2,4 sobrevalorizado.</li>
-      <li><b>CVDD</b> — Cumulative Value-Days Destroyed: piso de ciclo histórico (derivado dos coinblocks destruídos). Mostrado como múltiplo preço/CVDD.</li>
+      <li><b>Balanced Price</b> (David Puell) — Realized Price menos o Transferred Price (valor-dias destruídos ÷ idade da rede × oferta). Sem constante ajustada à curva. Em 4 de 4 fundos de bear market (2011, 2015, 2018, 2022) o fechamento diário tocou ou furou a linha, cada vez menos fundo (−50%, −29%, −10%, −2%). É piso de capitulação, não gatilho: chegar perto não confirma o fundo.</li>
+      <li><b>Range de fundo</b> — faixa entre o Realized (topo) e o Balanced (base). Em 2015 e 2018 o preço passou a maior parte da formação de fundo dentro dela.</li>
+      <li><b>CVDD</b> — Cumulative Value-Days Destroyed: mesma soma do Balanced, dividida por uma constante fixa de 6 milhões. Foi piso de ciclo até 04/12/2026, quando o BTC fechou abaixo pela primeira vez na história: moedas antigas se movendo empurraram a linha para cima. Mantido como referência, não mais como piso.</li>
+      <li><b>Preço da série on-chain</b> — é o preço médio do dia (não o fechamento). Os múltiplos dos cards usam esse preço; o "BTC Agora" usa o preço ao vivo.</li>
       <li><b>Não é recomendação.</b> Thresholds são heurísticas de ciclo, não gatilhos mecânicos. "BTC Agora" é spot ao vivo (CoinGecko); o resto é fechamento diário (lag ~1 dia).</li>
     </ul>
   </div>
@@ -4525,13 +4528,14 @@ window.Ciclo = (function(){
     realized:[{max:0.85,label:'DESCONTO',cls:'z-green',note:'Preço abaixo do custo base'},{max:1.10,label:'PERTO',cls:'z-gold',note:'Preço perto do custo base'},{max:2.0,label:'PRÊMIO',cls:'z-muted',note:'Acima do custo base'},{max:3.5,label:'PRÊMIO ALTO',cls:'z-red',note:'Prêmio elevado'},{max:1e9,label:'EUFORIA',cls:'z-red',note:'Prêmio extremo'}],
     sopr:[{max:1.0,label:'STRONG',cls:'z-green',note:'LTH vendendo no prejuízo — capitulação'},{max:1.05,label:'WATCH',cls:'z-gold',note:'LTH no breakeven'},{max:1.5,label:'NORMAL',cls:'z-muted',note:'Realização de lucro saudável'},{max:3.0,label:'ELEVADO',cls:'z-red',note:'Realização forte de lucro'},{max:1e9,label:'EXTREME',cls:'z-red',note:'Euforia — topo'}],
     aviv:[{max:0.8,label:'EXTREME',cls:'z-green',note:'Subvalorizado — fundo'},{max:1.0,label:'WATCH',cls:'z-gold',note:'Abaixo do valor do investidor'},{max:2.4,label:'NORMAL',cls:'z-muted',note:'Faixa justa'},{max:3.5,label:'ELEVADO',cls:'z-red',note:'Sobrevalorizado'},{max:1e9,label:'EXTREME',cls:'z-red',note:'Euforia'}],
-    cvdd:[{max:1.0,label:'ABAIXO',cls:'z-green',note:'Preço no piso histórico — extremo'},{max:1.6,label:'PISO',cls:'z-green',note:'Perto do piso — acumulação'},{max:3.0,label:'NORMAL',cls:'z-muted',note:'Faixa intermediária vs piso'},{max:5.0,label:'ELEVADO',cls:'z-red',note:'Esticado vs piso'},{max:1e9,label:'EXTREMO',cls:'z-red',note:'Topo vs piso de ciclo'}]
+    bal:[{max:1.0,label:'TOQUE',cls:'z-green',note:'Na linha ou abaixo — onde fecharam os 4 fundos de bear'},{max:1.25,label:'PERTO',cls:'z-green',note:'Perto do piso de capitulação'},{max:2.0,label:'FUNDO',cls:'z-gold',note:'Faixa de formação de fundo'},{max:4.0,label:'NORMAL',cls:'z-muted',note:'Longe do piso'},{max:1e9,label:'ESTICADO',cls:'z-red',note:'Muito acima do piso — fase de topo'}],
+    cvdd:[{max:1.0,label:'ROMPIDO',cls:'z-gold',note:'Abaixo do CVDD — o modelo deixou de segurar em 04/12/2026'},{max:1.6,label:'PISO',cls:'z-green',note:'Perto do piso — acumulação'},{max:3.0,label:'NORMAL',cls:'z-muted',note:'Faixa intermediária vs piso'},{max:5.0,label:'ELEVADO',cls:'z-red',note:'Esticado vs piso'},{max:1e9,label:'EXTREMO',cls:'z-red',note:'Topo vs piso de ciclo'}]
   };
   var BK={
     mvrv:['< 0,8','0,8–1','1–1,2','1,2–3,2','> 3,2'], sth:['< 0,85','0,85–1','1–1,2','1,2–1,5','> 1,5'],
     mayer:['< 0,6','0,6–0,8','0,8–1','1–2,4','> 2,4'], lth:['< 1','1–2','2–4','4–6','> 6'],
     realized:['< 0,85x','0,85–1,1x','1,1–2x','2–3,5x','> 3,5x'], sopr:['< 1','1–1,05','1,05–1,5','1,5–3','> 3'],
-    aviv:['< 0,8','0,8–1','1–2,4','2,4–3,5','> 3,5'], cvdd:['< 1x','1–1,6x','1,6–3x','3–5x','> 5x']
+    aviv:['< 0,8','0,8–1','1–2,4','2,4–3,5','> 3,5'], bal:['< 1x','1–1,25x','1,25–2x','2–4x','> 4x'], cvdd:['< 1x','1–1,6x','1,6–3x','3–5x','> 5x']
   };
   var INDICATORS=[
     { key:'mvrv',  name:'MVRV Ratio',     desc:'Market Value / Realized Value', value:function(D){return D.curMvrv;},    text:function(D){return fmtNum(D.curMvrv,2);} },
@@ -4539,9 +4543,10 @@ window.Ciclo = (function(){
     { key:'mayer', name:'Mayer Multiple', desc:'Preço / Média 200 dias',        value:function(D){return D.mayer;},      text:function(D){return fmtNum(D.mayer,2);} },
     { key:'lth',   name:'LTH MVRV',       desc:'Long-Term Holder MVRV',         value:function(D){return D.curMvrvLth;}, text:function(D){return fmtNum(D.curMvrvLth,2);} },
     { key:'realized',name:'Realized Price',desc:'Custo médio on-chain da rede', value:function(D){return D.curPrice/D.curRealized;}, text:function(D){return fmtUsd(D.curRealized);}, sub:function(D){return (D.curPrice/D.curRealized).toFixed(2)+'x do custo base';} },
+    { key:'bal',   name:'Balanced Price', desc:'Realized − Transferred · piso de capitulação', value:function(D){return D.curPrice/D.curBalanced;}, text:function(D){return fmtUsd(D.curBalanced);}, sub:function(D){return (D.curPrice/D.curBalanced).toFixed(2)+'x da linha · tocar = '+(((D.curBalanced/D.curPrice)-1)*100).toFixed(1).replace('.',',')+'%';} },
     { key:'sopr',  name:'LTH SOPR',       desc:'Long-Term Holder SOPR',         value:function(D){return D.curSoprLth;}, text:function(D){return fmtNum(D.curSoprLth,2);} },
     { key:'aviv',  name:'AVIV Ratio',     desc:'Active Value / Investor Value', value:function(D){return D.curAviv;},    text:function(D){return fmtNum(D.curAviv,2);} },
-    { key:'cvdd',  name:'CVDD',           desc:'Cumulative Value-Days Destroyed',value:function(D){return D.curPrice/D.curCvdd;}, text:function(D){return (D.curPrice/D.curCvdd).toFixed(2)+'x';}, sub:function(D){return 'piso '+fmtUsd(D.curCvdd);} }
+    { key:'cvdd',  name:'CVDD',           desc:'Value-Days Destroyed · rompido em 04/12/2026',value:function(D){return D.curPrice/D.curCvdd;}, text:function(D){return (D.curPrice/D.curCvdd).toFixed(2)+'x';}, sub:function(D){return 'linha '+fmtUsd(D.curCvdd)+' · referência, não mais piso';} }
   ];
   function classify(zones,v){ for(var i=0;i<zones.length;i++){ if(v<=zones[i].max) return {z:zones[i],idx:i}; } return {z:zones[zones.length-1],idx:zones.length-1}; }
   function bkColorOf(cls){ return cls==='z-green'?'bk-green':(cls==='z-red'?'bk-red':''); }
@@ -4565,11 +4570,12 @@ window.Ciclo = (function(){
     try{ var j=await BaroloPrices.get(['bitcoin'],{maxAge:60000}); if(j._stale) return null; return (j.bitcoin&&j.bitcoin.usd)||null; }catch(e){ return null; } // lib/barolo-prices.js
   }
   function buildDATA(j){
-    var s=j.series, labels=[], price=[], realized=[], cvdd=[];
-    s.forEach(function(d){ var dt=new Date(d.t+'T00:00:00Z'); labels.push(dt.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'})); price.push(d.price); realized.push(d.realized); cvdd.push(d.cvdd); });
+    var s=j.series, labels=[], price=[], realized=[], cvdd=[], bal=[];
+    var balOf=function(d){ return d.balanced!=null?d.balanced:(window.BaroloCore&&BaroloCore.balancedPrice?BaroloCore.balancedPrice(d.realized,d.cvdd,d.t):null); };
+    s.forEach(function(d){ var dt=new Date(d.t+'T00:00:00Z'); labels.push(dt.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'})); price.push(d.price); realized.push(d.realized); cvdd.push(d.cvdd); bal.push(balOf(d)); });
     var last=s[s.length-1], px=price.filter(function(x){return x!=null;});
     var sma200=px.slice(-200).reduce(function(a,b){return a+b;},0)/Math.min(200,px.length);
-    return { updated:j.updated, labels:labels, price:price, realized:realized, cvdd:cvdd, sma200:sma200, mayer:last.price/sma200,
+    return { updated:j.updated, labels:labels, price:price, realized:realized, cvdd:cvdd, balanced:bal, curBalanced:bal[bal.length-1], sma200:sma200, mayer:last.price/sma200,
       curPrice:last.price, curRealized:last.realized, curRealizedSth:last.realized_sth, curRealizedLth:last.realized_lth,
       curMvrv:last.mvrv, curMvrvSth:last.mvrv_sth, curMvrvLth:last.mvrv_lth, curSoprLth:last.sopr_lth, curAviv:last.aviv, curCvdd:last.cvdd, ts:Date.now() };
   }
@@ -4585,7 +4591,9 @@ window.Ciclo = (function(){
       {id:'mvrv_top',name:'MVRV 3,2 (topo)',price:rp*3.2,color:c.red,zone:'sell',on:false},
       {id:'may_200',name:'Média 200d',price:sma,color:c.gold,zone:'watch',on:false},
       {id:'may_top',name:'Mayer 2,4 (topo)',price:sma*2.4,color:c.red,zone:'sell',on:false},
-      {id:'lth_cb',name:'LTH custo-base',price:lth,color:c.gold,zone:'base',on:false}
+      {id:'lth_cb',name:'LTH custo-base',price:lth,color:c.gold,zone:'base',on:false},
+      {id:'bal_18',name:'Balanced −10% (fundo estilo 2018)',price:DATA.curBalanced*0.901,color:c.green,zone:'buy',on:false},
+      {id:'bal_15',name:'Balanced −29% (fundo estilo 2015)',price:DATA.curBalanced*0.71,color:c.green,zone:'buy',on:false}
     ].filter(function(L){ return L.price!=null && isFinite(L.price); });
   }
   function renderOverlayList(){
@@ -4614,7 +4622,8 @@ window.Ciclo = (function(){
       data:{ labels:DATA.labels, datasets:[
         { label:'BTC', data:DATA.price, borderColor:c.gold, borderWidth:1.6, pointRadius:0, tension:0.15, order:3, fill:true, backgroundColor:function(cx){ var h=(cx.chart&&cx.chart.height)||480; var g=cx.chart.ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,isDark()?'rgba(201,160,80,0.18)':'rgba(138,104,32,0.12)'); g.addColorStop(1,'rgba(201,160,80,0)'); return g; } },
         { label:'Realized Price', data:DATA.realized, borderColor:c.blue, borderWidth:1.3, pointRadius:0, tension:0.15, borderDash:[4,3], fill:false, order:1 },
-        { label:'CVDD (piso)', data:DATA.cvdd, borderColor:c.green, borderWidth:1.1, pointRadius:0, tension:0.15, borderDash:[2,3], fill:false, order:2 }
+        { label:'CVDD (rompido 04/12)', data:DATA.cvdd, borderColor:c.muted, borderWidth:1, pointRadius:0, tension:0.15, borderDash:[2,3], fill:false, order:2 },
+        { label:'Balanced (piso)', data:DATA.balanced, borderColor:c.green, borderWidth:1.5, pointRadius:0, tension:0.15, fill:{target:1}, backgroundColor:isDark()?'rgba(88,166,255,0.08)':'rgba(46,111,182,0.07)', order:1 }
       ]},
       options:{
         responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
@@ -4664,7 +4673,7 @@ window.Ciclo = (function(){
   function renderStatus(spot){
     document.getElementById('cy-st-price').textContent=fmtUsd(spot||DATA.curPrice);
     document.getElementById('cy-st-realized').textContent=fmtUsd(DATA.curRealized);
-    document.getElementById('cy-st-cvdd').textContent=fmtUsd(DATA.curCvdd);
+    document.getElementById('cy-st-bal').textContent=fmtUsd(DATA.curBalanced);
     var d=DATA.updated?new Date(DATA.updated):new Date(DATA.ts);
     document.getElementById('cy-st-updated').textContent=d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
     var vd=verdictOf(DATA);

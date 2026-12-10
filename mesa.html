@@ -438,6 +438,7 @@ details.how-to p{margin-top:8px;}
             <div class="sl"><span>BTC</span><input type="range" id="sB" min="-80" max="80" value="0" oninput="renderStress()"><span id="sBv">0%</span></div>
           </div>
           <div class="presets" style="margin-top:12px;" id="presets"></div>
+          <div class="small" id="sbal" style="margin-top:8px;"></div>
           <div class="sres" id="sres"></div>
           <div class="small" id="snote" style="margin-top:10px;"></div>
         </div>
@@ -1035,12 +1036,32 @@ function renderColl(L) {
     ['SOL liquida em', px$(L.liqSol), 'neg'], ['Distância', num(sig(L.liqSol, L.P.SOL, vol('SOL')), 2) + 'σ', cap.kam.ok ? '' : 'warnc'],
     ['SOL', num(L.kS, 2)], ['Espaço até o piso', cap.kam.room > 0 ? usd(cap.kam.room, 0) : 'nenhum', cap.kam.room > 0 ? 'pos' : 'neg']
   ], 'Ponteiro = LTV agora. Traço = LTV de liquidação.' + (cap.kam.ok ? '' : ' Abaixo do piso de ' + cap.kam.floor + ': ' + cap.kam.fix + '.'));
-  if (!$('presets').innerHTML) {
+  var BAL = balancedNow(), pkey = BAL ? 'bal' : 'base', balBtns = null;
+  if ($('presets').dataset.k !== pkey) {
     var wd = (S.q && S.q.port && S.q.port.worstDay) || -0.2164;
     var pr = [['Hoje', 0, 0, 0], ['−20% tudo', -20, -20, -15], ['Pior dia do ano', wd * 100 * 1.25, wd * 100 * 1.25, wd * 100], ['−50% tudo', -50, -50, -45], ['SOL na liquidação', 0, (L.liqSol / L.P.SOL - 1) * 100, 0], ['+30%', 30, 30, 25]];
-    $('presets').innerHTML = pr.map(function (p) { return '<button class="btn-sm" onclick="preset(' + Math.round(p[1]) + ',' + Math.round(p[2]) + ',' + Math.round(p[3]) + ')">' + p[0] + '</button>'; }).join('');
+    if (BAL && L.P.BTC > 0) {
+      var bt = S.q && S.q.beta365 || {}, bE = bt.ETH || 1.3, bS = bt.SOL || 1.3;
+      balBtns = [['Balanced estilo 2022', -0.021], ['Balanced estilo 2018', -0.099], ['Balanced estilo 2015', -0.29]];
+      $('sbal').innerHTML = 'Cenários "Balanced": o BTC fecha na linha de capitulação on-chain (' + px$(BAL.v) + ', ' + BAL.t.split('-').reverse().join('/') + ') com o desvio de cada fundo histórico — 2022 −2%, 2018 −10%, 2015 −29%. ETH e SOL caem pelo beta ao BTC (' + num(bE, 2) + ' / ' + num(bS, 2) + '); num crash o beta costuma subir, então o resultado real tende a ser pior.';
+    }
+    $('presets').innerHTML = pr.map(function (p) { return '<button class="btn-sm" onclick="preset(' + Math.round(p[1]) + ',' + Math.round(p[2]) + ',' + Math.round(p[3]) + ')">' + p[0] + '</button>'; }).join('') +
+      (balBtns || []).map(function (c) { return '<button class="btn-sm" onclick="presetBal(' + c[1] + ')">' + c[0] + '</button>'; }).join('');
+    $('presets').dataset.k = pkey;
   }
   renderStress();
+}
+// Balanced Price do BTC (Realized − Transferred) a partir do btc-onchain.json — fórmula em lib/barolo-core.js
+function balancedNow() {
+  var r = S.oc && S.oc.series && S.oc.series[S.oc.series.length - 1]; if (!r) return null;
+  var v = r.balanced != null ? r.balanced : (window.BaroloCore && BaroloCore.balancedPrice ? BaroloCore.balancedPrice(r.realized, r.cvdd, r.t) : null);
+  return v > 0 ? { v: v, t: r.t, realized: r.realized } : null;
+}
+// preço do BTC = Balanced × (1 + desvio do fundo histórico); ETH/SOL pelo beta ao BTC — calculado no clique (preço ao vivo)
+function presetBal(dev) {
+  var L = S.L, B = balancedNow(); if (!L || !B || !(L.P.BTC > 0)) return;
+  var bt = S.q && S.q.beta365 || {}, dB = (B.v * (1 + dev) / L.P.BTC - 1) * 100;
+  preset(Math.round(Math.max(-80, dB * (bt.ETH || 1.3))), Math.round(Math.max(-80, dB * (bt.SOL || 1.3))), Math.round(dB));
 }
 function preset(e, s, b) { $('sE').value = e; $('sS').value = s; $('sB').value = b; renderStress(); }
 function renderStress() {
@@ -1503,7 +1524,7 @@ async function loadJSON(u) {
 }
 function cacheGet() { try { return JSON.parse(localStorage.getItem(FILE_CACHE) || 'null') || {}; } catch (e) { return {}; } }
 async function loadFiles() {
-  var F = ['mesa-dados.json', 'yields.json', 'briefing.json', 'networth-history.json'], K = ['q', 'y', 'b', 'nw'];
+  var F = ['mesa-dados.json', 'yields.json', 'briefing.json', 'networth-history.json', 'btc-onchain.json'], K = ['q', 'y', 'b', 'nw', 'oc'];
   var r = await Promise.all(F.map(loadJSON)), C = cacheGet(), miss = false, saved = false;
   K.forEach(function (k, i) {
     if (r[i]) { S[k] = r[i]; C[k] = r[i]; saved = true; }

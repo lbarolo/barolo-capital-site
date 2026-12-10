@@ -64,7 +64,7 @@ const a=D.defi.aave;const ethQ=a.supply.WETH.qty,usdt=a.supply.USDT.qty,adebt=Ob
 // macro
 const lastv=id=>macro[id].at(-1);const agoV=(id,days)=>{const arr=macro[id];const t=new Date(arr.at(-1)[0])-days*864e5;let v=arr[0][1];for(const [d,x] of arr)if(new Date(d)<=t)v=x;return v};
 out.macro={us10y:lastv('DGS10'),breakeven10y:lastv('T10YIE'),real10y:lastv('DGS10')[1]-lastv('T10YIE')[1],fedFunds:lastv('DFF'),vix:lastv('VIXCLS'),dxy:lastv('DTWEXBGS'),dxy3m:lastv('DTWEXBGS')[1]/agoV('DTWEXBGS',90)-1,us10y_3m:lastv('DGS10')[1]-agoV('DGS10',90),m2yoy:lastv('WM2NS')[1]/agoV('WM2NS',365)-1};
-const o=oc.at(-1);const pr=oc.map(x=>x.price);out.onchain={t:o.t,mvrv:o.mvrv,mvrv_sth:o.mvrv_sth,mvrv_lth:o.mvrv_lth,sopr_lth:o.sopr_lth,aviv:o.aviv,mayer:o.price/mean(pr.slice(-200)),realized:o.realized,realized_sth:o.realized_sth};
+const o=oc.at(-1);const pr=oc.map(x=>x.price);out.onchain={t:o.t,mvrv:o.mvrv,mvrv_sth:o.mvrv_sth,mvrv_lth:o.mvrv_lth,sopr_lth:o.sopr_lth,aviv:o.aviv,mayer:o.price/mean(pr.slice(-200)),realized:o.realized,realized_sth:o.realized_sth,cvdd:o.cvdd,balanced:o.balanced!=null?o.balanced:require(path.join(ROOT,'lib','barolo-core.js')).balancedPrice(o.realized,o.cvdd,o.t)};
 // DCA backtest BTC: fixed vs Mayer-scaled, weekly, 1500d
 const B=S.BTC;let fx=0,fxUsd=0,mv=0,mvUsd=0;const mult=m=>m<0.8?2:m<1?1.5:m<1.5?1:m<2.4?0.5:0;
 const buys=[];for(let i=200;i<B.length;i+=7){const m=B[i]/mean(B.slice(i-200,i));buys.push([i,mult(m)])}
