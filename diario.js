@@ -727,5 +727,19 @@ window.BAROLO_DIARY = [
       "macro",
       "risco"
     ]
+  },
+  {
+    "id": 1796947200000,
+    "date": "2026-12-11",
+    "type": "insight",
+    "title": "Diário Semanal — Semana 50 · 2026 (7 Dez – 13 Dez)",
+    "body": "🧠 REFLEXAO DA SEMANA\nComo me senti: Essa semana me senti um pouco desconfortavel, as quedas que vieram deram uma prejudicada, mesmo eu esperando a queda, acabei perdendo o momento de fechar a pool que estava com o caixa pra comprar mais baixo, e acabei comprando muito acima do preco que realmente chegou no fundo. Porem tudo bem, era uma parte da estrategia tambem que nao foi muito bem realizada.\nO mercado ja precificou o cenario atual? Acredito que esta precificando ainda, final de ano, provavel lateralizada nesse momento ate o comeco do ano que vem.\nO consenso esta otimista demais? Nao, esta pessimista demais.\n\n📊 REVISAO DE ESTRATEGIA\nMinha tese principal continua valida? Sim, ETH se mostrou o mais preparado contra problemas com computadores quant.\nAlguma mudanca exige revisao? Agora o que mais pega e o problema QUANT e os hacks envolvendo as IAs.\nNovas ideias ou projetos para estudo? Por enquanto estou estudando mais economia, que acredito ser uma lacuna no meu aprendizado no momento.\n\n🔍 RISCOS ATUAIS\nEstamos em extremo risco? Sim.\nO risco esta alto ou baixo? Qual o meu nivel de exposicao? Risco baixo.\nO mercado esta complacente? Estou desconfortavel sim essa semana, mas e um bom momento de compra, estou comprando com dinheiro FIAT pois meu caixa ja foi.\n\n📌 LEITURA DO MENTOR (11/12)\n1) O erro da semana foi de execucao, nao de tese: a queda veio como esperado, mas o caixa de compra estava preso na pool e ele comprou acima do fundo. E o mesmo buraco da KB §16.3 - falta uma regra de SAIDA escrita que funcione sem precisar concordar com ela na hora. Sugestao: \"se o regime vira correcao e a pool esta com o caixa de compra, fecho em ate 24h\".\n2) \"Extremo risco: Sim\" e \"Risco baixo\" convivem porque falam de coisas diferentes: mercado em risco extremo, exposicao propria baixa. Escrever assim nas proximas semanas.\n3) Caixa zerado: so em fiat entraram ~US$ 557 entre 03 e 05/12 (R$ 3.300) e as stables ja tinham sido usadas. Comprar no medo e o certo pela filosofia; o custo e que uma nova perna de queda fica so com salario e looping como alavanca.\n4) Tese quantica: o roteiro pos-quantico do ETH e real, mas o risco atinge toda chain com ECDSA e o elo fraco sao as carteiras (endereco que ja assinou expoe a chave publica). ETH mais preparado nao protege sozinho a carteira EOA.\n5) Estudar economia fecha a lacuna declarada desde abril. A tese de lateralizacao ate o comeco de 2027 fica registrada para conferir em janeiro.\n\n⏳ PENDENTE\nNumeros ao vivo da semana nao foram buscados neste registro. Ultimo aporte lancado no site: 05/12/2026; compras em fiat desta semana e o aporte da sexta 11/12 aguardam os prints.",
+    "pnl": null,
+    "tags": [
+      "semanal",
+      "reflexão",
+      "macro",
+      "risco"
+    ]
   }
 ];
