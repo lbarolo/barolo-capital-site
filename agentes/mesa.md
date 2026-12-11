@@ -38,16 +38,16 @@ registra o que mudou desde ontem, **(3) melhora** o projeto em um passo pequeno 
 - Reintroduzir "não tomar dívida em acumulação": o looping na queda é estratégia dele (corrigido em 25/11/2026).
 - Colocar endereço de carteira ou identificador único em URL. Commitar arquivo que não é da rotina.
 
-## Estado atual (10/12/2026)
-Sem queda forte nas últimas 24h. Regime: zona de fundo, tendência de baixa (score 0,04, F&G 5). Liquidez americana
-neutra (2/5) → piso HF 3 / 2σ. Compra: BTC Excelente (100), SOL Excelente (91), HYPE Bom (68), ETH Bom (59 — RSI 35 no
-limite, queda sem perder força, 66% do risco). Venda: Evitar. Pools: **melhor = compra escalonada cbBTC/USDC, Neutro (44)**
-(vol explodindo, taxa não paga o LVR, só US$ 59 de stable); Neutra ETH/USDC voltou a Evitar (17). Empréstimos: looping ETH
-na AAVE Bom (71; espaço ~US$ 1.077, HF 8,28); Kamino Evitar (SOL liquida US$ 25,52, 1,33σ; repagar US$ 195 volta a 2σ).
-**LST Excelente (75)** de novo — 3ª troca de faixa em 5 dias. VaR95 30d −46%. CoinGecko US$ 1,44 a lançar.
-Patrimônio ~US$ 6.203, dívida US$ 1.012. Dados no horário (08:02 UTC). `mesa-report.js` agora sai com "sem rede" em vez de travar.
+## Estado atual (11/12/2026)
+Sem queda forte nas últimas 24h. Regime: zona de fundo, tendência de baixa (score 0,08, F&G 5). Liquidez americana
+neutra (2/5) → piso HF 3 / 2σ. Compra: BTC Excelente (100), SOL Excelente (100), ETH Bom (82 — limitado pela concentração,
+67% do risco), HYPE Bom (68). Venda: Evitar. Pools: melhor = compra escalonada (ETH, SOL ou cbBTC/USDC), Neutro (44);
+neutras Evitar (17). Empréstimos: looping ETH na AAVE Bom (71; espaço ~US$ 1.052, HF 8,15); Kamino Evitar (SOL liquida
+US$ 25,53, abaixo de 2σ). LST Excelente (75). VaR95 30d −48%. CoinGecko US$ 1,41 a lançar. Patrimônio ~US$ 6.030,
+dívida US$ 1.012 (posições de 05/12). Dados no horário (08:03 UTC). 209/209 testes.
 
 ## Diário (1 linha por dia, mais recente em cima, manter ~30)
+- 11/12/2026 — **sem mudança de faixa.** ETH 59 → 82 (segue Bom, limitado pelos 67% do risco) · BTC 100 / SOL 91 → 100 Excelente · HYPE 68 Bom · Venda Evitar · Pools: compra escalonada ETH/SOL/cbBTC empatadas em 44 (Neutro) · looping ETH 71 Bom (espaço US$ 1.077 → 1.052, HF 8,28 → 8,15) · Kamino Evitar · LST 75 Excelente (segue na fronteira). F&G 5. Alertas: VaR 30d −46% → −48%; sem alerta novo. Dados no horário; sexta-feira.
 - 10/12/2026 — **LST Neutro → Excelente** (50 → 75, de novo na fronteira do "> US$ 30") e **Pools: melhor passou de Neutra ETH/USDC (42 → 17, Evitar) para compra escalonada cbBTC (44, Neutro)** — a frente segue Neutro. ETH 73 → 59 (segue Bom: RSI 35 no corte, queda ainda acelerando) · BTC 91 → 100 / SOL 91 Excelente · HYPE 68 Bom · Venda Evitar · looping ETH 71 Bom (espaço US$ 1.046 → 1.077, HF 8,14 → 8,28) · Kamino Evitar (1,33σ). F&G 7 → 5. Alertas: VaR 30d −48% → −46%; sem alerta novo. Dados no horário; internet de volta (o commit local de 09/12 subiu no rebase).
 - 09/12/2026 — **rotina sem internet** (GitHub, Coinbase e mcp.aave.com não resolvem DNS às 13:47 UTC). Sem pull, sem dados de hoje, sem leitura: `mesa-report.js` trava sem rede (timeout de 100 s). Vereditos não conferidos — valem os de 08/12. `npm test` 200/200 verde (local). Não dá para saber se a Action de hoje rodou.
 - 08/12/2026 — **LST Excelente → Neutro** (75 → 50: ganho anual caiu para US$ 30, bem no corte "> US$ 30") e **Pools Evitar → Neutro** (Neutra ETH/USDC 42: a taxa passou a empatar o LVR por 1 p.p.; ETH −32% em 30d). As duas mudanças estão na fronteira — podem voltar amanhã. BTC/SOL 91 Excelente · ETH 73 / HYPE 68 Bom · Venda Evitar · looping ETH 71 Bom (espaço US$ 1.085 → 1.046, HF 8,32 → 8,14) · Kamino Evitar (1,33σ). F&G 6 → 7. Alertas: VaR 30d −46% → −48%; sem alerta novo. Dados no horário.
@@ -144,6 +144,7 @@ dele**.
   patrimônio/briefing de ontem, repetir a mesma receita neles.
 
 ## Histórico da rotina
+- 11/12/2026 — dados no horário; sem item `[auto]` aberto → nada implementado; repropostos backtest das compras e zona de tolerância.
 - 10/12/2026 — dados no horário; melhoria: `mesa-report.js` com prazo de rede e saída "sem rede" (código 2) + teste; LST voltou a Excelente (fronteira).
 - 09/12/2026 — sem internet na máquina → sem pull/leitura/push; caderno commitado só localmente; proposto timeout no `mesa-report.js`.
 - 08/12/2026 — dados no horário; sem item `[auto]` aberto → nada implementado; propostos o backtest e uma "zona de tolerância" contra vereditos que piscam na fronteira.
