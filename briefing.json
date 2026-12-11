@@ -1,177 +1,177 @@
 {
- "updated": "2026-12-10T08:01:47.094Z",
- "date": "2026-12-10",
+ "updated": "2026-12-11T03:40:15.297Z",
+ "date": "2026-12-11",
  "source": "preço: coinbase/coinpaprika/coingecko · alternative.me · Bitcoin Lab (via btc-onchain.json) · RSS · narrativa por Claude Haiku",
  "market": {
   "btc": {
-   "price": 48477,
-   "d24": 0.57,
-   "d7": -14.87,
-   "d30": -34.97,
+   "price": 46776,
+   "d24": -4.59,
+   "d7": -10.94,
+   "d30": -36.39,
    "ath": 126080,
-   "athPct": -61.6,
+   "athPct": -62.9,
    "athDate": "2025-10-06",
-   "mcap": 975504376658,
-   "vol": 43065104062,
+   "mcap": 941191323001,
+   "vol": 30929711456,
    "spark": [
-    56088.33,
-    52440.56,
-    54528.03,
-    51338.81,
-    52885.58,
-    51990.4,
-    50508.09,
-    51064.24,
-    51108.35,
-    48710.97,
-    45365.09,
-    44089.95,
-    44804.58,
-    43379.14,
-    42218.47,
-    43170.32,
-    43042.39,
-    44121.41,
-    43964.82,
-    44974.04,
-    46396.77,
-    46641.53,
-    46403.46,
-    47166.22,
-    47865.23,
-    47575.6,
-    47607.27,
-    47644.14,
-    47418.04,
-    47005.35,
-    47604.26,
-    47831.93,
-    46392.85,
-    47640.72,
-    47300.28,
-    47411.96,
-    48230.45,
-    48559.76,
-    50559.88,
-    49894.02,
-    50425.16,
-    48881.45,
-    48808.19
+    51952.77,
+    51380.26,
+    51187.21,
+    51469.48,
+    48966.91,
+    45979.27,
+    43945.46,
+    44911.75,
+    44035.56,
+    42899.35,
+    43527.06,
+    42902.1,
+    43689.57,
+    43610.45,
+    44904.78,
+    45939.73,
+    46049.99,
+    45781.43,
+    47208.6,
+    48088.57,
+    47584.29,
+    46508.65,
+    47491.32,
+    47682.9,
+    46812.92,
+    47585.77,
+    47514.48,
+    46717.93,
+    47600.53,
+    47531.69,
+    47034.17,
+    47601.61,
+    48540.52,
+    50537.04,
+    50893.7,
+    50365.8,
+    48926.97,
+    48808.19,
+    47899.05,
+    47867.39,
+    47397.62,
+    46950.77,
+    47228
    ]
   },
   "eth": {
-   "price": 1481.64,
-   "d24": 3.17,
-   "d7": -7.06,
-   "d30": -29.94,
+   "price": 1453.95,
+   "d24": -2,
+   "d7": -9.51,
+   "d30": -29.4,
    "ath": 4946.05,
-   "athPct": -70,
+   "athPct": -70.6,
    "athDate": "2025-08-24",
-   "mcap": 181190834078,
-   "vol": 14214115843,
+   "mcap": 177813449375,
+   "vol": 9239932881,
    "spark": [
-    1575.19,
-    1519.7,
-    1608.01,
-    1568.84,
-    1614.5,
-    1587.9,
-    1544.25,
-    1565.35,
-    1557.19,
-    1546.59,
-    1412.19,
-    1388.24,
-    1408.48,
-    1376.56,
-    1286.5,
-    1311.48,
-    1328.51,
-    1391.31,
-    1400.2,
-    1404.59,
-    1435.26,
-    1449.34,
-    1431.28,
-    1467.64,
-    1489.13,
-    1478.76,
-    1472.91,
-    1454.36,
-    1443.47,
-    1437.36,
-    1441.76,
-    1457.5,
-    1412.47,
-    1433.86,
-    1428.58,
-    1421.47,
-    1437.1,
-    1441.84,
-    1526.63,
-    1492.66,
-    1510,
-    1480.66,
-    1486.82
+    1588.72,
+    1551.58,
+    1567.2,
+    1566.4,
+    1539.78,
+    1406.26,
+    1384.82,
+    1405.17,
+    1398.18,
+    1309.54,
+    1328.99,
+    1320.51,
+    1368.06,
+    1390.63,
+    1411.44,
+    1424.04,
+    1443.5,
+    1425.59,
+    1469.18,
+    1488.96,
+    1482.97,
+    1451.66,
+    1456.11,
+    1453.35,
+    1429.39,
+    1452.66,
+    1449.26,
+    1417.57,
+    1439.15,
+    1434.28,
+    1414.03,
+    1416.88,
+    1446.51,
+    1521.63,
+    1512.95,
+    1510.06,
+    1481.98,
+    1486.82,
+    1467.37,
+    1464.85,
+    1462.97,
+    1449.32,
+    1456.95
    ]
   },
   "sol": {
-   "price": 60.65,
-   "d24": 0.74,
-   "d7": -10.39,
-   "d30": -29.48,
+   "price": 57.97,
+   "d24": -4.92,
+   "d7": -15.55,
+   "d30": -30.29,
    "ath": 293.31,
-   "athPct": -79.3,
+   "athPct": -80.2,
    "athDate": "2025-01-19",
-   "mcap": 36020611082,
-   "vol": 3977617269,
+   "mcap": 34446675909,
+   "vol": 2526477808,
    "spark": [
-    66.96,
-    64.11,
-    67.96,
-    66.48,
-    68.79,
-    68.06,
-    66.9,
-    66.56,
-    64.26,
-    62.04,
-    57.54,
-    56.22,
-    57.74,
-    56.37,
-    54.1,
-    56.16,
-    56.57,
+    68.08,
+    67.52,
+    67.04,
+    64.86,
+    62.44,
+    56.51,
+    56.13,
+    57.55,
+    56.64,
+    55.27,
+    56.13,
+    56.19,
+    59.04,
+    58.49,
+    59.85,
+    61.03,
+    61.65,
+    60.57,
+    61.67,
+    61.76,
+    62.14,
+    60.84,
+    59.71,
+    59.2,
     59.15,
-    59.23,
-    59.97,
-    61.69,
-    61.91,
-    61.15,
-    61.4,
-    61.68,
-    62.2,
-    61.37,
-    59.57,
-    59.16,
-    59.28,
+    59.89,
+    59.99,
+    58.96,
+    60.69,
+    59.99,
+    59.07,
     59.5,
-    60.29,
-    58.76,
-    60.02,
+    60.51,
+    62.88,
+    62.43,
+    62.22,
+    61.08,
+    60.96,
+    59.75,
     59.69,
-    59.52,
-    60.26,
-    60.71,
-    62.81,
-    61.6,
-    62.36,
-    60.8,
-    60.96
+    59.04,
+    58.17,
+    58.39
    ]
   },
-  "stableMcap": 241753719362
+  "stableMcap": 241393298479
  },
  "fng": {
   "value": 5,
@@ -179,14 +179,14 @@
   "prev": 5
  },
  "broad": {
-  "btcDom": 55.4,
-  "ethDom": 10.3,
-  "altDom": 34.3,
-  "totalMcap": 1759216149507.0908,
-  "totalVol": 92647958856.73828,
-  "mcapChange24h": -0.85,
-  "ethBtc": 0.03056,
-  "stableMcap": 241753719362
+  "btcDom": 54.1,
+  "ethDom": 10.2,
+  "altDom": 35.7,
+  "totalMcap": 1738090043747.6665,
+  "totalVol": 68377039538.019226,
+  "mcapChange24h": -5.87,
+  "ethBtc": 0.03108,
+  "stableMcap": 241393298479
  },
  "onchain": {
   "t": "2026-12-09",
@@ -235,253 +235,181 @@
   ]
  },
  "portfolio": {
-  "netWorth": 6249.3,
-  "gross": 7201.24,
-  "stables": 59.21,
+  "netWorth": 6053.71,
+  "gross": 7005.67,
+  "stables": 59.19,
   "lp": 0,
   "debt": 1011.15,
   "invested": 10881.64,
-  "roi": -42.6,
-  "move24": 117.35,
-  "move24Pct": 1.91,
+  "roi": -44.4,
+  "move24": -200.54,
+  "move24Pct": -3.21,
   "aave": {
    "hf": null,
-   "collateral": 4468.86,
+   "collateral": 4386.21,
    "debt": 0,
    "ltv": 0,
    "liqEth": null,
    "dropToLiq": null
   },
   "kamino": {
-   "ltv": 33.7,
+   "ltv": 35.3,
    "liqLtv": 80,
-   "collateral": 1661.71,
+   "collateral": 1587.65,
    "debt": 560.1,
    "liqSol": 24.9,
-   "dropToLiq": 58.9
+   "dropToLiq": 57
   },
   "carry": {
    "monthlyInterest": 2.53,
-   "monthlySupply": 8.91
+   "monthlySupply": 8.63
   },
   "dataAsOf": "2026-12-05"
  },
  "news": [
   {
+   "source": "The Block",
+   "title": "Bitcoin developer issues ‘urgent security warning’ on older Ledger devices involving Taproot keys",
+   "url": "https://www.theblock.co/news/web3/2026-12-10-bitcoin-developer-security-warning-ledger-devices-454668",
+   "ts": 1796958402000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Tezos co-founder pitches emergency ‘rescue keys’ in post-quantum upgrade",
+   "url": "<![CDATA[https://cointelegraph.com/news/tezos-co-founder-pitches-emergency-rescue-keys-in-post-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796957007000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Triple-leveraged Bitcoin ETF sheds 16.5% on first day of trading",
+   "url": "<![CDATA[https://cointelegraph.com/news/triple-leveraged-bitcoin-etf-sheds-first-day-trading?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796950547000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Ledger users warned of potential Bitcoin Taproot security flaw",
+   "url": "<![CDATA[https://cointelegraph.com/news/outdated-ledger-users-warned-of-possible-bitcoin-taproot-security-flaw?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796947907000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Hong Kong’s quantum warning, 7 blockchains already PQAI: Asia Express",
+   "url": "<![CDATA[https://cointelegraph.com/magazine/hong-kongs-quantum-warning-wh-asia-express?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796944608000
+  },
+  {
    "source": "Cointelegraph",
    "title": "Here’s what happened in crypto today",
    "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796882400000
-  },
-  {
-   "source": "The Block",
-   "title": "CryptoQuant says Bitcoin’s quantum upgrade could take all of 2027 or longer, 83 crypto firms join forces on post-quantum security, and more",
-   "url": "https://www.theblock.co/newsletters/the-daily/2026-12-10-cryptoquant-bitcoin-quantum-upgrade-2027-or-longer-83-crypto-firms-post-quantum-security-more-news-453114",
-   "ts": 1796880000000
-  },
-  {
-   "source": "The Block",
-   "title": "SEC’s Trading and Markets Division to prioritize framework for self-custodial wallets",
-   "url": "https://www.theblock.co/news/regulation/2026-12-09-sec-framework-for-self-custodial-wallets-453156",
-   "ts": 1796872640000
+   "ts": 1796939503000
   },
   {
    "source": "Cointelegraph",
-   "title": "Hong Kong passes crypto tax break, courting funds and family offices",
-   "url": "<![CDATA[https://cointelegraph.com/news/hong-kong-passes-crypto-tax-break-courting-funds-and-family-offices?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796871826000
+   "title": "Coinbase sets January deadline for Bitcoin quantum security upgrades",
+   "url": "<![CDATA[https://cointelegraph.com/news/coinbase-targets-january-deadline-to-protect-bitcoin-holdings-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796938156000
   },
   {
    "source": "Cointelegraph",
-   "title": "Anthropic’s elliptic curve attack could cost ‘hundreds of millions to billions’",
-   "url": "<![CDATA[https://cointelegraph.com/news/anthropics-elliptic-curve-attack-could-cost-hundreds-of-millions-to-billions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796864604000
+   "title": "US regulators push ahead with crypto rules before Democrats take control",
+   "url": "<![CDATA[https://cointelegraph.com/news/us-regulators-push-crypto-rules-democrats-take-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796937294000
   },
   {
    "source": "Cointelegraph",
-   "title": "Broadridge pilots stock tokenization for employee shareholders",
-   "url": "<![CDATA[https://cointelegraph.com/news/broadridge-pilots-stock-tokenization-employee-shareholders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796857825000
+   "title": "Ethereum weighs greater power for large validators to counter quantum threats",
+   "url": "<![CDATA[https://cointelegraph.com/news/ethereum-considers-consensus-overhaul-in-race-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796935955000
+  },
+  {
+   "source": "The Block",
+   "title": "Nestlé confirms data breach as hackers demand $80 million in bitcoin, monero",
+   "url": "https://www.theblock.co/news/business/2026-12-10-nestle-confirms-data-breach-hackers-demand-80-million-bitcoin-monero-454288",
+   "ts": 1796935256000
   },
   {
    "source": "Cointelegraph",
-   "title": "Fed’s Warsh holds hawkish line as inflation outlook shows signs of relief",
-   "url": "<![CDATA[https://cointelegraph.com/news/feds-warsh-signals-changes-to-interest-rate-forecasts-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796855017000
+   "title": "AmericanFortress pitches free quantum shield for Bitcoin, with blind spots",
+   "url": "<![CDATA[https://cointelegraph.com/interview/americanfortress-pitches-free-quantum-shield-bitcoin-blind-spots?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796929286000
   },
   {
    "source": "The Block",
-   "title": "Sen. Lummis pushes crypto ETF protections amid warnings over future quantum threats",
-   "url": "https://www.theblock.co/news/regulation/2026-12-09-se-lummis-pushes-crypto-etf-protections-warnings-future-quantum-threats-453120",
-   "ts": 1796854842000
+   "title": "Bitcoin long liquidations near $10 billion in Q4, second-highest on record",
+   "url": "https://www.theblock.co/news/markets/2026-12-10-bitcoin-long-liquidations-near-10-billion-q4-second-highest-on-record-454274",
+   "ts": 1796929022000
   },
   {
-   "source": "Decrypt",
-   "title": "AI Productivity Gains Won’t Prevent More Rate Hikes, Fed Chair Says",
-   "url": "https://decrypt.co/384925/ai-productivity-gains-rate-hikes-fed",
-   "ts": 1796852162000
+   "source": "The Block",
+   "title": "Ethereum shelves non-critical upgrades to race toward quantum-safe consensus, Buterin says",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-10-ethereum-shelves-non-critical-upgrades-race-quantum-safe-consensus-buterin-says-454252",
+   "ts": 1796928079000
   },
   {
    "source": "Cointelegraph",
-   "title": "Cypherpunk moves to shore up share price with reverse stock split",
-   "url": "<![CDATA[https://cointelegraph.com/news/cypherpunk-shore-up-share-price-reverse-stock-split-nasdaq?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796851174000
+   "title": "Nasdaq steps up tokenization push with plans for 2027 stock trading venue",
+   "url": "<![CDATA[https://cointelegraph.com/news/nasdaq-tokenization-plans-q2-2027-stock-trading-venue?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796925401000
+  },
+  {
+   "source": "The Block",
+   "title": "Cagney’s Navra says investors bought and financed AAA-rated onchain bonds in Figure’s $261M HELOC deal",
+   "url": "https://www.theblock.co/news/defi/2026-12-10-navra-figure-aaa-onchain-heloc-bonds-custody-financing-454237",
+   "ts": 1796924403000
   },
   {
    "source": "Cointelegraph",
-   "title": "Lummis says US regulators could use stalled CLARITY Act as regulatory blueprint",
-   "url": "<![CDATA[https://cointelegraph.com/news/lummis-us-sec-cftc-stalled-clarity-act-regulatory-blueprint?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796849693000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Ethereum Foundation Enters 'War Mode' Against Quantum Threat, Eyes Early 2027 Upgrade",
-   "url": "https://decrypt.co/384923/ethereum-foundation-war-mode-quantum-threat-2027-upgrade",
-   "ts": 1796849164000
+   "title": "US inflation holds at 3.7%, offers little relief for battered crypto markets",
+   "url": "<![CDATA[https://cointelegraph.com/news/us-inflation-cpi-november-little-relief-battered-crypto-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796923839000
   },
   {
    "source": "The Block",
-   "title": "Bitcoin, ether walk back gains as Fed raises rates despite Trump demands for cuts",
-   "url": "https://www.theblock.co/news/markets/2026-12-09-bitcoin-ether-walk-back-gains-fed-raises-rates-despite-trump-demands-cuts-452807",
-   "ts": 1796847819000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Solana Recruits Coinbase, Mastercard and Stripe for a 60-Member Quantum Defense Squad",
-   "url": "https://decrypt.co/384921/solana-coinbase-mastercard-stripe-quantum-defense-squad",
-   "ts": 1796845563000
+   "title": "Maxine Waters retakes House Financial Services lead as Democrats eye crypto scrutiny: reports",
+   "url": "https://www.theblock.co/news/regulation/2026-12-10-maxine-waters-retakes-house-financial-services-lead-democrats-eye-crypto-scrutiny-reports-454256",
+   "ts": 1796923681000
   },
   {
    "source": "The Block",
-   "title": "CryptoQuant says bitcoin’s price outlook depends on progress toward quantum resistance",
-   "url": "https://www.theblock.co/news/markets/2026-12-09-cryptoquant-bitcoin-price-outlook-depends-progress-toward-quantum-resistance-452685",
-   "ts": 1796845269000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Coinbase, Ripple and a16z Among 83 Crypto Firms Pledging Post-Quantum Roadmaps",
-   "url": "https://decrypt.co/384906/coinbase-ripple-and-a16z-among-83-crypto-firms-pledging-post-quantum-roadmaps",
-   "ts": 1796844483000
+   "title": "Bitcoin Core developer may sell bitcoin held since 2011 unless security migration advances by March",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-10-bitcoin-core-developer-may-sell-bitcoin-held-since-2011-unless-security-migration-advances-by-march-454244",
+   "ts": 1796922902000
   },
   {
    "source": "The Block",
-   "title": "Coinbase, Ripple and 81 other crypto firms commit to post-quantum security in joint letter",
-   "url": "https://www.theblock.co/news/regulation/2026-12-09-coinbase-ripple-81-crypto-firms-commit-post-quantum-security-joint-letter-452800",
-   "ts": 1796844430000
+   "title": "Tokenized Treasuries Now Pay More Yield Than Aave",
+   "url": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-10-tokenized-treasuries-pay-more-yield-than-aave-451595",
+   "ts": 1796922000000
   },
   {
-   "source": "Decrypt",
-   "title": "Fed Raises Interest Rates by 25 Basis Points as Bitcoin Again Trades Above $50K",
-   "url": "https://decrypt.co/384918/fed-raises-interest-rates-25-basis-points-bitcoin-price",
-   "ts": 1796843407000
+   "source": "The Block",
+   "title": "Strategy and Strive executives say Bitcoin’s quantum threat is overblown: StoneX",
+   "url": "https://www.theblock.co/news/markets/2026-12-10-strategy-strive-executives-bitcoin-quantum-threat-overblown-stonex-454239",
+   "ts": 1796921911000
   },
   {
    "source": "Cointelegraph",
-   "title": "Fed raises rates by 25 basis points, projects further hikes in 2027",
-   "url": "<![CDATA[https://cointelegraph.com/news/fed-raises-interest-rates-25-basis-points-crypto-investors-eye-2027-outlook?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796843145000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Lagarde calls digital euro ‘much better’ than stablecoins as EU talks advance",
-   "url": "<![CDATA[https://cointelegraph.com/news/lagarde-digital-euro-much-better-stablecoins-eu-cbdc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796842241000
+   "title": "Bitcoin sinks to $47K as US inflation data, Fed outlook weigh on markets",
+   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-sinks-47k-us-inflation-data-fed-outlook-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1796921107000
   },
   {
    "source": "The Block",
-   "title": "SEC staff gives Fiat Chain Foundation no-action relief for ‘use it or lose it’ token",
-   "url": "https://www.theblock.co/news/regulation/2026-12-09-sec-staff-gives-fiat-chain-foundation-no-action-relief-for-use-it-or-lose-it-token-452681",
-   "ts": 1796841829000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Prediction markets, digital dollar face new curbs in Senate defense bill",
-   "url": "<![CDATA[https://cointelegraph.com/news/prediction-markets-digital-dollar-cbdc-curbs-senate-defense-bill?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796840490000
-  },
-  {
-   "source": "Decrypt",
-   "title": "AI Agents Now Drive Nearly 80% of Token Usage on OpenRouter",
-   "url": "https://decrypt.co/384910/ai-agents-now-drive-nearly-80-token-usage-openrouter",
-   "ts": 1796840103000
+   "title": "Bitwise CIO sees path to new crypto highs as bitcoin Christmas crash bets fall",
+   "url": "https://www.theblock.co/news/markets/2026-12-10-bitwise-sees-path-new-crypto-highs-bitcoin-christmas-crash-bets-ease-453364",
+   "ts": 1796914873000
   },
   {
    "source": "The Block",
-   "title": "Binance patches security flaw that let outsiders see users’ trades and positions in real time",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-09-binance-patches-security-flaw-let-outsiders-see-users-trades-positions-real-time-452665",
-   "ts": 1796838781000
+   "title": "NYSE taps Clear Street as clearing broker for planned tokenized stock platform using Avalanche",
+   "url": "https://www.theblock.co/news/markets/2026-12-10-nyse-taps-clear-street-as-clearing-broker-on-upcoming-tokenized-stock-platform-avalanche-453180",
+   "ts": 1796911200000
   },
   {
    "source": "The Block",
-   "title": "OCC’s Gould says agency is ‘restoring’ credibility as Democratic oversight looms",
-   "url": "https://www.theblock.co/news/regulation/2026-12-09-occs-gould-says-agency-is-restoring-credibility-as-democratic-oversight-looms-452669",
-   "ts": 1796838415000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Wall Street already has the customers crypto wants",
-   "url": "<![CDATA[https://cointelegraph.com/news/wall-street-already-has-the-customers-crypto-wants?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796836863000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Cloudflare Stock Slides as Bitcoin Backers Fight FUD With FUD",
-   "url": "https://decrypt.co/384900/cloudflare-stock-slides-bitcoin-quantum-fud",
-   "ts": 1796836744000
-  },
-  {
-   "source": "The Block",
-   "title": "Crypto’s Quantum Selloff",
-   "url": "https://www.theblock.co/newsletters/data-and-insights/2026-12-09-cryptos-quantum-selloff-452615",
-   "ts": 1796835718000
-  },
-  {
-   "source": "The Block",
-   "title": "Coinbase now offers stock rewards on credit card purchases, expanding beyond bitcoin",
-   "url": "https://www.theblock.co/news/business/2026-12-09-coinbase-stock-rewards-one-credit-card-bitcoin-452656",
-   "ts": 1796835600000
-  },
-  {
-   "source": "The Block",
-   "title": "Starknet open-sources post-quantum Layer 1 code with plans for early 2027 launch",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-09-starknet-open-sources-post-quantum-layer-1-code-plans-early-2027-launch-452637",
-   "ts": 1796834544000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Bitcoin reclaims $50K as markets await Fed rate decision",
-   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-passes-50k-btc-price-gains-near-8-fed-rates-decision?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1796833670000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Google Says 13 Quantum Computers Could Crack a Bitcoin Key in 21 Seconds—But There's a Big If",
-   "url": "https://decrypt.co/384889/google-13-quantum-computers-crack-bitcoin-21-seconds",
-   "ts": 1796832963000
-  },
-  {
-   "source": "Decrypt",
-   "title": "French Lawmakers Propose Five-Year Jail Terms for Using Privacy Coins and Crypto Mixers",
-   "url": "https://decrypt.co/384887/french-lawmakers-propose-five-year-jail-terms-for-using-privacy-coins-and-crypto-mixers",
-   "ts": 1796831812000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Bitcoin ETF Buyers Return With $632M in Two Days as BTC Tests $50K",
-   "url": "https://decrypt.co/384862/bitcoin-etf-buyers-return-with-632m-as-bitcoin-tests-50k",
-   "ts": 1796823605000
-  },
-  {
-   "source": "Decrypt",
-   "title": "$62M Crypto Fraudster Who Disguised Himself With Wigs on Investor Calls Pleads Guilty",
-   "url": "https://decrypt.co/384867/62m-crypto-fraudster-who-disguised-himself-with-wigs-on-investor-calls-pleads-guilty",
-   "ts": 1796822621000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Morning Minute: Labor Department Opens the 401(k) Door to Crypto",
-   "url": "https://decrypt.co/384863/morning-minute-labor-department-opens-the-401k-door-to-crypto",
-   "ts": 1796821378000
+   "title": "Crypto Regulation Explained",
+   "url": "https://www.theblock.co/learn/campus/crypto-regulation-explained-450172",
+   "ts": 1796909180000
   }
  ],
  "narrative": null
