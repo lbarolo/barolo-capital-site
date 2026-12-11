@@ -189,7 +189,47 @@ São **US$ 1,79 a menos** pelo mesmo dinheiro em três semanas (−9,1%). Não h
 da operação — ele aporta em reais —, mas se o real seguir nesse caminho a conversa vira o **tamanho
 do aporte em BRL**, não o ritmo. A régua combinada (R$ 50) hoje compra US$ 8,94.
 
-## Estado atual — 04/12/2026 (`asOf` 2026-12-04) — **ETH e BTC lançados EM DOBRO no CoinGecko**
+## Estado atual — 11/12/2026 (`asOf` 2026-12-11) — aporte da sexta + a ordem de ETH virou SOL
+
+Três ordens na OKX, com **três naturezas diferentes** — é o caso didático da regra "aporte ≠ rotação":
+
+| Hora | Ordem | Natureza | Entra onde |
+|---|---|---|---|
+| 16:34:55 | USDT/BRL R$ 100 @ 5,7471 | **APORTE** | `contributions` +17,33 (líquido) |
+| 16:35:54 | BTC/USDT @ 46.666,1 | rotação | `holdings.BTC` +0,00037094 / inv +17,38 |
+| 16:36:55 | SOL/USDT @ 56,17 | rotação | `holdings.SOL` +1,04846149 / inv +58,95 |
+
+**A ordem limite de ETH foi realocada para SOL**, palavras dele: *"troquei o aporte de ETH pra SOL que
+estava pendente"*. Os ~59,25 USDT reservados desde 05/12 saíram do caixa. **Não há mais ordem em
+aberto** — sobram 0,25 USDT, poeira. A convencao de 23/11 (USDT fora da lista do CoinGecko) volta a
+valer sem ressalva; o aviso de "readicionar o USDT" caiu.
+
+### Números
+| | |
+|---|---:|
+| BTC | 0,01178343 → **0,01215437** · médio 65.309 → **US$ 64.746** |
+| SOL | 32,099849279 → **33,148310769** · médio 92,02 → **US$ 90,88** |
+| USDT | 59,2463534 → **0,24641125** (inv 59,20 → 0,20) |
+| Dezembro | 7 aportes, **R$ 2.800** — muito acima da régua de R$ 50/semana |
+| Patrimônio líquido | **US$ 5.988** · ROI sobre aporte −28,5% · HF AAVE 8,13 · LTV Kamino 36,3% |
+
+🔹 **US$ 46.666 é o menor preço de BTC já pago** (conferido no `compras.js`, 20 compras).
+🔹 **O câmbio cedeu pela 1ª vez em seis semanas:** 5,7471 contra 5,9081 em 05/12 (−2,7%).
+🔹 Taxa da OKX em 0,40% pela **sétima** vez seguida no fiat; no trade oscila (BTC 0,397%, SOL 0,100%).
+
+### ⚠️ ACHADO — as 6 compras de 04–05/12 nunca entraram no `compras.js`
+A sessão daqueles dias lançou tudo no `data.js` mas **não rodou o `add-compra.js`**, então as setas
+não apareciam nos gráficos (Mesa §Gráficos e portfolio → Ativos → "Onde Você Comprou"). Lançadas
+retroativamente em `a4ea994`: BTC 04/12 @52.071,9 e @48.940 · SOL 04/12 @57,42 e @57,15 · ETH 04/12
+@1.416 · SOL 05/12 @53,60. **Lição: rodar o `add-compra.js` NA MESMA passada do `data.js`, sempre —
+e conferir `compras.js` contra o mês corrente quando pegar a sessão pela metade.**
+
+### ⏳ Pendente no CoinGecko
+Ele avisou *"já vou por no coingecko"*. Em `cgPendingBuys` (qty **bruta**): **SOL 1,049511** (US$ 58,95)
+e **BTC 0,00037242** (US$ 17,38). Mais o yield acumulado a custo zero: ETH +0,00139939 e SOL +0,025982
+(~US$ 3,48). **Quando ele confirmar: igualar o `cgMirror` E esvaziar o `cgPendingBuys`.**
+
+## Estado atual (ANTERIOR) — 04/12/2026 (`asOf` 2026-12-04) — **ETH e BTC lançados EM DOBRO no CoinGecko**
 
 Semana de queda larga (BTC −18,6% em 7d, SOL −13,4%, ETH −8,0%) e de **maior aporte do ano**:
 4 lançamentos entre 03 e 04/12 somando **US$ 352,98**, todos já registrados por outras sessões.
@@ -1457,6 +1497,7 @@ de set/28-09, que eram rotação de USDT que já era dele). Lançado nos dois lu
 `contributions` do mês ao `invested` da curva, então o retorno de outubro já sai descontado disso.
 
 ## Histórico (mais recente no topo, 1 linha por execução)
+- **11/12/2026** — aporte da sexta R$ 100 → BTC @46.666 (menor preço já pago) e a ordem limite de ETH realocada para SOL @56,17. Caixa volta a 0,25 USDT, sem ordem aberta. Achado: as 6 compras de 04–05/12 faltavam no `compras.js` — lançadas retroativamente. `374643c` + `a4ea994`.
 - 04/12/2026 — **review + diário da Semana 49**. Sem aporte novo (os 4 de 03–04/12, US$ 352,98, já estavam). AAVE derivada do print e fechando em três conferências (colateral US$ 4.607,62 exato, borrowing power 3.419 vs 3,42K, **HF 8,58**); GHO 451,05 com principal confirmado por fora pelo Fees Paid. Kamino 27,43 / 560,10 @5,43%, **LTV 33,27%**, auto-repay US$ 25,51. ⚠️ **ETH e BTC de 03/12 lançados EM DOBRO no CoinGecko** — excessos de 0,04101200 e 0,00119084, exatamente as duas compras; o SOL fechou com excesso ZERO. `cgMirror` gravado com o que o CoinGecko tem, para o delta negativo servir de alarme; `cgPendingBuys` zerada. ⚠️ Borrow da AAVE na **terceira alta seguida** (4,01% → 6,07% → 7,46%). Diário da Semana 49 registrado em `diario.js` (50 entradas). 🔹 Ele levantou **resistência quântica do BTC** como o driver da queda — primeiro tema técnico a entrar assim no diário.
 - 28/11/2026 — **depósito de 0,19 ETH de colateral na AAVE** (9:39 UTC, block 26513785, US$ 312,75). `principals.aave.WETH` 2,804959 → **2,994959** — o campo crítico. Supply derivado do print sem MCP (rede bloqueada) e **fechando em três conferências**: colateral US$ 4.970,96 exato, borrowing power US$ 3.725 contra os 3,73K do print, HF **9,27**. Holding ETH +0,000830283 (só o juro; o depósito não muda o holding) e a carteira cai exatamente 0,19. Kamino SOL 27,42 @3,51%, borrow 559,55 @5,74%, LTV **28,8%**, auto-repay US$ 25,51. ✅ **Ele lançou as duas compras pendentes no CoinGecko** (BTC 27/11 e SOL 25/11): os dois espelhos fecham na casa decimal e `cgPendingBuys` ficou **vazia**. Pendente US$ 2,83, tudo yield. ⚠️ **Borrow da AAVE 4,01% → 6,07% em oito dias** — passou das duas semanas acima de 5% que a regra de 11/09 manda reavaliar. ⚠️ Kamino com **só 2 casas no print** e API fora: banda [27,415; 27,421], ±US$ 0,35 — ajustar no próximo review. 🔸 Achado novo em `bugs.md`: o `emprestimos.html` não tira as quantidades do colateral do `data.js`.
 - 25/11/2026 (2) — **depósito de 0,740000000 SOL de colateral na Kamino** (17:31 UTC, valor exato no log do contrato). `principals.kamino.SOL` 25,128306937 → **25,868306937** — o campo crítico: sem ele o site mostraria o depósito como rendimento (bug de 14/08). Juro retido intacto em **1,5438 SOL** antes e depois. Supply 27,412095255 @3,42%, borrow 559,314842 @**5,79%** (subiu de 5,36%), LTV 31,58% → **29,64%**, liquidação do SOL US$ 26,21 → **US$ 25,50**. Holding +0,000240730 = juro do dia − gas, confere com supply + carteira no mesmo slot. 🔸 Corrigido de passagem o card **Colateral Total** do empréstimos, congelado em junho.
