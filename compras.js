@@ -25,7 +25,7 @@
  * Compra nova: NÃO editar à mão — `node scripts/add-compra.js ETH AAAA-MM-DD --p .. --q .. --usd ..` (o /prints faz
  * sozinho a cada compra). Ele mantém a ordem e recusa repetida/futura/conta que não fecha. tests/buychart.test.js confere. */
 window.BAROLO_BUYS = {
-  asOf: '2026-12-03',
+  asOf: '2026-12-11',
   assets: {
     ETH: [
       { d: '2021-12-13', p: 4002.90, q: 0.0130, usd: 52.03 },
@@ -157,7 +157,8 @@ window.BAROLO_BUYS = {
       { d: '2026-11-13', p: 69036.20, q: 0.00025307, usd: 17.47 },
       { d: '2026-11-15', p: 65511.05, q: 0.00076323, usd: 50.00 },
       { d: '2026-11-27', p: 61321.00, q: 0.00058635, usd: 35.96 },
-      { d: '2026-12-03', p: 52100.00, q: 0.00119098, usd: 62.05 }
+      { d: '2026-12-03', p: 52100.00, q: 0.00119098, usd: 62.05 },
+      { d: '2026-12-11', p: 46666.10, q: 0.00037242, usd: 17.38 }   // aporte da sexta
     ],
     SOL: [
       { d: '2024-04-16', p: 79.00, q: 1.0, usd: 79.00 },
@@ -211,7 +212,8 @@ window.BAROLO_BUYS = {
       { d: '2026-10-08', p: 105.90, q: 0.404077, usd: 42.79 },
       { d: '2026-11-20', p: 68.61, q: 0.72879219, usd: 50.00 },
       { d: '2026-11-25', p: 66.94, q: 0.74695, usd: 50.00 },
-      { d: '2026-12-03', p: 63.00, q: 1.690274, usd: 106.49 }
+      { d: '2026-12-03', p: 63.00, q: 1.690274, usd: 106.49 },
+      { d: '2026-12-11', p: 56.17, q: 1.049511, usd: 58.95 }   // ordem limite de ETH trocada por SOL
     ]
   }
 };
