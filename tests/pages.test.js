@@ -91,3 +91,21 @@ test('scripts Node compilam', () => {
     assert.doesNotThrow(() => vm.compileFunction(src, ['require', 'module', 'exports', '__dirname', '__filename']), p);
   }
 });
+
+// Em 12/12/2026 o menu de Emprestimos (bundle) estava sem Mesa e Terminal: pagina nova
+// entrou no menu das outras e esta ficou para tras. Aqui todos tem de ser iguais.
+test('o menu é o mesmo em todas as páginas internas, inclusive no bundle de empréstimos', () => {
+  const links = file => {
+    const t = fs.readFileSync(path.join(__dirname, '..', file), 'utf8')
+      .split('\\"').join('"').split('\\u002F').join('/');
+    const at = t.indexOf('<div class="nav-links');
+    assert.ok(at >= 0, file + ': não achei o menu');
+    const menu = t.slice(at, t.indexOf('</div>', at));
+    return [...menu.matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);
+  };
+  const expected = links('pools.html');
+  for (const file of ['portfolio_analytics.html', 'mesa.html', 'terminal.html', 'ferramentas.html',
+    'relatorio.html', 'emprestimos.html']) {
+    assert.deepEqual(links(file), expected, file + ': menu diferente do de pools.html');
+  }
+});
