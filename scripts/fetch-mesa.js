@@ -29,6 +29,11 @@ const STAKE = new Set(['lido', 'jito-liquid-staking', 'jupiter-staked-sol', 'roc
 const DEX = new Set(['uniswap-v3', 'uniswap-v4', 'orca-dex', 'raydium-amm', 'aerodrome-slipstream', 'fluid-dex', 'meteora-dlmm']);
 const CHAINS = new Set(['Ethereum', 'Arbitrum', 'Base', 'Solana', 'Optimism']);
 
+// Pools que o Lucas pediu para acompanhar: entram no radar mesmo abaixo dos filtros de TVL/APR.
+const WATCH = [
+  { id: 'd61d925f-9d54-5195-b9ec-766609f61339', pair: 'BTC/BTC' },   // cbBTC/WBTC 0,01% · Uniswap v3 · Base (14/12/2026)
+];
+
 async function getJSON(url, tries = 3) {
   for (let i = 0; i < tries; i++) {
     try {
@@ -69,6 +74,11 @@ async function yields() {
   }).filter(Boolean).sort((a, b) => a.borrowNet - b.borrowNet).slice(0, 25);
 
   // 3) pools chatas: os dois lados ETH/BTC/SOL/stable (ou LST desses), TVL >= 1M
+  const lpRow = (p, pair) => {
+    const v1 = p.volumeUsd1d || null;
+    return Object.assign(row(p), { pair, base7: r2(p.apyBase7d), vol1d: v1 && Math.round(v1),
+      volTvl: v1 ? r2(v1 / p.tvlUsd) : null, il7: r2(p.il7d) });
+  };
   const lp = P.filter(p => CHAINS.has(p.chain) && DEX.has(p.project) && p.exposure === 'multi' && !p.outlier && p.tvlUsd >= 1e6)
     .map(p => {
       const parts = String(p.symbol).split('-'); if (parts.length !== 2) return null;
@@ -77,13 +87,19 @@ async function yields() {
       const RANK = { SOL: 0, ETH: 1, BTC: 2, USD: 3 };   // ETH/BTC, SOL/USD… (ordem fixa: sem par duplicado)
       const key = f.map(norm).sort((a, b) => RANK[a] - RANK[b]).join('/');
       if (key === 'USD/USD') return null;   // stable/stable não é a estratégia
-      const v1 = p.volumeUsd1d || null;
-      return Object.assign(row(p), { pair: key, base7: r2(p.apyBase7d), vol1d: v1 && Math.round(v1),
-        volTvl: v1 ? r2(v1 / p.tvlUsd) : null, il7: r2(p.il7d) });
+      return lpRow(p, key);
     }).filter(r => r && r.base != null && r.base > 0 && r.base < 400)
     .sort((a, b) => (b.mean30 ?? b.base) - (a.mean30 ?? a.base));
   const perPair = {}, lpTop = [];
   for (const r of lp) { perPair[r.pair] = (perPair[r.pair] || 0) + 1; if (perPair[r.pair] <= 12) lpTop.push(r); }
+
+  for (const w of WATCH) {
+    const p = byId.get(w.id);
+    if (!p) { console.warn('pool acompanhada sumiu do DefiLlama: ' + w.id); continue; }
+    let r = lpTop.find(x => x.id === w.id);
+    if (!r) { r = lpRow(p, w.pair); lpTop.push(r); }
+    r.mine = true;
+  }
 
   return { generatedAt: new Date().toISOString(), source: 'DefiLlama yields.llama.fi (pools + lendBorrow)',
     filters: { chains: [...CHAINS], lend: [...LEND], stake: [...STAKE], dex: [...DEX], minTvlLend: 20e6, minTvlLp: 1e6 },
@@ -195,7 +211,7 @@ async function liquidity(q) {
     nfci: N[1], nfci13, real10: R[1], real10_3m: real3m, signals: sig, favor, band, floor, hfMin: 2.0 };
 }
 
-(async () => {
+async function main() {
   // quant: reaproveita o relatório existente (fonte única das contas)
   const raw = execFileSync(process.execPath, [path.join(__dirname, 'quant-report.js'), '--json'],
     { cwd: ROOT, encoding: 'utf8', maxBuffer: 20e6, timeout: 240000 });
@@ -213,4 +229,6 @@ async function liquidity(q) {
   const y = await yields();
   fs.writeFileSync(path.join(ROOT, 'yields.json'), JSON.stringify(y) + '\n');
   console.log('yields.json OK · supply ' + Object.values(y.supply).flat().length + ' · borrow ' + y.borrow.length + ' · lp ' + y.lp.length);
-})().catch(e => { console.error('ERRO', e.message); process.exit(1); });
+}
+module.exports = { yields, WATCH };
+if (require.main === module) main().catch(e => { console.error('ERRO', e.message); process.exit(1); });

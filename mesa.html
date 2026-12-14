@@ -1114,11 +1114,13 @@ function renderRadar(L) {
   } else {
     var pairs = ['all'].concat(Object.keys(y.lp.reduce(function (o, r) { o[r.pair] = 1; return o; }, {})));
     var chips = pairs.map(function (p) { return '<button class="btn-sm' + (S.lpPair === p ? ' on' : '') + '" onclick="setLpPair(\'' + p + '\')">' + (p === 'all' ? 'Todos' : p) + '</button>'; }).join('');
-    var rows = y.lp.filter(function (r) { return S.lpPair === 'all' || r.pair === S.lpPair; }).slice(0, 24);
+    var rows = y.lp.filter(function (r) { return S.lpPair === 'all' || r.pair === S.lpPair; })
+      .sort(function (a, b) { return (b.mine ? 1 : 0) - (a.mine ? 1 : 0); }).slice(0, 24);
     $('radar').innerHTML = '<div class="card tw"><div class="tabs">' + chips + '</div><table class="tbl"><tr><th>Par</th><th>Protocolo</th><th>Rede</th><th>Fee</th><th>APR 30d</th><th>APR hoje</th><th>TVL</th><th>Vol/TVL</th><th>Leitura</th></tr>' +
       rows.map(function (r) {
         var ref = r.mean30 != null ? r.mean30 : r.base, inst = r.base != null && ref ? Math.abs(r.base - ref) / ref : 0;
         var badge = r.volTvl != null && r.volTvl < 0.1 ? '<span class="chip y">pouca atividade</span>' : inst > 0.5 ? '<span class="chip y">APR instável</span>' : '<span class="chip g">consistente</span>';
+        if (r.mine) badge = '<span class="chip">sua lista</span> ' + (r.tvl < 1e6 ? '<span class="chip y">TVL baixo</span> ' : '') + badge;
         return '<tr><td class="t"><b>' + esc(r.pair) + '</b> <small style="color:var(--muted)">' + esc(r.symbol) + '</small></td><td class="t"><a href="' + llama(r.id) + '" target="_blank" rel="noopener" style="color:inherit;">' + esc(r.project) + '</a></td><td class="t">' + esc(r.chain) + '</td><td>' + esc(r.meta || '—') + '</td><td class="gold">' + num(ref, 1) + '%</td><td>' + num(r.base, 1) + '%</td><td>' + num(r.tvl / 1e6, 1) + ' mi</td><td>' + (r.volTvl != null ? num(r.volTvl, 2) : '—') + '</td><td class="t">' + badge + '</td></tr>';
       }).join('') + '</table><div class="small" style="margin-top:10px;">APR médio de todas as posições. Memecoin e narrativa ficam de fora — no seu histórico, APR alto foi sinal inverso.</div></div>';
   }
@@ -1127,7 +1129,8 @@ function setRadar(k) { S.radar = k; renderAll(); }
 function setLpPair(k) { S.lpPair = k; renderAll(); }
 
 /* ─── laboratório de pools ──────────────────────────────────────────────── */
-var LAB = { 'ETH/USD': { a: 'ETH', label: 'ETH/USDC' }, 'SOL/USD': { a: 'SOL', label: 'SOL/USDC' }, 'BTC/USD': { a: 'BTC', label: 'cbBTC/USDC' }, 'ETH/BTC': { a: 'ETHBTC', label: 'ETH/BTC' } };
+var LAB = { 'ETH/USD': { a: 'ETH', label: 'ETH/USDC' }, 'SOL/USD': { a: 'SOL', label: 'SOL/USDC' }, 'BTC/USD': { a: 'BTC', label: 'cbBTC/USDC' }, 'ETH/BTC': { a: 'ETHBTC', label: 'ETH/BTC' },
+  'BTC/BTC': { peg: true, label: 'cbBTC/WBTC' } };
 function labPrice(L, k) { return k === 'ETHBTC' ? L.P.ETH / L.P.BTC : L.P[k]; }
 function labVol(k) {
   if (k !== 'ETHBTC') return vol30(k);
@@ -1142,12 +1145,14 @@ function refPool(pair) {
 function renderLab() {
   var L = S.L; if (!L) return;
   $('labPairs').innerHTML = Object.keys(LAB).map(function (p) { return '<button class="btn-sm' + (S.labPair === p ? ' on' : '') + '" onclick="setLabPair(\'' + p + '\')">' + LAB[p].label + '</button>'; }).join('');
-  var cfg = LAB[S.labPair], P = labPrice(L, cfg.a), v = labVol(cfg.a), H = +$('labH').value, k = +$('labK').value;
-  var sT = v * Math.sqrt(H / 365), nw = L.nw.netWorth;
+  var cfg = LAB[S.labPair], H = +$('labH').value, k = +$('labK').value, nw = L.nw.netWorth;
+  $('labK').parentNode.style.display = cfg.peg ? 'none' : '';   // largura em sigma nao vale para par 1:1
   var capEl = $('labCap'), capDef = nw > 500 ? Math.round(nw * 0.05 / 10) * 10 : 0;
   capEl.placeholder = capDef;
   var cap = capEl.value !== '' ? Math.max(0, +capEl.value) : capDef;
   $('labSize').innerHTML = 'tamanho ' + pct(cap / nw, 1) + ' do patrimônio · teto ¼ Kelly 12–15% = ' + usd(nw * 0.12, 0) + '–' + usd(nw * 0.15, 0) + (regime().key === 'fundo' ? ' · <span class="warnc">regime pede ≤ 5%</span>' : '');
+  if (cfg.peg) { renderPegLab(cap, H); return; }
+  var P = labPrice(L, cfg.a), v = labVol(cfg.a), sT = v * Math.sqrt(H / 365);
   var ref = refPool(S.labPair), feeRef = ref ? (ref.mean30 != null ? ref.mean30 : ref.base) / 100 : null;
   var R = regime().key, fmtP = function (x) { return cfg.a === 'ETHBTC' ? num(x, 5) : px$(x); };
   var strats = [
@@ -1178,6 +1183,32 @@ function renderLab() {
   $('labRef').innerHTML = 'Preço ' + fmtP(P) + ' · vol de 30 dias ' + pct(v, 0) + ' → 1σ em ' + H + ' dias = ' + pct(sT, 1) + '. ' +
     (ref ? 'Taxa de referência: <a href="' + llama(ref.id) + '" target="_blank" rel="noopener">' + esc(ref.project) + ' ' + esc(ref.symbol) + ' ' + esc(ref.meta || '') + ' (' + esc(ref.chain) + ')</a>, média de 30 dias, TVL ' + usd(ref.tvl, 0) + '. ' : 'Sem pool de referência nos filtros para este par. ') +
     '<details class="how-to"><summary>Como ler</summary><p><b>LVR</b> é o que a pool perde para quem arbitra contra ela — o custo real de ser LP. A pool só paga se o APR <b>do seu range</b> (o que a Uniswap/Orca mostra ao simular) ficar acima da "taxa mínima". Na compra escalonada o LVR é o preço de comprar em escada em vez de ordem limite. As probabilidades são gaussianas: em cripto a cauda é mais gorda, leia como piso.</p></details>';
+}
+// cbBTC/WBTC: os dois valem 1 BTC, então não há preço médio, chance de execução nem LVR por volatilidade.
+// O que se mede é taxa, profundidade e o risco de um dos dois perder a paridade.
+function renderPegLab(cap, H) {
+  var r = S.y && S.y.lp.filter(function (x) { return x.pair === S.labPair && x.mine; })[0];
+  if (!r) {
+    $('labStrats').innerHTML = '<div class="card strat"><div class="small">Sem dados desta pool agora (' + (S.y ? 'ela não veio no yields.json' : filesMsg('yields.json')) + ').</div></div>';
+    $('labRef').innerHTML = ''; return;
+  }
+  var m30 = r.mean30 != null ? r.mean30 : r.base;
+  var card = function (titulo, chip, texto, kv) {
+    return '<div class="card strat"><h5>' + titulo + chip + '</h5><div class="small">' + texto + '</div><div class="kv">' +
+      kv.map(function (x) { return '<span>' + x[0] + '</span><span>' + x[1] + '</span>'; }).join('') + '</div></div>';
+  };
+  var fee = function (apr) { return apr != null ? usd(cap * apr / 100 * H / 365, 2) + ' em ' + H + 'd' : '—'; };
+  $('labStrats').innerHTML =
+    card('Taxas', '<span class="chip">BTC com BTC</span>', 'A exposição continua sendo BTC; o ganho é só a taxa.', [
+      ['APR médio 30d', m30 != null ? num(m30, 1) + '% a.a.' : '—'], ['APR hoje', r.base != null ? num(r.base, 1) + '% a.a.' : '—'],
+      ['Taxa esperada (média 30d)', fee(m30)], ['Seu BTC parado hoje', 'rende 0%']]) +
+    card('Profundidade', r.tvl < 1e6 ? '<span class="chip y">TVL baixo</span>' : '<span class="chip g">TVL ok</span>', 'Pool pequena muda de APR rápido quando entra ou sai capital.', [
+      ['TVL', usd(r.tvl, 0)], ['Volume em 24h', r.vol1d != null ? usd(r.vol1d, 0) : '—'],
+      ['Vol/TVL', r.volTvl != null ? num(r.volTvl, 2) : '—'], ['Sua fatia com o capital', r.tvl ? pct(cap / (r.tvl + cap), 2) : '—']]) +
+    card('Risco', '<span class="chip y">paridade</span>', 'Se um dos dois perder a paridade, a pool te deixa 100% nele.', [
+      ['cbBTC', 'custódia Coinbase'], ['WBTC', 'custódia BitGo e parceiros'],
+      ['Contrato', 'Uniswap ' + esc(r.project.replace('uniswap-', '')) + ' · ' + esc(r.meta || '')], ['Saiu do range', 'para de render']]);
+  $('labRef').innerHTML = 'Pool: <a href="' + llama(r.id) + '" target="_blank" rel="noopener">' + esc(r.project) + ' ' + esc(r.symbol) + ' ' + esc(r.meta || '') + ' (' + esc(r.chain) + ')</a>. O APR é a média de todas as posições; num range estreito o seu pode ser diferente.';
 }
 function setLabPair(p) { S.labPair = p; renderLab(); }
 var NARRATIVA = ['GRIFT', 'PEANUT', 'PENG', 'XAI', 'POPCAT', 'WEN'];   // KB §3.4: pools de narrativa/meme
