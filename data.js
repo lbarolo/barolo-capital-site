@@ -1190,6 +1190,36 @@ window.BAROLO_DATA = {
   // preco + stables + LP, antes da divida) — mesma definicao dos pontos fechados.
   // O aporte do mes corrente sai de `contributions`, entao registrar um aporte novo
   // ja aparece no ROI/TWR/TIR no mesmo dia, sem esperar o fechamento do mes.
+  // APORTES: contributions é a fonte única do capital aportado (pedido do Lucas, 14/12/2026).
+  // A série até 09/26 foi montada à mão e fica como está; de lá para frente invested é derivado,
+  // então aporte registrado depois do fechamento do mês também entra em todos os gráficos.
+  var APORTE_ANCORA = '09/26';
+  var ymOf = function (l) { return '20' + l.slice(3) + '-' + l.slice(0, 2); };
+  var somaAportes = function (depoisDe, ate) {
+    return (D.contributions || []).reduce(function (s, c) {
+      var m = c && c.date ? String(c.date).slice(0, 7) : '';
+      return (m > depoisDe && m <= ate && typeof c.usd === 'number') ? s + c.usd : s;
+    }, 0);
+  };
+  (function () {
+    var wc = D.wealthCurve;
+    var a = wc ? wc.labels.indexOf(APORTE_ANCORA) : -1;
+    if (a < 0) return;
+    for (var i = a + 1; i < wc.labels.length; i++) {
+      // arredonda mês a mês, igual ao scripts/close-month.js
+      wc.invested[i] = wc.invested[i - 1] + Math.round(somaAportes(ymOf(wc.labels[i - 1]), ymOf(wc.labels[i])));
+    }
+  })();
+  // Aporte acumulado de hoje: último mês fechado + tudo que foi registrado depois dele.
+  D.investedNow = function (refDate) {
+    var wc = D.wealthCurve || {};
+    var n = (wc.labels || []).length;
+    if (!n) return 0;
+    var now = refDate ? new Date(refDate) : new Date();
+    var ym = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
+    return wc.invested[n - 1] + Math.round(somaAportes(ymOf(wc.labels[n - 1]), ym));
+  };
+
   D.curveWithLive = function (liveGross, refDate) {
     var wc = D.wealthCurve || {};
     var labels = (wc.labels || []).slice();
@@ -1200,19 +1230,13 @@ window.BAROLO_DATA = {
     var now = refDate ? new Date(refDate) : new Date();
     var mm = ('0' + (now.getMonth() + 1)).slice(-2);
     var cur = mm + '/' + String(now.getFullYear()).slice(-2);
-    var ym = now.getFullYear() + '-' + mm;
-
-    var add = 0;
-    (D.contributions || []).forEach(function (c) {
-      if (c && c.date && String(c.date).slice(0, 7) === ym && typeof c.usd === 'number') add += c.usd;
-    });
 
     if (labels[labels.length - 1] === cur) {
       values[values.length - 1] = liveGross;           // mes ainda aberto: so atualiza
     } else {
       labels.push(cur);
       values.push(liveGross);
-      invested.push(Math.round((invested[invested.length - 1] || 0) + add));
+      invested.push(D.investedNow(now));
     }
     return { labels: labels, values: values, invested: invested };
   };

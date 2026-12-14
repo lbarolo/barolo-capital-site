@@ -39,6 +39,11 @@
 7. **Aporte = dinheiro que veio DE FORA** (fiat, pagamento de trabalho). Registrar UMA linha em
    `contributions` (`{ date, usd, note }`). Rotação interna (vender X pra comprar Y, fechar pool,
    ETH comprado com o próprio USDT) **não é aporte** — o teste é *de onde veio*, não *em que virou*.
+   ⚡ **TODO aporte é registrado, sempre** (pedido de 14/12/2026). A linha em `contributions` é o que
+   alimenta o capital aportado de todos os gráficos (`investedNow`/`curveWithLive` no `data.js`),
+   no mesmo dia e também se lançada depois do fechamento do mês. Sem a linha, o gráfico não mostra.
+   **Troca do mesmo ativo** (ex.: BTC nativo da corretora → WBTC) **não se computa**: nem venda, nem
+   compra. Só as compras entram (*"não precisa computar essa venda, somente as compras mesmo"*).
 8. **`invested` só muda com compra real.** Fonte: o campo **"Custo total" no topo** da tela do
    token no CoinGecko. Nunca derivar de valor + ganho (quebra quando o token teve venda).
 9. **No CoinGecko o VALOR é confiável, a DATA nem sempre.** Casar transações por quantidade e

@@ -1811,6 +1811,17 @@ var TOTAL_DEBT = AAVE_DEBT + KAMINO_DEBT; // $754.65 + $815.97 = $1,570.62
 var TOTAL_INVESTED = PORTFOLIO.reduce((s,a)=>s+a.invested, 0);
 
 var liveData = {};
+// Curva COM o mês corrente. Todo gráfico que mostra capital aportado usa esta: o aporte sai de
+// data.js → contributions (investedNow), nunca do custo de aquisição (TOTAL_INVESTED).
+function curveNow() {
+ var D = window.BAROLO_DATA;
+ var c = (D && D.curveWithLive && _livePortfolioGross > 0) ? D.curveWithLive(_livePortfolioGross) : WEEKLY_UPDATE.wealthCurve;
+ return { labels:c.labels.slice(), values:c.values.map(Math.round), invested:c.invested.slice() };
+}
+function aporteNow() {
+ var D = window.BAROLO_DATA;
+ return (D && D.investedNow) ? D.investedNow() : WEEKLY_UPDATE.wealthCurve.invested.slice(-1)[0];
+}
 var _livePortfolioGross = 0; // atualizado em renderUI a cada fetch
 var ethPrice = 2074.75;
 var solPrice = 86.84;
@@ -1986,7 +1997,7 @@ function renderUI(enriched){
  // ROI em destaque: patrimônio líquido (pós-dívida) sobre aporte líquido real (dinheiro que
  // efetivamente entrou), não sobre custo de aquisição — TOTAL_INVESTED soma compras feitas com
  // dinheiro reciclado (vendas/rotações), o que infla o denominador e distorce o ROI para baixo.
- const aporteLiquido = WEEKLY_UPDATE.wealthCurve.invested.slice(-1)[0] || TOTAL_INVESTED;
+ const aporteLiquido = aporteNow() || TOTAL_INVESTED;
  const netPnL = netTotal - aporteLiquido;
  const roi = aporteLiquido > 0 ? (netPnL / aporteLiquido) * 100 : 0;
  // 24h: variação de todos os ativos em portfolio (LP já incluído em enriched via CoinGecko)
@@ -2126,7 +2137,7 @@ function renderUI(enriched){
    set('ev-growth-sub', 'TWR acumulado · desde 01/2022');
    // "Capital atual aportado" (deposit-aware) — mesma lógica que buildPercentGrowthChart usa
    // para a Série 2, para o texto e o gráfico nunca divergirem entre si.
-   const lastInv = WEEKLY_UPDATE.wealthCurve.invested.slice(-1)[0] || INITIAL_CAPITAL;
+   const lastInv = aporteNow() || INITIAL_CAPITAL;
    const liveCur = lastInv > 0 ? (currentAssets2 - lastInv) / lastInv * 100 : 0;
    const pctCurEl = document.getElementById('pct-current');
    if (pctCurEl) {
@@ -2683,7 +2694,7 @@ function calculatePortfolioConvexity(enriched, aaveHF, kaminoLTV, liveETH, liveB
   const CP = lambda1 * weightedConvex + lambda2 * fragility + lambda3 * markovMult;
 
   // Calcula margens de liquidação (dinâmico)
-  const stablesPct = (window._stablesTotalUSD || 2536.40) / grossAssets;
+  const stablesPct = (typeof window._stablesTotalUSD === 'number' ? window._stablesTotalUSD : 2536.40) / grossAssets;
   const aaveLTVlimit = 0.825; // 82.5% max
   const aaveLTVcurrent = ((typeof window._liveAaveDebt === 'number') ? window._liveAaveDebt : AAVE_DEBT) / (window._liveAaveCollateral || 6000);
   const aaveMargin = ((aaveLTVlimit - aaveLTVcurrent) / aaveLTVlimit) * 100;
@@ -3324,7 +3335,7 @@ function simulateCdiEquivalent(cdiPct, invested){
 function buildBenchmarkChart(){
  try{
  var bd = window.BENCHMARK_DATA;
- var wc = WEEKLY_UPDATE.wealthCurve;
+ var wc = curveNow();
  if (!bd || !bd.btcUsd || !bd.ethUsd || !bd.cdiMonthlyPct) { console.warn('benchmarkChart: BENCHMARK_DATA indisponivel'); return; }
 
  // Labels vem de wealthCurve.labels (fonte unica - nunca mais desalinhado com o benchmark)
@@ -3429,17 +3440,11 @@ function buildBenchmarkChart(){
 // ── DCA TRACKING ──
 function buildDcaChart(){
  try{
- // Usa wealthCurve completa (51 meses) + ponto Abr/26 ao vivo se disponível
- var wc = WEEKLY_UPDATE.wealthCurve;
- var labels = wc.labels.slice();
- var vals   = wc.values.slice();
- var inv    = wc.invested.slice();
- if (typeof _livePortfolioGross !== 'undefined' && _livePortfolioGross > 0) {
-   var now = new Date();
-   labels.push((now.getMonth()+1).toString().padStart(2,'0')+'/'+String(now.getFullYear()).slice(2));
-   vals.push(Math.round(_livePortfolioGross));
-   inv.push(Math.round(TOTAL_INVESTED));
- }
+ var wc = curveNow();
+ var labels = wc.labels;
+ var vals   = wc.values;
+ var inv    = wc.invested;
+ if (dcaChartInst) { dcaChartInst.destroy(); dcaChartInst = null; }
  dcaChartInst = new Chart(document.getElementById('dcaTracking'),{
  type:'line',
  data:{
@@ -3483,10 +3488,10 @@ var wealthCurrency = 'usd';
 var _percentChart = null;
 
 function buildPercentGrowthChart() {
-  var W = WEEKLY_UPDATE;
-  var labels = W.wealthCurve.labels.slice();
-  var values = W.wealthCurve.values.slice();
-  var invested = W.wealthCurve.invested.slice();
+  var W = curveNow();
+  var labels = W.labels;
+  var values = W.values;
+  var invested = W.invested;
 
   if (!values || values.length < 2) return;
 
@@ -3688,9 +3693,9 @@ function setWealthCurrency(c, btn) {
 // quantos ETH/BTC seus aportes mensais teriam comprado ao preço de cada mês.
 function computeVsHodl(coin){ // 'btc' | 'eth'
   if (!(_livePortfolioGross > 0)) return null;
-  var W = WEEKLY_UPDATE;
-  var labels   = W.wealthCurve.labels.slice();
-  var invested = W.wealthCurve.invested.slice();
+  var W = curveNow();
+  var labels   = W.labels;
+  var invested = W.invested;
   var nowKey = (function(){ var n=new Date(); return String(n.getMonth()+1).padStart(2,'0')+'/'+String(n.getFullYear()).slice(2); })();
   // Escala a série de aportes (fiat acumulado) para o total canônico (TOTAL_INVESTED),
   // preservando o TIMING dos aportes. Evita o salto artificial no último mês.
@@ -3825,19 +3830,10 @@ function _fixedIncomeSeries(labels, invested, ratesByYear) {
 }
 
 function buildWealthEvolution() {
-  var W = WEEKLY_UPDATE;
-  var labels   = W.wealthCurve.labels.slice();
-  var values   = W.wealthCurve.values.slice();
-  var invested = W.wealthCurve.invested.slice();
-
-  // Injeta ponto ao vivo (mês corrente) se preços já foram buscados
-  if (_livePortfolioGross > 0) {
-    var now = new Date();
-    var liveLabel = (now.getMonth()+1).toString().padStart(2,'0') + '/' + String(now.getFullYear()).slice(2);
-    labels.push(liveLabel);
-    values.push(Math.round(_livePortfolioGross));
-    invested.push(Math.round(TOTAL_INVESTED));
-  }
+  var W = curveNow();
+  var labels   = W.labels;
+  var values   = W.values;
+  var invested = W.invested;
 
   // ── Denominador: USD (1:1) ou BTC/ETH (divide cada mês pelo preço daquele mês) ──
   var mode   = wealthCurrency;                         // 'usd' | 'btc' | 'eth'
@@ -4066,7 +4062,7 @@ function updateLivePerfPeriods(enriched) {
   const volatile = enriched.filter(a => !a.isStable);
   const volVal   = volatile.reduce((s,a) => s + a.currentValue, 0);
   const curVal   = enriched.reduce((s,a) => s + a.currentValue, 0);
-  const invNow   = TOTAL_INVESTED;
+  const invNow   = aporteNow();
 
   // Variação ponderada do portfólio para um campo de período (só ativos voláteis)
   function wChange(field) {
@@ -4412,6 +4408,9 @@ async function init(){
  updateLivePerfPeriods(e2);
  buildPerfChart(activePeriod);
  buildWealthEvolution();
+ buildBenchmarkChart();
+ buildDcaChart();
+ buildPercentGrowthChart();
  }
 
  // Auto-refresh a cada 60 s — pausa com a aba oculta (lib/barolo-prices.js)

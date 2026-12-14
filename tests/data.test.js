@@ -94,3 +94,20 @@ test('cgPendingBuys: cada compra cabe no delta holding − cgMirror', () => {
       `${tk}: compra pendente ${porTicker[tk]} passa do delta ${delta.toFixed(9)} em mais de 2% da posição — já foi lançada (limpar cgPendingBuys) ou o cgMirror está errado`);
   });
 });
+
+// 14/12/2026: aportes de dezembro fora dos gráficos. contributions é a fonte do capital aportado.
+test('todo aporte registrado entra no aporte acumulado, também o do mês aberto ou atrasado', () => {
+  const wc = D.wealthCurve, last = wc.invested[wc.invested.length - 1];
+  const [mm, yy] = wc.labels[wc.labels.length - 1].split('/').map(Number);
+  const ref = new Date(2000 + yy, mm + 1, 15);          // dois meses depois do último fechado
+  const antes = D.investedNow(ref);
+  const salvo = D.contributions;
+  const no = k => new Date(2000 + yy, mm - 1 + k, 10).toISOString().slice(0, 10);
+  D.contributions = salvo.concat([{ date: no(1), usd: 100 }, { date: no(2), usd: 50 }]);
+  try {
+    assert.strictEqual(D.investedNow(ref), antes + 150);
+    const c = D.curveWithLive(1000, ref);
+    assert.strictEqual(c.invested[c.invested.length - 1], antes + 150);
+    assert.ok(antes >= last);
+  } finally { D.contributions = salvo; }
+});

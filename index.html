@@ -1744,14 +1744,14 @@ function toggleMobile() {
   // ── Diário DeFi NÃO altera mais as holdings ──
   // Removido o sync que somava trades do Diário (localStorage) às quantidades: o Lucas já mantém
   // tudo no CoinGecko e a base HOLDINGS é sincronizada com ele, então somar o diário contava em dobro.
-  var STABLES_USD    = (window.BAROLO_DATA&&window.BAROLO_DATA.stablesTotalUSD) || 1602.52;  // fonte: data.js (fallback 12/06)
+  var STABLES_USD    = (function(){ var v = window.BAROLO_DATA && window.BAROLO_DATA.stablesTotalUSD; return typeof v === 'number' ? v : 1602.52; })();  // fonte: data.js (0 é valor válido)
   // LP: valor da pool ativa. Vem do data.js (defi.uniswapV3) — estava CRAVADO em 296,
   // de uma pool da Base que fechou em 14/07/2026, inflando o hero em ~$296 desde entao.
   // Hoje nao ha pool aberta (ultimo ciclo encerrado ~28/08/2026), entao isto da 0.
   var LP_POOLED      = (function(){ var u = window.BAROLO_DATA && window.BAROLO_DATA.defi && window.BAROLO_DATA.defi.uniswapV3;
                                     if(!u || u.status === 'closed') return 0;
                                     return (u.pooled||0) + (u.uncollectedFees||0); })();
-  var TOTAL_DEBT     = (window.BAROLO_DATA&&window.BAROLO_DATA.debt&&window.BAROLO_DATA.debt.total) || 1570.62;  // fonte: data.js
+  var TOTAL_DEBT     = (function(){ var v = window.BAROLO_DATA && window.BAROLO_DATA.debt && window.BAROLO_DATA.debt.total; return typeof v === 'number' ? v : 1570.62; })();  // fonte: data.js
 
   var FALLBACK = { bitcoin: 84000, ethereum: 2080, solana: 87, cardano: 0.26 };
 
@@ -2606,7 +2606,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var D = window.BAROLO_DATA || {};
     if(!document.getElementById('dashDonut')) return;
     var brlRate = D.brlRate || 4.95;
-    var debt = (D.debt && D.debt.total) || 1572.07;
+    var debt = (D.debt && typeof D.debt.total === 'number') ? D.debt.total : 1572.07;
     // Sem divida na AAVE o HF nao existe (divisao por zero). Desde 23/10/2026 e esse o caso.
     var aaveHasDebt = !!(D.debt && D.debt.aave > 0);
     var hf = aaveHasDebt ? ((D.defi && D.defi.aave && D.defi.aave.healthFactor) || 4.0) : null;

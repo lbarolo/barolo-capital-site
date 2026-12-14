@@ -538,12 +538,12 @@ var PORTFOLIO_DATA = [
 // Override de qty/invested a partir da fonte única (data.js), casado por ticker.
 (function(){ if(typeof window==='undefined'||!window.BAROLO_DATA) return; var src=(window.BAROLO_DATA.holdings||[]).concat(window.BAROLO_DATA.stables||[]); var by={}; src.forEach(function(h){ by[h.ticker]=h; }); PORTFOLIO_DATA.forEach(function(a){ var b=by[a.ticker]; if(!b)return; if(typeof b.qty==='number')a.qty=b.qty; if(typeof b.invested==='number')a.invested=b.invested; }); })();
 
-var STABLES_USD   = (window.BAROLO_DATA&&window.BAROLO_DATA.stablesTotalUSD) || 1602.52;  // fonte: data.js
+var STABLES_USD   = (function(){ var v = window.BAROLO_DATA && window.BAROLO_DATA.stablesTotalUSD; return typeof v === 'number' ? v : 1602.52; })();  // fonte: data.js (0 é valor válido)
 // Custo das stables = USD efetivamente pago (Σ stables[].invested do data.js — hoje USDT 2.179,19 +
 // USDS 300). Até 15/09/2026 era 882,64, o custo "do CoinGecko", que zerou o custo do USDT no reset de
 // março/2026: o PDF somava ≈ US$ 1.624 de ganho que não existe (linha STABLES com ROI +184%).
-var STABLES_COST  = (window.BAROLO_DATA && (window.BAROLO_DATA.stables||[]).reduce(function(s,x){ return s + (Number(x.invested)||0); }, 0)) || 2479.19;
-var DEBT_TOTAL    = (window.BAROLO_DATA&&window.BAROLO_DATA.debt&&window.BAROLO_DATA.debt.total) || 1570.62;  // fonte: data.js
+var STABLES_COST  = (window.BAROLO_DATA && window.BAROLO_DATA.stables) ? window.BAROLO_DATA.stables.reduce(function(s,x){ return s + (Number(x.invested)||0); }, 0) : 2479.19;
+var DEBT_TOTAL    = (function(){ var v = window.BAROLO_DATA && window.BAROLO_DATA.debt && window.BAROLO_DATA.debt.total; return typeof v === 'number' ? v : 1570.62; })();  // fonte: data.js
 
 // Posições DeFi — constantes para yield calc (12/06/2026)
 var _bdA=(window.BAROLO_DATA&&window.BAROLO_DATA.defi&&window.BAROLO_DATA.defi.aave)||null;
@@ -817,7 +817,7 @@ function renderAssetTable() {
 
   var ectx = document.getElementById('r-evolution-chart');
   if(ectx){
-    new Chart(ectx,{
+    window._evoChart = new Chart(ectx,{
       type:'line',
       data:{
         labels:WEALTH_CURVE.labels,
@@ -874,6 +874,18 @@ renderAssetTable();
     });
     renderAssetTable();
     renderKPIs();
+    curvaDeHoje();
+  }
+
+  // Com preço real, o gráfico ganha o mês corrente (com os aportes dele).
+  function curvaDeHoje() {
+    var D = window.BAROLO_DATA, ch = window._evoChart;
+    if (!LIVE_PRICES || !ch || !D || !D.curveWithLive) return;
+    var c = D.curveWithLive(calcTotals().netTotal + DEBT_TOTAL);
+    ch.data.labels = c.labels;
+    ch.data.datasets[0].data = c.values.map(Math.round);
+    ch.data.datasets[1].data = c.invested;
+    ch.update();
   }
 
   // CoinGecko fora → último preço conhecido (como antes, com o cache desatualizado); sem nada salvo,

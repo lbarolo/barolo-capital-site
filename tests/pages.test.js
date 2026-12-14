@@ -109,3 +109,20 @@ test('o menu é o mesmo em todas as páginas internas, inclusive no bundle de em
     assert.deepEqual(links(file), expected, file + ': menu diferente do de pools.html');
   }
 });
+
+test('gráficos com capital aportado usam a curva com o mês corrente', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'portfolio_analytics.html'), 'utf8').split('\r\n').join('\n');
+  for (const nome of ['buildBenchmarkChart', 'buildDcaChart', 'buildPercentGrowthChart', 'buildWealthEvolution', 'computeVsHodl']) {
+    const at = html.indexOf('function ' + nome + '(');
+    assert.ok(at >= 0, nome + ' sumiu');
+    assert.ok(html.slice(at, at + 700).includes('curveNow()'), nome + ': não usa curveNow()');
+  }
+  assert.ok(!html.includes('invested.push(Math.round(TOTAL_INVESTED))'), 'custo de aquisição não é aporte');
+});
+
+test('stables e dívida zeradas não caem no valor de reserva antigo', () => {
+  for (const file of ['index.html', 'relatorio.html', 'portfolio_analytics.html']) {
+    const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    assert.ok(!/(stablesTotalUSD|debt\.total|_stablesTotalUSD)\)? *\|\| *\d/.test(html), file + ': use typeof number, não ||');
+  }
+});
