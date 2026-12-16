@@ -1,21 +1,19 @@
 {
- "updated": "2026-12-16T00:25:39.902Z",
+ "updated": "2026-12-16T08:01:51.268Z",
  "date": "2026-12-16",
  "source": "preço: coinbase/coinpaprika/coingecko · alternative.me · Bitcoin Lab (via btc-onchain.json) · RSS · narrativa por Claude Haiku",
  "market": {
   "btc": {
-   "price": 44330,
-   "d24": -2.9,
-   "d7": -6.9,
-   "d30": -32.15,
+   "price": 44520,
+   "d24": 0.95,
+   "d7": -6.44,
+   "d30": -31.15,
    "ath": 126080,
-   "athPct": -64.8,
+   "athPct": -64.7,
    "athDate": "2025-10-06",
-   "mcap": 892120790503,
-   "vol": 38910643196,
+   "mcap": 896285006032,
+   "vol": 33071599397,
    "spark": [
-    47300.28,
-    47411.96,
     48230.45,
     48559.76,
     50559.88,
@@ -56,22 +54,22 @@
     45316.19,
     45030.1,
     45413.57,
-    45030.14
+    44252.25,
+    44790.2,
+    44347.9
    ]
   },
   "eth": {
-   "price": 1382.57,
-   "d24": -0.11,
-   "d7": -3.78,
-   "d30": -24.48,
+   "price": 1393.85,
+   "d24": 2.2,
+   "d7": -1.56,
+   "d30": -23.22,
    "ath": 4946.05,
-   "athPct": -72,
+   "athPct": -71.8,
    "athDate": "2025-08-24",
-   "mcap": 169096531374,
-   "vol": 10621772827,
+   "mcap": 170552187517,
+   "vol": 9518241959,
    "spark": [
-    1428.58,
-    1421.47,
     1437.1,
     1441.84,
     1526.63,
@@ -112,22 +110,22 @@
     1385.91,
     1384.13,
     1406.41,
-    1401.8
+    1379.33,
+    1401.67,
+    1391.1
    ]
   },
   "sol": {
-   "price": 54.98,
-   "d24": -1.19,
-   "d7": -8.53,
-   "d30": -24.24,
+   "price": 55.67,
+   "d24": 1.11,
+   "d7": -6.4,
+   "d30": -21.8,
    "ath": 293.31,
-   "athPct": -81.3,
+   "athPct": -81,
    "athDate": "2025-01-19",
-   "mcap": 32745537811,
-   "vol": 2827073650,
+   "mcap": 33170622750,
+   "vol": 2404909733,
    "spark": [
-    59.69,
-    59.52,
     60.26,
     60.71,
     62.81,
@@ -168,10 +166,12 @@
     55.66,
     55.31,
     56.09,
-    55.7
+    54.84,
+    55.78,
+    55.29
    ]
   },
-  "stableMcap": 240690548799
+  "stableMcap": 240775385737
  },
  "fng": {
   "value": 6,
@@ -182,103 +182,151 @@
   "btcDom": 53.2,
   "ethDom": 10.1,
   "altDom": 36.7,
-  "totalMcap": 1671426911576.5225,
-  "totalVol": 80319788812.57315,
-  "mcapChange24h": -4.75,
-  "ethBtc": 0.03119,
-  "stableMcap": 240690548799
+  "totalMcap": 1682737427845.8208,
+  "totalVol": 74736979231.0482,
+  "mcapChange24h": -1.45,
+  "ethBtc": 0.03131,
+  "stableMcap": 240775385737
  },
  "onchain": {
-  "t": "2026-12-14",
-  "price": 46954.43,
-  "mvrv": 0.890294,
-  "mvrv_sth": 0.742085,
-  "mvrv_lth": 0.958894,
-  "realized": 50870.25,
-  "realized_sth": 61030.05,
-  "realized_lth": 47230.95,
-  "sopr_lth": 0.673039,
-  "aviv": 0.639824,
-  "cvdd": 51974.03,
-  "balanced": 35373.43,
-  "sma200": 69638.02,
-  "mayer": 0.674
+  "t": "2026-12-15",
+  "price": 45064.93,
+  "mvrv": 0.886458,
+  "mvrv_sth": 0.743253,
+  "mvrv_lth": 0.952813,
+  "realized": 50778.66,
+  "realized_sth": 60562.33,
+  "realized_lth": 47242.36,
+  "sopr_lth": 0.958519,
+  "aviv": 0.637832,
+  "cvdd": 52053.19,
+  "balanced": 35258.58,
+  "sma200": 69495.97,
+  "mayer": 0.648
  },
  "risk": {
-  "score": 0.028,
+  "score": 0.036,
   "label": "fundo / capitulação",
   "components": [
    {
     "key": "MVRV",
-    "v": 0.890294,
-    "s": 0.031
+    "v": 0.886458,
+    "s": 0.03
    },
    {
     "key": "Mayer",
-    "v": 0.674,
-    "s": 0.041
+    "v": 0.648,
+    "s": 0.027
    },
    {
     "key": "STH MVRV",
-    "v": 0.742085,
+    "v": 0.743253,
     "s": 0
    },
    {
     "key": "AVIV",
-    "v": 0.639824,
-    "s": 0.07
+    "v": 0.637832,
+    "s": 0.069
    },
    {
     "key": "SOPR LTH",
-    "v": 0.673039,
-    "s": 0
+    "v": 0.958519,
+    "s": 0.053
    }
   ]
  },
  "portfolio": {
-  "netWorth": 5726.24,
-  "gross": 6738.52,
+  "netWorth": 5785.82,
+  "gross": 6798.1,
   "stables": 0,
   "lp": 0,
   "debt": 1012.28,
   "invested": 10898.97,
-  "roi": -47.5,
-  "move24": -62.32,
-  "move24Pct": -1.08,
+  "roi": -46.9,
+  "move24": 90.74,
+  "move24Pct": 1.59,
   "aave": {
    "hf": null,
-   "collateral": 4279.66,
+   "collateral": 4314.38,
    "debt": 0,
    "ltv": 0,
    "liqEth": null,
    "dropToLiq": null
   },
   "kamino": {
-   "ltv": 30.8,
+   "ltv": 30.4,
    "liqLtv": 80,
-   "collateral": 1823.7,
+   "collateral": 1845.59,
    "debt": 560.82,
    "liqSol": 20.63,
-   "dropToLiq": 62.5
+   "dropToLiq": 62.9
   },
   "carry": {
    "monthlyInterest": 5.14,
-   "monthlySupply": 9.57
+   "monthlySupply": 9.67
   },
   "dataAsOf": "2026-12-11"
  },
  "news": [
   {
-   "source": "Decrypt",
-   "title": "xQc’s Rage Coding Session Shows Why AI Prompt Engineering Is Officially Dead",
-   "url": "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
-   "ts": 1797373920000
+   "source": "The Block",
+   "title": "Ark Invest buys Coinbase and Circle shares as both hit fresh 52-week lows",
+   "url": "https://www.theblock.co/news/business/2026-12-16-ark-buys-coinbase-circle-fresh-52-week-lows-455746",
+   "ts": 1797402894000
   },
   {
    "source": "Cointelegraph",
    "title": "Here’s what happened in crypto today",
    "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797373909000
+   "ts": 1797400499000
+  },
+  {
+   "source": "The Block",
+   "title": "Bitcoin losses point to worst bear market since 2015, senators scrutinize WLFI’s bank charter, and more",
+   "url": "https://www.theblock.co/newsletters/the-daily/2026-12-16-bitcoin-worst-bear-market-since-2015-senators-scrutinize-wlfis-bank-charter-more-crypto-news-455704",
+   "ts": 1797399600000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Crypto insurers could scrutinize post-quantum plans at next renewals",
+   "url": "<![CDATA[https://cointelegraph.com/news/crypto-insurers-could-scrutinize-post-quantum-plans-at-next-renewals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797395520000
+  },
+  {
+   "source": "The Block",
+   "title": "US court schedules Jan. 8 oral ruling on Tornado Cash developer Roman Storm’s motion for acquittal",
+   "url": "https://www.theblock.co/news/regulation/2026-12-15-us-court-jan-8-oral-ruling-tornado-cash-roman-storm-455725",
+   "ts": 1797394980000
+  },
+  {
+   "source": "The Block",
+   "title": "Kalshi agrees to pay $150,000 to settle Michigan contempt motion as sports betting lawsuit continues",
+   "url": "https://www.theblock.co/news/regulation/2026-12-15-kalshi-settles-michigan-contempt-motion-455716",
+   "ts": 1797392949000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Ava Labs CEO denies promoting prediction markets amid Turkey probe",
+   "url": "<![CDATA[https://cointelegraph.com/news/ava-labs-ceo-denies-promoting-prediction-markets-amid-turkey-probe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797391785000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says",
+   "url": "<![CDATA[https://cointelegraph.com/news/rushing-to-quantum-safe-wallets-isnt-worth-the-risk-ethereum-dev-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797386133000
+  },
+  {
+   "source": "The Block",
+   "title": "The quantum sell-off and what’s next for crypto liquid funds",
+   "url": "https://www.theblock.co/newsletters/the-funding/2026-12-15-quantum-sell-off-whats-next-for-crypto-liquid-funds-455072",
+   "ts": 1797384300000
+  },
+  {
+   "source": "Decrypt",
+   "title": "xQc’s Rage Coding Session Shows Why AI Prompt Engineering Is Officially Dead",
+   "url": "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
+   "ts": 1797373920000
   },
   {
    "source": "Cointelegraph",
@@ -425,58 +473,10 @@
    "ts": 1797343262000
   },
   {
-   "source": "The Block",
-   "title": "Ledger details randomness flaw affecting some Bitcoin Taproot users and multiple wallet apps in postmortem",
-   "url": "https://www.theblock.co/news/business/2026-12-15-ledger-details-randomness-flaw-affecting-some-bitcoin-taproot-users-and-multiple-wallet-apps-in-postmortem-455465",
-   "ts": 1797343172000
-  },
-  {
    "source": "Decrypt",
    "title": "Morning Minute: Will Clavicular Save Bitcoin?",
    "url": "https://decrypt.co/385147/morning-minute-will-clavicular-save-bitcoin",
    "ts": 1797341919000
-  },
-  {
-   "source": "The Block",
-   "title": "RedStone, Securitize test post-quantum signatures for data from BlackRock’s BUIDL and other tokenized funds on Ethereum",
-   "url": "https://www.theblock.co/news/defi/2026-12-15-redstone-securitize-test-post-quantum-signatures-for-data-from-blackrocks-buidl-and-other-tokenized-funds-on-ethereum-455426",
-   "ts": 1797341702000
-  },
-  {
-   "source": "The Block",
-   "title": "Chainlink brings real-time NYSE stock and ETF data to 70+ blockchains",
-   "url": "https://www.theblock.co/news/markets/2026-12-15-chainlink-nyse-market-data-datalink-70-blockchains-455390",
-   "ts": 1797341462000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "AI listings could suck oxygen from crypto for 6 months: Bybit CEO",
-   "url": "<![CDATA[https://cointelegraph.com/magazine/ai-listings-could-suck-oxygen-from-crypto-for-6-months-bybit-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797341400000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Hong Kong taps wholesale CBDC for after-hours derivatives trading",
-   "url": "<![CDATA[https://cointelegraph.com/news/hong-kong-wholesale-cbdc-derivatives-trading?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797340667000
-  },
-  {
-   "source": "The Block",
-   "title": "Swiss bank Swissquote signs USDC transfer with NIST post-quantum algorithm",
-   "url": "https://www.theblock.co/news/business/2026-12-15-swissquote-taurus-post-quantum-usdc-transaction-circle-arc-455362",
-   "ts": 1797339600000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Ledger traces private key vulnerability to operating system bug",
-   "url": "<![CDATA[https://cointelegraph.com/news/ledger-traces-private-key-vulnerability-operating-system-bug?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797338998000
-  },
-  {
-   "source": "The Block",
-   "title": "Ethereum staking queues tilt more than 4 to 1 toward exits after market selloff",
-   "url": "https://www.theblock.co/news/defi/2026-12-15-ethereum-staking-queues-tilt-more-than-4-to-1-toward-exits-after-market-selloff-455432",
-   "ts": 1797336226000
   },
   {
    "source": "Decrypt",
