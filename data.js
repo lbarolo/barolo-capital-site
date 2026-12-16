@@ -156,7 +156,7 @@
    ════════════════════════════════════════════════════════════════════ */
 window.BAROLO_DATA = {
   asOf: '2026-12-11',
-  brlRate: 4.95,
+  brlRate: 5.78,   // R$ por US$ em 16/12/2026. Só reserva: Mesa e dashboard buscam o câmbio ao vivo
 
   // Holdings (CoinGecko — já inclui colateral DeFi). qty + custo de aquisição (invested em USD).
   holdings: [
