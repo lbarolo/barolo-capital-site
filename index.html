@@ -1282,7 +1282,7 @@ body::after{
         </div>
         <div style="background:var(--surface);padding:20px 22px;border-left:2px solid rgba(201,160,80,.35);">
           <div style="font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">CAGR desde 2022</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;color:var(--gold);line-height:1;">+63,7%</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;color:var(--gold);line-height:1;" id="dashCagr">—</div>
           <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin-top:9px;">ao ano · com leverage</div>
         </div>
       </div>
@@ -1934,6 +1934,10 @@ function toggleMobile() {
     var currentAssets = spotVal + STABLES_USD + LP_POOLED;
     var cagr = calculateCAGR(currentAssets);
     var realReturn = calculateRealReturn(currentAssets);
+
+    // Card "CAGR desde 2022" da secao de ativos: mesmo numero do topo (era +63,7% escrito a mao).
+    var dashCagr = document.getElementById('dashCagr');
+    if (dashCagr && cagr != null) dashCagr.textContent = (cagr >= 0 ? '+' : '\u2212') + Math.abs(cagr).toFixed(1).replace('.', ',') + '%';
 
     var cagrEl = document.getElementById('heroCAGR');
     if (cagrEl && cagr != null) {

@@ -126,3 +126,10 @@ test('stables e dívida zeradas não caem no valor de reserva antigo', () => {
     assert.ok(!/(stablesTotalUSD|debt\.total|_stablesTotalUSD)\)? *\|\| *\d/.test(html), file + ': use typeof number, não ||');
   }
 });
+
+// 16/12/2026: o card da secao de ativos mostrava +63,7% escrito a mao, contra -10% no topo.
+test('o card de CAGR da landing é calculado, não escrito à mão', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.match(html, /id="dashCagr">—<\/div>/);
+  assert.ok(html.includes("getElementById('dashCagr')"), 'ninguém preenche o card');
+});
