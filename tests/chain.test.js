@@ -105,15 +105,28 @@ test('Kamino: depósito abaixo de US$ 100 é descartado sem acionar o fallback',
   assert.strictEqual(r.failed, false);
 });
 
-test('Cardano: resposta real → stake e pool; 5 chamadas ao Blockfrost', async () => {
+test('Cardano: lê o cardano.json do robô (sem chamar nenhuma API externa)', async () => {
   const { ctx, calls } = await chain();
   const r = await ctx.BaroloChain.fetchCardano();
   assert.ok(r.stakedAda > 0);
   assert.strictEqual(typeof r.poolTicker, 'string');
-  assert.strictEqual(calls.filter(c => c.startsWith('blockfrost:')).length, 5);
+  assert.strictEqual(r.stale, false);
+  assert.deepStrictEqual(calls, ['cardano:file']);
 });
 
-test('Cardano: endereço fora do ar → null', async () => {
-  const { ctx } = await chain({ fail: { 'blockfrost:address': 'http500' } });
-  assert.strictEqual(await ctx.BaroloChain.fetchCardano(), null);
+test('Cardano: arquivo com mais de 4 dias é marcado como velho (robô parado)', async () => {
+  const R = JSON.parse(JSON.stringify(S.RESPONSES));
+  R.cardano.generatedAt = new Date(Date.now() - 6 * 864e5).toISOString();
+  const { ctx } = await chain({ responses: R });
+  const r = await ctx.BaroloChain.fetchCardano();
+  assert.strictEqual(r.stale, true);
+  assert.ok(r.stakedAda > 0, 'ainda mostra o último dado bom');
+});
+
+test('Cardano: arquivo fora do ar ou com campo inválido → null', async () => {
+  assert.strictEqual(await (await chain({ fail: { 'cardano:file': 'http500' } })).ctx.BaroloChain.fetchCardano(), null);
+  const R = JSON.parse(JSON.stringify(S.RESPONSES)); R.cardano.stakedAda = 'abc';
+  assert.strictEqual(await (await chain({ responses: R })).ctx.BaroloChain.fetchCardano(), null);
+  R.cardano.stakedAda = -1;
+  assert.strictEqual(await (await chain({ responses: R })).ctx.BaroloChain.fetchCardano(), null);
 });

@@ -22,7 +22,7 @@ const FILES = [
   'relatorio.html', 'emprestimos.html', 'mesa.html', 'terminal.html',
   'ui-polish.css',
   'data.js', 'diario.js', 'benchmark-data.js', 'compras.js',
-  'btc-onchain.json', 'networth-history.json', 'briefing.json', 'mesa-dados.json', 'yields.json',
+  'btc-onchain.json', 'networth-history.json', 'briefing.json', 'mesa-dados.json', 'yields.json', 'cardano.json',
   'robots.txt', 'CNAME', '.nojekyll',
 ];
 const DIRS = ['lib'];

@@ -333,107 +333,14 @@
   ]
  },
  "cardano": {
-  "address": {
-   "amount": [
-    {
-     "unit": "lovelace",
-     "quantity": "93633924"
-    }
-   ],
-   "stake_address": "STAKE_FIXTURE"
-  },
-  "account": {
-   "controlled_amount": "254535642",
-   "withdrawable_amount": "145272",
-   "pool_id": "POOL_FIXTURE"
-  },
-  "poolMetadata": {
-   "name": "Cardanistas StakePool",
-   "ticker": "CARDs"
-  },
-  "poolHistory": [
-   {
-    "active_stake": "11893474091665",
-    "rewards": "1014127756"
-   },
-   {
-    "active_stake": "12039464378394",
-    "rewards": "2838724379"
-   },
-   {
-    "active_stake": "12143826118327",
-    "rewards": "1702399521"
-   },
-   {
-    "active_stake": "12193170929339",
-    "rewards": "3408637951"
-   },
-   {
-    "active_stake": "12167143408166",
-    "rewards": "2007229218"
-   }
-  ],
-  "rewards": [
-   {
-    "amount": "52908"
-   },
-   {
-    "amount": "52389"
-   },
-   {
-    "amount": "28521"
-   },
-   {
-    "amount": "64362"
-   },
-   {
-    "amount": "34718"
-   },
-   {
-    "amount": "70016"
-   },
-   {
-    "amount": "34624"
-   },
-   {
-    "amount": "64356"
-   },
-   {
-    "amount": "64051"
-   },
-   {
-    "amount": "81403"
-   },
-   {
-    "amount": "46433"
-   },
-   {
-    "amount": "70126"
-   },
-   {
-    "amount": "82154"
-   },
-   {
-    "amount": "93984"
-   },
-   {
-    "amount": "82880"
-   },
-   {
-    "amount": "41159"
-   },
-   {
-    "amount": "83118"
-   },
-   {
-    "amount": "46784"
-   },
-   {
-    "amount": "82386"
-   },
-   {
-    "amount": "64622"
-   }
-  ]
+  "adaWallet": 93.633924,
+  "stakedAda": 255.758344,
+  "rewardsAda": 1.367974,
+  "poolName": "Cardanistas StakePool",
+  "poolTicker": "CARDs",
+  "poolApy": "1.86",
+  "totalRewardsEarned": 1.2750909999999998,
+  "generatedAt": "__AGORA__",
+  "source": "Koios"
  }
 }

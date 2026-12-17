@@ -13,9 +13,11 @@ const D = H.loadData();
 const pageJs = page => H.inlineScripts(H.read(page)).join('\n;\n');
 const NEW = {
   portfolioWallet: H.extractIIFE(pageJs('portfolio_analytics.html'), 'initWalletFetch'),
-  poolsWallet: H.extractIIFE(pageJs('pools.html'), 'initWalletFetch'),
-  portfolioCardano: H.extractIIFE(pageJs('portfolio_analytics.html'), 'initCardanoFetch')
+  poolsWallet: H.extractIIFE(pageJs('pools.html'), 'initWalletFetch')
 };
+// O card ADA mudou de fonte (Blockfrost no navegador → cardano.json do robô): não há mais bloco antigo
+// equivalente. O comportamento novo é testado abaixo e em tests/chain.test.js.
+const CARDANO_BLOCK = H.extractIIFE(pageJs('portfolio_analytics.html'), 'initCardanoFetch');
 
 // Globais que cada página de fato LÊ (levantado por varredura em 14/09/2026).
 const PORTFOLIO_READS = ['_liveAaveDebt', '_liveAaveCollateral', '_liveAaveHF', '_liveAaveUsdtApy', '_liveAaveBorrowApy',
@@ -88,28 +90,28 @@ for (const [name, sc] of Object.entries(SCENARIOS)) {
   });
 }
 
-const CARDANO = {
-  'tudo respondendo': {},
-  'endereço 500': { 'blockfrost:address': 'http500' },
-  'conta fora do ar': { 'blockfrost:account': 'network' },
-  'metadata do pool 500': { 'blockfrost:pool-metadata': 'http500' },
-  'histórico do pool 500': { 'blockfrost:pool-history': 'http500' },
-  'rewards 500': { 'blockfrost:rewards': 'http500' }
-};
-for (const [name, fail] of Object.entries(CARDANO)) {
-  test(`portfolio · card do stake ADA · ${name}: DOM e rede idênticos`, async () => {
-    const ids = ['cardano-stake-target'];
-    const old = await S.runBlock(LEG.portfolioCardano, { fail, ids });
-    const neu = await S.runBlock(NEW.portfolioCardano, { fail, ids, withChain: true });
-    assert.deepStrictEqual(neu.doc.snapshot(), old.doc.snapshot());
-    assert.deepStrictEqual(tally(neu.calls), tally(old.calls));
-  });
-}
+test('portfolio · card do stake ADA: preenche os campos a partir do cardano.json', async () => {
+  const ids = ['cardano-stake-target'];
+  const r = await S.runBlock(CARDANO_BLOCK, { ids, withChain: true });
+  assert.deepStrictEqual(r.calls, ['cardano:file']);
+  const snap = r.doc.snapshot();
+  assert.ok(/ADA stake|ADA Stake/i.test(snap['cardano-stake-target'].html), 'card não montou');
+  assert.match(snap['ada-staked-qty'].text, /^\d[\d,]*\.\d+ ADA$/);
+  assert.match(snap['ada-pool-name'].text, /\S/);
+  assert.match(snap['cardano-live-badge'].text, /^● \d{2}\/\d{2}$/, 'badge deve mostrar a data do dado');
+});
 
-test('pools · o bloco Cardano removido não mostrava nada: 5 chamadas e nenhuma escrita na página', async () => {
-  const old = await S.runBlock(LEG.poolsCardano, {});
-  assert.strictEqual(old.calls.filter(c => c.startsWith('blockfrost:')).length, 5);
-  assert.strictEqual(old.doc.touched.size, 0);
+test('portfolio · card do stake ADA: arquivo fora do ar não derruba a página nem mexe nos valores', async () => {
+  const ids = ['cardano-stake-target'];
+  const r = await S.runBlock(CARDANO_BLOCK, { ids, withChain: true, fail: { 'cardano:file': 'http500' } });
+  const snap = r.doc.snapshot();
+  // o card monta com o texto-padrão do HTML; nenhum campo é sobrescrito e o selo continua "● —"
+  assert.strictEqual(snap['ada-staked-qty'].text, '');
+  assert.strictEqual(snap['cardano-live-badge'].text, '');
+  assert.ok(snap['cardano-stake-target'].html.includes('● —'));
+});
+
+test('pools · não tem (e não ganhou) o card do Cardano', () => {
   const html = H.read('pools.html');
   assert.ok(!/id=["']cardano-stake-target["']/.test(html), 'pools.html ganhou onde mostrar o card — reavaliar');
   assert.ok(!html.includes('(function initCardanoFetch()'));

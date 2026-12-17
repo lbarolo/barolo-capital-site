@@ -1,0 +1,48 @@
+name: Saldo e staking de Cardano (cardano.json)
+
+# Busca saldo, stake e recompensas do ADA na Koios (API aberta, sem chave) e commita cardano.json,
+# que o card "ADA Stake" do portfolio_analytics.html lê. O ENDEREÇO NÃO FICA NO REPOSITÓRIO: vem do
+# secret CARDANO_ADDRESS (Settings → Secrets and variables → Actions). O arquivo gerado só tem saldos.
+#
+# POR QUE É UM ROBÔ: antes o navegador chamava a Blockfrost com chave e endereço dentro do código
+# (17/12/2026); a Blockfrost encerra em 31/01/2027 e a Koios não libera CORS para o navegador.
+# Se o secret não existe ou a Koios falha, o robô falha e o site segue com o último arquivo bom.
+
+on:
+  workflow_call:          # chamado pelo dados-diarios.yml — sem cron próprio
+  workflow_dispatch:      # rodar manualmente pela aba Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cardano-update
+  cancel-in-progress: false
+
+jobs:
+  cardano:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Buscar saldo e staking
+        env:
+          CARDANO_ADDRESS: ${{ secrets.CARDANO_ADDRESS }}
+        run: node scripts/fetch-cardano.js
+
+      - name: Commit se houver mudança
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- cardano.json; then
+            echo "Sem mudanças no cardano.json."
+          else
+            git add cardano.json
+            git commit -m "data: saldo e staking de Cardano (automático)"
+            git pull --rebase origin main
+            git push
+          fi

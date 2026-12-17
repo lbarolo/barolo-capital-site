@@ -28,7 +28,7 @@ test('nenhuma chave da Alchemy no código (só o marcador)', () => {
 test('nenhuma chave da Helius no código (só o marcador)', () => {
   assert.deepStrictEqual(hits(/api-key=[0-9a-f]{8}-[0-9a-f]{4}-|HELIUS_KEY\s*=\s*'[0-9a-f]{8}-/i), []);
 });
-// Cardano: aguarda a decisão de como buscar o saldo sem Blockfrost (que encerra em 31/01/2027).
-test('nenhuma chave Blockfrost nem endereço Cardano no código', { todo: 'aguarda a decisão do Cardano' }, () => {
-  assert.deepStrictEqual(hits(/mainnet[A-Za-z0-9]{30,}|addr1q[a-z0-9]{50,}/), []);
+// Cardano: o endereço vive no secret CARDANO_ADDRESS; o site só lê cardano.json (saldos, sem endereço).
+test('nenhuma chave Blockfrost nem endereço Cardano (addr1…/stake1…) no código', () => {
+  assert.deepStrictEqual(hits(/mainnet[A-Za-z0-9]{30,}|addr1[a-z0-9]{50,}|stake1[a-z0-9]{40,}/), []);
 });

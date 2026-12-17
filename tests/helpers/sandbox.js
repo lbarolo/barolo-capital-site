@@ -40,13 +40,7 @@ function route(url, body) {
     if (url.includes('/klend/loans/')) return 'kamino:loan';
     return 'kamino:other';
   }
-  if (url.includes('blockfrost')) {
-    if (url.includes('/addresses/')) return 'blockfrost:address';
-    if (url.includes('/rewards')) return 'blockfrost:rewards';
-    if (url.includes('/metadata')) return 'blockfrost:pool-metadata';
-    if (url.includes('/history')) return 'blockfrost:pool-history';
-    if (url.includes('/accounts/')) return 'blockfrost:account';
-  }
+  if (url.includes('cardano.json')) return 'cardano:file';
   return 'other:' + url;
 }
 
@@ -67,11 +61,8 @@ function payload(R, key) {
     case 'kamino:obligations': return R.kamino.obligations;
     case 'kamino:reserves': return R.kamino.reserves;
     case 'kamino:loan': return R.kamino.loan;
-    case 'blockfrost:address': return R.cardano.address;
-    case 'blockfrost:account': return R.cardano.account;
-    case 'blockfrost:pool-metadata': return R.cardano.poolMetadata;
-    case 'blockfrost:pool-history': return R.cardano.poolHistory;
-    case 'blockfrost:rewards': return R.cardano.rewards;
+    // generatedAt vem como marcador na fixture: vira "agora" para o dado não parecer velho.
+    case 'cardano:file': return Object.assign({}, R.cardano, { generatedAt: R.cardano.generatedAt === '__AGORA__' ? new Date().toISOString() : R.cardano.generatedAt });
   }
   throw new Error('requisição inesperada: ' + key);
 }

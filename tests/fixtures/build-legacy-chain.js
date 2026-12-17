@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-/* Gera tests/fixtures/legacy-chain.js: os blocos de busca on-chain (IIFEs initWalletFetch e
-   initCardanoFetch) de portfolio_analytics.html e pools.html EXATAMENTE como eram antes da
+/* Gera tests/fixtures/legacy-chain.js: os blocos de busca on-chain (IIFE initWalletFetch) de portfolio_analytics.html e pools.html EXATAMENTE como eram antes da
    Fase 2 (commit f4587b5, 14/09/2026), extraídos do git. Guardados como texto: os testes
    executam cada IIFE num sandbox com fetch/document/timers falsos e comparam o que ele faz
    com o que o código novo faz, com as mesmas respostas de rede.
@@ -27,7 +26,7 @@ const out = { commit: COMMIT };
 for (const [key, file] of [['portfolio', 'portfolio_analytics.html'], ['pools', 'pools.html']]) {
   const js = inlineScripts(show(file)).join('\n;\n');
   out[key + 'Wallet'] = iife(js, 'initWalletFetch');
-  out[key + 'Cardano'] = iife(js, 'initCardanoFetch');
+  // Os blocos initCardanoFetch NÃO entram mais: traziam a chave Blockfrost e o endereço ADA (17/12/2026).
   // getLivePrice do pools com o fallback antigo do Jupiter (price.jup.ag). Não mudou entre
   // este commit e o f2b78d5; foi trocado em d666f1d. Usado por tests/prices.test.js.
   if (key === 'pools') out.poolsPrice = extractFunction(js, 'fetchTimeout') + '\n' + extractFunction(js, 'getLivePrice');

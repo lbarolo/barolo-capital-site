@@ -5130,10 +5130,10 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script>
 // ══════════════════════════════════════════════════════════════════
-// BAROLO CAPITAL — CARDANO / ADA STAKE MODULE (Blockfrost)
+// BAROLO CAPITAL — CARDANO / ADA STAKE MODULE (cardano.json, gerado por robô)
 // ══════════════════════════════════════════════════════════════════
 (function initCardanoFetch() {
- // Dados do stake ADA via lib/barolo-chain.js (Blockfrost). A montagem do card é só desta
+ // Dados do stake ADA via lib/barolo-chain.js, que lê cardano.json (robô diário, Koios). A montagem do card é só desta
  // página — é a única que tem #cardano-stake-target (o pools.html buscava e não mostrava nada;
  // o bloco saiu de lá na Fase 2, 14/09/2026).
 
@@ -5143,12 +5143,12 @@ document.addEventListener('DOMContentLoaded',function(){
  // Get ADA price from already-fetched CoinGecko data
  const adaPrice = window._livePrices?.cardano?.usd || null;
  updateCardanoUI({ adaWallet: r.adaWallet, stakedAda: r.stakedAda, rewardsAda: r.rewardsAda,
-   poolName: r.poolName, poolTicker: r.poolTicker, poolApy: r.poolApy, adaPrice });
+   poolName: r.poolName, poolTicker: r.poolTicker, poolApy: r.poolApy, adaPrice, generatedAt: r.generatedAt, stale: r.stale });
  return r;
  }
 
  // ── Update UI ────────────────────────────────────────────────────
- function updateCardanoUI({ adaWallet, stakedAda, rewardsAda, poolName, poolTicker, poolApy, adaPrice }) {
+ function updateCardanoUI({ adaWallet, stakedAda, rewardsAda, poolName, poolTicker, poolApy, adaPrice, generatedAt, stale }) {
  const fmt2 = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
  const fmtA = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
  const setEl = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
@@ -5176,8 +5176,9 @@ document.addEventListener('DOMContentLoaded',function(){
  // Update live indicator
  const liveIndicator = document.getElementById('cardano-live-badge');
  if (liveIndicator) {
- liveIndicator.textContent = '● LIVE';
- liveIndicator.style.color = 'var(--green)';
+ // Dado diário (não é mais ao vivo): mostra a data; amarelo se o robô parou há dias.
+ liveIndicator.textContent = '● ' + (generatedAt ? new Date(generatedAt).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : 'DIÁRIO');
+ liveIndicator.style.color = stale ? 'var(--yellow, #d29922)' : 'var(--green)';
  }
 
  console.log(`[Cardano UI] Updated: wallet=${adaWallet.toFixed(2)}, staked=${stakedAda.toFixed(2)}, rewards=${rewardsAda.toFixed(4)}, pool=${poolTicker}`);

@@ -4,7 +4,7 @@
  * `workflow_dispatch` na hora certa. Uma chamada só dispara o orquestrador, que roda os 5 robôs em ordem.
  * Escrito ANTES do orquestrador (TDD). Cenários:
  *   1. existe, aceita disparo manual/externo (workflow_dispatch);
- *   2. chama os 5 robôs nesta ordem: onchain → networth → briefing → benchmark → mesa;
+ *   2. chama os 6 robôs nesta ordem: onchain → networth → briefing → benchmark → mesa → cardano;
  *   3. um robô que falha não para os seguintes (!cancelled());
  *   4. os segredos chegam a quem usa (RB_TOKEN no onchain, ANTHROPIC_API_KEY no briefing) — secrets: inherit;
  *   5. cada robô aceita ser chamado (workflow_call) e NÃO tem mais cron próprio (evita rodada duplicada atrasada);
@@ -16,7 +16,7 @@ const assert = require('node:assert');
 const fs = require('fs'), path = require('path');
 const W = path.join(__dirname, '..', '.github', 'workflows');
 const read = f => fs.readFileSync(path.join(W, f), 'utf8');
-const ROBOS = ['onchain', 'networth', 'briefing', 'benchmark', 'mesa'];
+const ROBOS = ['onchain', 'networth', 'briefing', 'benchmark', 'mesa', 'cardano'];
 const ORQ = 'dados-diarios.yml';
 
 // blocos de job do orquestrador: { nome: texto }
@@ -35,7 +35,7 @@ test('1. orquestrador existe e aceita disparo externo', () => {
   assert.match(read(ORQ), /^\s*workflow_dispatch:/m);
 });
 
-test('2. chama os 5 robôs em ordem', () => {
+test('2. chama os 6 robôs em ordem', () => {
   const J = jobs(read(ORQ));
   let prev = null;
   for (const r of ROBOS) {

@@ -1,6 +1,6 @@
 name: Dados diários (disparo externo)
 
-# Roda os 5 robôs de dados em ordem: onchain → networth → briefing → benchmark → mesa.
+# Roda os 6 robôs de dados em ordem: onchain → networth → briefing → benchmark → mesa → cardano.
 #
 # POR QUÊ (03/12/2026): o cron do próprio GitHub atrasou 7 a 22 HORAS todos os dias entre 18/11 e 03/12
 # (medido na API de runs), e mudar o minuto não resolve (community #201738). A saída conhecida é um
@@ -72,3 +72,9 @@ jobs:
     needs: [guarda, benchmark]
     if: ${{ !cancelled() && needs.guarda.outputs.skip != 'true' }}
     uses: ./.github/workflows/mesa.yml
+
+  cardano:
+    needs: [guarda, mesa]
+    if: ${{ !cancelled() && needs.guarda.outputs.skip != 'true' }}
+    uses: ./.github/workflows/cardano.yml
+    secrets: inherit
