@@ -38,15 +38,16 @@ registra o que mudou desde ontem, **(3) melhora** o projeto em um passo pequeno 
 - Reintroduzir "não tomar dívida em acumulação": o looping na queda é estratégia dele (corrigido em 25/11/2026).
 - Colocar endereço de carteira ou identificador único em URL. Commitar arquivo que não é da rotina.
 
-## Estado atual (16/12/2026)
-Sem queda forte nas últimas 24h. Regime: zona de fundo, tendência de baixa (score 0,04, F&G 6). Liquidez americana
-neutra (2/5) → piso HF 3 / 2σ. Compra: BTC Excelente (91), SOL Excelente (91), HYPE Excelente (77 — na fronteira),
-ETH Bom (73 — limitado pelos 66% do risco). Venda: Evitar. Pools: melhor = Neutra ETH/USDC, Neutro (42); compras
-escalonadas ETH/SOL/cbBTC caíram para Evitar (31). Empréstimos: looping ETH na AAVE Bom (71; espaço ~US$ 1.002, HF
-7,91); Kamino Evitar (SOL liquida US$ 21,15, abaixo de 2σ). LST Excelente (75). VaR95 30d −50%. CoinGecko US$ 3,14 a
-lançar. Patrimônio ~US$ 5.701, dívida US$ 1.013 (posições de 11/12). Dados no horário (08:02 UTC). 213/213 testes.
+## Estado atual (17/12/2026)
+Sem queda forte nas últimas 24h. Regime: zona de fundo, tendência de baixa (score 0,04, F&G 8). Liquidez americana
+neutra (2/5) → piso HF 3 / 2σ. Compra: BTC Excelente (100), SOL Excelente (100), HYPE Excelente (77 — na fronteira),
+ETH Bom (68 — limitado pelos 66% do risco). Venda: Evitar. Pools: melhor = compras escalonadas ETH/SOL/cbBTC
+empatadas em 44, Neutro. Empréstimos: looping ETH na AAVE Bom (71; espaço ~US$ 1.077, HF 8,25); Kamino Evitar (SOL
+liquida US$ 21,15, abaixo de 2σ). LST Excelente (75). VaR95 30d −49%. CoinGecko US$ 3,27 a lançar. Patrimônio
+~US$ 5.982, dívida US$ 1.013 (posições de 11/12). Dados no horário (08:02 UTC). 214/214 testes.
 
 ## Diário (1 linha por dia, mais recente em cima, manter ~30)
+- 17/12/2026 — **sem mudança de faixa na frente.** BTC 91 → 100 / SOL 91 → 100 / HYPE 77 Excelente · ETH 73 → 68 (segue Bom, 66% do risco) · Venda Evitar · Pools: frente segue Neutro; compras escalonadas ETH/SOL/cbBTC 31 → 44 (Evitar → Neutro) e passaram a ser as melhores · looping ETH 71 Bom (espaço US$ 1.002 → 1.077, HF 7,91 → 8,25) · Kamino Evitar (SOL liquida US$ 21,15) · LST 75 Excelente. F&G 6 → 8. Patrimônio US$ 5.701 → 5.982. Alertas: VaR 30d −50% → −49%; sem alerta novo. Dados no horário.
 - 16/12/2026 — **sem mudança de faixa.** BTC 100 → 91 / SOL 91 / HYPE 77 Excelente · ETH 82 → 73 (segue Bom, 66% do risco) · Venda Evitar · Pools: frente segue Neutro, mas a melhor virou Neutra ETH/USDC (42); compras escalonadas ETH/cbBTC 44 → 31 (Evitar) · looping ETH 71 Bom (espaço US$ 1.020 → 1.002, HF 8,03 → 7,91) · Kamino Evitar (SOL liquida US$ 21,15) · LST 75 Excelente. F&G 5 → 6. Patrimônio US$ 5.778 → 5.701. Alertas: VaR 30d −51% → −50%; sem alerta novo. Dados no horário.
 - 15/12/2026 — **sem mudança de faixa.** ETH 68 → 82 (segue Bom, 66% do risco) · BTC 100 / SOL 100 → 91 / HYPE 77 Excelente · Venda Evitar · Pools: compra escalonada ETH/cbBTC 44 (Neutro); SOL 44 → 31 (Evitar, sem mudar a frente) · looping ETH 71 Bom (espaço US$ 1.090 → 1.020, HF 8,36 → 8,03) · Kamino Evitar (SOL liquida US$ 21,15) · LST 75 Excelente. F&G 6 → 5. Patrimônio US$ 6.037 → 5.778. Alertas: VaR 30d −47% → −51%; sem alerta novo. Dados no horário.
 - 14/12/2026 — **sem mudança de faixa.** ETH 82 → 68 (segue Bom: RSI diário 38, saiu do sobrevendido; 66% do risco) · BTC/SOL 100 / HYPE 77 Excelente · Venda Evitar · Pools: compra escalonada ETH/SOL/cbBTC 44 (Neutro) · looping ETH 71 Bom (espaço US$ 1.111 → 1.090, HF 8,45 → 8,36) · Kamino Evitar (SOL liquida US$ 21,15) · LST 75 Excelente. F&G 7 → 6. Alertas: VaR 30d −48% → −47%; sem alerta novo. Dados no horário.
@@ -148,6 +149,7 @@ dele**.
   patrimônio/briefing de ontem, repetir a mesma receita neles.
 
 ## Histórico da rotina
+- 17/12/2026 — dados no horário; sem item `[auto]` aberto → nada implementado; sem mudança de faixa na frente (sem notificação); repropostos backtest e zona de tolerância.
 - 16/12/2026 — dados no horário; sem item `[auto]` aberto → nada implementado; sem mudança de faixa (sem notificação); repropostos backtest e zona de tolerância.
 - 15/12/2026 — dados no horário; sem item `[auto]` aberto → nada implementado; sem mudança de faixa (sem notificação); repropostos backtest e zona de tolerância.
 - 14/12/2026 — dados no horário; sem item `[auto]` aberto → nada implementado; sem mudança de faixa (sem notificação); repropostos backtest e zona de tolerância.
