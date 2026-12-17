@@ -55,8 +55,13 @@
 - [MÉDIO · Lucas] Dado pessoal em `.md` público (os `.md` saíram do site em 07/11, mas o repo segue público no GitHub): idade ("31 anos"), renda necessária, saúde. Decidir se tira. (22/10/2026)
 - [INFO · Lucas] Login ADM/102030 do index é só client-side e não protege nada; assumir como atalho ou usar StatiCrypt/Cloudflare Access. (22/10/2026)
 - [BAIXA] `sync-emprestimos.yml` ainda em checkout/setup-node v4. (22/10/2026; a parte de SRI/libs lazy foi resolvida em 09/12/2026 — libs agora hospedadas no repo)
-- [MÉDIO · Lucas] Restringir por domínio as chaves Alchemy, Helius e Blockfrost nos painéis de
-  cada provedor (pendente desde 14/09/2026).
+- [ALTO · Lucas] **Chaves e CLAUDE.md no repositório público (17/12/2026)** — em andamento, commits LOCAIS (sem push):
+  1. Chaves novas já criadas (Alchemy com allowlist barolocapital.com.br, Helius). **As antigas ainda funcionam** (testado 17/12): apagar nos painéis no momento do push (Alchemy: app "Lucas's First App"; Helius: chave antiga; Blockfrost: projeto "Barolo Capital").
+  2. Antes do push, criar os secrets em Settings → Secrets and variables → Actions: `ALCHEMY_KEY`, `HELIUS_KEY` e (para o eth-sweep) `SWEEP_WALLETS` (endereços EVM separados por vírgula). Sem eles o `pages.yml` FALHA de propósito em vez de publicar marcador no lugar da chave.
+  3. **Cardano sem decisão:** a Blockfrost encerra a API em 31/01/2027 e a conta não cria projeto novo; Koios e outras APIs públicas não têm CORS no navegador (testado). Caminho proposto: robô diário no servidor (Koios, sem chave) grava `cardano.json`, endereço ADA num secret. Até lá `lib/barolo-chain.js` e a fixture ainda têm a chave Blockfrost e o endereço ADA (teste em `todo` em `tests/segredos.test.js`).
+  4. Histórico do git: decisão sobre reescrever (ver conversa de 17/12); as 101 versões do CLAUDE.md e as chaves antigas seguem nele.
+  5. `MONTHLY_UPDATE_WORKFLOW.md` está no .gitignore mas rastreado (sem segredo dentro); decidir se sai do git.
+  6. A fonte Satoshi hospedada (`fonts/`, @font-face no `ui-polish.css`) ainda não está no git; ao commitar, acrescentar `fonts` em `DIRS` do `build-pages.js` e `woff2` na lista do `pages-build.test.js`, senão a fonte não vai ao ar.
 - [INFO] Repositório dentro do OneDrive (objetos temporários no `.git`) — considerar mover para
   fora do OneDrive (14/09/2026).
 
@@ -73,6 +78,7 @@
 - 22/10/2026 — 1ª varredura completa, método "redução de superfície de ataque" (Anthropic): 3 passes (config padrão · alcance precoce · interação entre configs). Corrigido em `31ad424`. Abertos abaixo.
 
 ## Histórico (mais recente no topo)
+- 17/12/2026 — **chaves fora do código** (`c206c43`): Alchemy e Helius viram marcadores `__ALCHEMY__`/`__HELIUS__` e o `build-pages.js` os troca por secrets só na publicação; CLAUDE.md tirado do git (`61a8d39`); `eth-sweep` lê secrets; `tests/segredos.test.js` barra chave no repositório. Limite honesto: o navegador continua vendo a chave (site estático); quem protege é a allowlist de domínio.
 - 10/11/2026 — **taxa de 1,600% nos swaps rastreada até a extensão Pocket Universe** (coletor `…a40ad9`): confirmada on-chain nas 3 txs do dia, reproduzida em outros usuários do mesmo coletor, zero ocorrências na Arbitrum e 3 de 222 txs na Ethereum — mas bate com o ~1,6% da Solana em 02/10. O risco real é o mecanismo (altera a transação antes da assinatura), não o valor.
 - 07/11/2026 — Pages passa a publicar só os arquivos do site (`edca504`); achado MÉDIO de 22/10 resolvido.
 - 22/10/2026 — varredura de superfície de ataque; 7 correções em `31ad424`, 3 decisões para o Lucas.
