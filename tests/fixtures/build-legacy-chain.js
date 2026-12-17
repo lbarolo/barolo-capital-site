@@ -33,8 +33,7 @@ for (const [key, file] of [['portfolio', 'portfolio_analytics.html'], ['pools', 
   if (key === 'pools') out.poolsPrice = extractFunction(js, 'fetchTimeout') + '\n' + extractFunction(js, 'getLivePrice');
 }
 // Segredos nunca entram na fixture: as chaves antigas (ja revogadas) viram marcadores.
-const scrub = s => s.split(['R_9y5DBqKNR2N', 'apexG8n7'].join('')).join('__ALCHEMY__')
-  .split(['76a7f1e6-fac9-4361', '-a6bb-f7787926c719'].join('')).join('__HELIUS__');
+const scrub = s => s.replace(/(ALCHEMY_KEY\s*=\s*')[^']+/g, '$1__ALCHEMY__').replace(/(HELIUS_KEY\s*=\s*')[^']+/g, '$1__HELIUS__');
 const text = scrub(`/* GERADO por tests/fixtures/build-legacy-chain.js — NÃO EDITAR À MÃO.
    Blocos on-chain LITERAIS do commit ${COMMIT} (antes da Fase 2), como texto. */
 module.exports = ${JSON.stringify(out, null, 1)};
