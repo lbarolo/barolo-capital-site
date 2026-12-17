@@ -36,7 +36,7 @@ function walk(dir) {
 // aqui, na montagem da versão PUBLICADA, vindo de secrets do GitHub. A chave continua visível no
 // DevTools de quem abre o site (é inevitável num site estático): quem protege é a restrição por
 // domínio no painel do provedor. Isto só impede a chave de ficar no repositório e no histórico.
-const SECRETS = { __ALCHEMY__: 'ALCHEMY_KEY', __HELIUS__: 'HELIUS_KEY' };
+const SECRETS = { __ALCHEMY__: 'ALCHEMY_KEY' };
 const SECRET_OK = /^[A-Za-z0-9_-]{8,128}$/;   // formato de chave; barra aspas e qualquer coisa que quebre o JS
 
 function inject(out, env) {

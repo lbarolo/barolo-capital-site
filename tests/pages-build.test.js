@@ -43,18 +43,18 @@ test.after(() => fs.rmSync(out, { recursive: true, force: true }));
 
 test('chaves: o marcador vira o secret na versão publicada, e só lá', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'barolo-keys-'));
-  const ok = build(tmp, { ALCHEMY_KEY: 'chaveAlchemyTeste_01', HELIUS_KEY: 'chave-helius-teste-02' });
+  const ok = build(tmp, { ALCHEMY_KEY: 'chaveAlchemyTeste_01' });
   assert.deepStrictEqual(ok.secrets.unset, []);
   const html = fs.readFileSync(path.join(tmp, 'index.html'), 'utf8');
   assert.ok(html.includes('alchemy.com/' + 'v2/' + 'chaveAlchemyTeste_01') && !html.includes('__ALCHEMY__'));
   assert.ok(!fs.readFileSync(path.join(tmp, 'lib/barolo-chain.js'), 'utf8').includes('__ALCHEMY__'));
-  assert.ok(!fs.readFileSync(path.join(tmp, 'emprestimos.html'), 'utf8').includes('__HELIUS__'));
+  assert.ok(!fs.readFileSync(path.join(tmp, 'emprestimos.html'), 'utf8').includes('helius'), 'a Helius saiu do site em 17/12/2026');
   // sem secret: o marcador fica e o build avisa (no Actions o CLI falha)
   const sem = build(tmp, {});
-  assert.deepStrictEqual(sem.secrets.unset.sort(), ['ALCHEMY_KEY', 'HELIUS_KEY']);
+  assert.deepStrictEqual(sem.secrets.unset.sort(), ['ALCHEMY_KEY']);
   assert.ok(fs.readFileSync(path.join(tmp, 'index.html'), 'utf8').includes('alchemy.com/v2/__ALCHEMY__'));
   // valor com aspas/barras não entra (quebraria o JS da página)
-  const ruim = build(tmp, { ALCHEMY_KEY: "x'; alert(1);//", HELIUS_KEY: 'chave-helius-teste-02' });
+  const ruim = build(tmp, { ALCHEMY_KEY: "x'; alert(1);//" });
   assert.deepStrictEqual(ruim.secrets.invalid, ['ALCHEMY_KEY']);
   assert.ok(!fs.readFileSync(path.join(tmp, 'index.html'), 'utf8').includes('alert(1)'));
 });
