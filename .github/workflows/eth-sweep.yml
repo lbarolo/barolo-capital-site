@@ -23,4 +23,7 @@ jobs:
         with:
           node-version: '22'
       - name: Varrer carteiras
+        env:
+          ALCHEMY_KEY: ${{ secrets.ALCHEMY_KEY }}
+          SWEEP_WALLETS: ${{ secrets.SWEEP_WALLETS }}   # enderecos EVM separados por virgula
         run: node scripts/eth-sweep.js

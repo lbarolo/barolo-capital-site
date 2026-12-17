@@ -15,19 +15,24 @@
    (workflow_dispatch) — o runner do GitHub tem rede.
    Local, se quiser: `node scripts/eth-sweep.js`
 
-   PRIVACIDADE: os enderecos e a key saem do CLAUDE.md (ja versionado), nao ha
-   copia nova aqui. O log imprime saldos por INDICE de carteira, nunca o
-   endereco, e nao grava arquivo nenhum no repo.
+   PRIVACIDADE: no Actions, as carteiras e a key vem dos secrets SWEEP_WALLETS (enderecos
+   separados por virgula) e ALCHEMY_KEY; localmente, se as variaveis nao existirem, le o
+   CLAUDE.md da sua maquina (arquivo privado, fora do git). O log imprime saldos por INDICE
+   de carteira, nunca o endereco, e nao grava arquivo nenhum no repo.
    ════════════════════════════════════════════════════════════════════ */
 const fs = require('fs');
 
-const md = fs.readFileSync(__dirname + '/../CLAUDE.md', 'utf8');
-const WALLETS = [...new Set((md.match(/0x[0-9a-fA-F]{40}/g) || []))]
+let md = '';
+try { md = fs.readFileSync(__dirname + '/../CLAUDE.md', 'utf8'); } catch (e) { /* no Actions o arquivo nao existe */ }
+const isAddr = a => /^0x[0-9a-fA-F]{40}$/.test(a);
+const fromEnv = (process.env.SWEEP_WALLETS || '').split(/[\s,]+/).filter(isAddr);
+const fromMd = [...new Set((md.match(/0x[0-9a-fA-F]{40}/g) || []))]
   .filter(a => md.indexOf('### Carteiras EVM') < md.indexOf(a) &&
                md.indexOf(a) < md.indexOf('### Carteira Solana'));
-const KEY = (md.match(/\|\s*Alchemy\s*\|\s*`([^`]+)`/) || [])[1];
+const WALLETS = fromEnv.length ? [...new Set(fromEnv)] : fromMd;
+const KEY = process.env.ALCHEMY_KEY || (md.match(/\|\s*Alchemy\s*\|\s*`([^`]+)`/) || [])[1];
 
-if (!WALLETS.length || !KEY) { console.error('nao achei carteiras/key no CLAUDE.md'); process.exit(1); }
+if (!WALLETS.length || !KEY) { console.error('faltam carteiras/key: defina os secrets SWEEP_WALLETS e ALCHEMY_KEY (ou rode onde existe o CLAUDE.md)'); process.exit(1); }
 
 // WETH (ERC-20) por rede — ETH embrulhado conta igual como ETH no portfolio.
 // Robinhood Chain fica de fora: nao ha RPC publico confiavel (ver CLAUDE.md).
