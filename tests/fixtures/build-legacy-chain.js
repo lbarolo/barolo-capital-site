@@ -32,9 +32,12 @@ for (const [key, file] of [['portfolio', 'portfolio_analytics.html'], ['pools', 
   // este commit e o f2b78d5; foi trocado em d666f1d. Usado por tests/prices.test.js.
   if (key === 'pools') out.poolsPrice = extractFunction(js, 'fetchTimeout') + '\n' + extractFunction(js, 'getLivePrice');
 }
-const text = `/* GERADO por tests/fixtures/build-legacy-chain.js — NÃO EDITAR À MÃO.
+// Segredos nunca entram na fixture: as chaves antigas (ja revogadas) viram marcadores.
+const scrub = s => s.split(['R_9y5DBqKNR2N', 'apexG8n7'].join('')).join('__ALCHEMY__')
+  .split(['76a7f1e6-fac9-4361', '-a6bb-f7787926c719'].join('')).join('__HELIUS__');
+const text = scrub(`/* GERADO por tests/fixtures/build-legacy-chain.js — NÃO EDITAR À MÃO.
    Blocos on-chain LITERAIS do commit ${COMMIT} (antes da Fase 2), como texto. */
 module.exports = ${JSON.stringify(out, null, 1)};
-`;
+`);
 fs.writeFileSync(path.join(__dirname, 'legacy-chain.js'), text);
 console.log('OK tests/fixtures/legacy-chain.js (' + text.length + ' bytes, commit ' + COMMIT + ')');

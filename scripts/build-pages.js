@@ -32,7 +32,31 @@ function walk(dir) {
     e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
 }
 
-function build(outDir) {
+// Chaves de API que o navegador precisa usar. No repositório ficam só os marcadores; o valor entra
+// aqui, na montagem da versão PUBLICADA, vindo de secrets do GitHub. A chave continua visível no
+// DevTools de quem abre o site (é inevitável num site estático): quem protege é a restrição por
+// domínio no painel do provedor. Isto só impede a chave de ficar no repositório e no histórico.
+const SECRETS = { __ALCHEMY__: 'ALCHEMY_KEY', __HELIUS__: 'HELIUS_KEY' };
+const SECRET_OK = /^[A-Za-z0-9_-]{8,128}$/;   // formato de chave; barra aspas e qualquer coisa que quebre o JS
+
+function inject(out, env) {
+  const used = {}, unset = [], invalid = [];
+  const note = (list, name) => { if (!list.includes(name)) list.push(name); };
+  for (const f of walk(out).filter(f => /\.(html|js)$/.test(f) && !/[\\/]lib[\\/]vendor[\\/]/.test(f))) {
+    let t = fs.readFileSync(f, 'utf8'), changed = false;
+    for (const [mark, name] of Object.entries(SECRETS)) {
+      if (!t.includes(mark)) continue;
+      const v = env[name];
+      if (!v) { note(unset, name); continue; }
+      if (!SECRET_OK.test(v)) { note(invalid, name); continue; }
+      t = t.split(mark).join(v); changed = true; used[name] = (used[name] || 0) + 1;
+    }
+    if (changed) fs.writeFileSync(f, t);
+  }
+  return { used, unset, invalid };
+}
+
+function build(outDir, env = process.env) {
   const out = path.resolve(outDir);
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
@@ -44,7 +68,8 @@ function build(outDir) {
     fs.copyFileSync(src, path.join(out, f));
   }
   for (const d of DIRS) fs.cpSync(path.join(ROOT, d), path.join(out, d), { recursive: true });
-  return { out, missing, files: walk(out) };
+  const secrets = inject(out, env);
+  return { out, missing, files: walk(out), secrets };
 }
 
 // Referências locais (src/href/fetch/strings) a arquivos com extensão do site.
@@ -67,13 +92,19 @@ function brokenRefs(out) {
   return { refs, bad: [...bad] };
 }
 
-module.exports = { FILES, DIRS, ROOT, build, brokenRefs, walk };
+module.exports = { FILES, DIRS, ROOT, SECRETS, build, inject, brokenRefs, walk };
 
 if (require.main === module) {
-  const { out, missing, files } = build(process.argv[2] || '_site');
+  const { out, missing, files, secrets } = build(process.argv[2] || '_site');
   const { refs, bad } = brokenRefs(out);
   const kb = Math.round(files.reduce((s, f) => s + fs.statSync(f).size, 0) / 1024);
   console.log(`_site: ${files.length} arquivos, ${kb} KB, ${refs} referências`);
+  const faltam = secrets.unset.concat(secrets.invalid);
+  if (faltam.length) {
+    const msg = 'Chave(s) sem valor válido: ' + faltam.join(', ') + ' (marcadores ficaram no site). Crie em Settings > Secrets and variables > Actions.';
+    if (process.env.GITHUB_ACTIONS === 'true') { console.error('::error::' + msg); process.exit(1); }   // não publica site quebrado
+    console.warn('AVISO: ' + msg);
+  } else console.log('chaves injetadas: ' + (Object.entries(secrets.used).map(([k, n]) => k + ' x' + n).join(', ') || 'nenhuma'));
   if (missing.length) { console.error('Faltando no repositório: ' + missing.join(', ')); process.exit(1); }
   if (bad.length) { console.error('Referências quebradas:\n  ' + bad.join('\n  ')); process.exit(1); }
 }

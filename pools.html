@@ -2270,7 +2270,7 @@ body, input, button, select, textarea {
 
       // Gas via Alchemy (sem chave Etherscan)
       try {
-        const gasAlch = await fetch('https://eth-mainnet.g.alchemy.com/v2/R_9y5DBqKNR2NapexG8n7', {
+        const gasAlch = await fetch('https://eth-mainnet.g.alchemy.com/v2/__ALCHEMY__', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ jsonrpc:'2.0', id:1, method:'eth_gasPrice', params:[] })

@@ -57,7 +57,13 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - name: Montar _site (falha se faltar arquivo ou houver referencia quebrada)
+      # As chaves de API do navegador NAO ficam no repositorio: o codigo tem marcadores (__ALCHEMY__,
+      # __HELIUS__) e o build troca pelo secret do mesmo nome. Sem o secret o build FALHA aqui, em vez
+      # de publicar um site com marcador no lugar da chave.
+      - name: Montar _site (falha se faltar arquivo, referencia quebrada ou secret)
+        env:
+          ALCHEMY_KEY: ${{ secrets.ALCHEMY_KEY }}
+          HELIUS_KEY: ${{ secrets.HELIUS_KEY }}
         run: node scripts/build-pages.js _site
       - uses: actions/configure-pages@v5
       # O artefato leva o numero da tentativa no nome. Sem isso, "Re-run jobs" sobe um 2o artefato
