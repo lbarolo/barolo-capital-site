@@ -194,7 +194,42 @@ São **US$ 1,79 a menos** pelo mesmo dinheiro em três semanas (−9,1%). Não h
 da operação — ele aporta em reais —, mas se o real seguir nesse caminho a conversa vira o **tamanho
 do aporte em BRL**, não o ritmo. A régua combinada (R$ 50) hoje compra US$ 8,94.
 
-## Estado atual — 11/12/2026, 17h (`asOf` 2026-12-11) — BTC virou WBTC na carteira, OKX zerada, 0,075 ETH na AAVE e 5,70825 SOL na Kamino
+## Estado atual — 18/12/2026 (`asOf` 2026-12-18) — aporte DOBRADO no menor preço de BTC já pago
+
+Duas ordens, o padrão de sempre (fiat → USDT → ativo), mas com **o dobro do valor habitual**:
+
+| Hora | Ordem | Natureza | Entra onde |
+|---|---|---|---|
+| 13:46:37 | USDT/BRL R$ 200 @ 5,6769 | **APORTE** | `contributions` +35,09 (líquido) |
+| 13:48:09 | BTC/USDT @ 45.709 | rotação | `holdings.BTC` +0,00038335 / inv +17,54 |
+
+**Sobram 17,549663 USDT numa ordem limite de SOL** em aberto (palavras dele: *"o que sobrou em USDT
+coloquei uma ordem pra comprar SOL mais baixo"*). Mesmo padrão de 05/12 — aquela era de ETH e acabou
+virando SOL em 11/12. Quando executar será **rotação**, não aporte.
+
+### Números
+| | |
+|---|---:|
+| BTC | 0,01213048 → **0,01251383** · médio 64.890 → **US$ 64.304** (3ª queda seguida) |
+| USDT | 0 → **17,549663** (reservado, não é caixa livre) |
+| Dezembro | 8 aportes, **US$ 626,80** (~R$ 3.000) |
+| Patrimônio líquido | **US$ 6.227** · ROI −30,9% · HF AAVE 8,33 · LTV Kamino 29,7% |
+
+🔹 **US$ 45.709 é o novo mínimo** das 23 compras de BTC — −2,1% contra os 46.666 de 11/12 e
+−25,5% contra os 61.321 de 27/11. Ele **dobrou a dose justamente no fundo**: R$ 200 contra os R$ 100
+das últimas sextas.
+🔹 **Câmbio cedeu pela 2ª vez seguida:** 5,6769 contra 5,7471 (11/12) e 5,9081 (05/12) — −3,9%
+em duas semanas, depois de seis semanas subindo.
+🔹 Taxa da OKX em 0,40% pela **oitava** vez seguida no fiat; no trade saiu a 0,099%.
+
+### ⏳ Pendente no CoinGecko
+Ele avisou *"vou por no coingecko e te mando aqui os prints"*. Em `cgPendingBuys` (qty **bruta**):
+**BTC 0,00038373** (US$ 17,54). Mais o yield a custo zero: ETH +0,00274208 e SOL +0,044932 (US$ 6,69),
+que fica para o fechamento do mês por decisão dele.
+⚠️ O **USDT voltou a ter volume** (17,55 reservados). Se a ordem de SOL demorar mais de uma semana,
+vale readicionar o USDT no CoinGecko — senão o portfólio de lá fica US$ 17,55 menor que o real.
+
+## Estado atual (ANTERIOR) — 11/12/2026, 17h (`asOf` 2026-12-11) — BTC virou WBTC na carteira, OKX zerada, 0,075 ETH na AAVE e 5,70825 SOL na Kamino
 
 - **BTC → WBTC (rotação):** vendeu 0,01137613 BTC na OKX @ 46.713,3 (530,96 USDT, taxa 0,53), sacou 530,75 USDT e trocou no 1inch. Holding BTC = **0,01213048** (walletBalance de WBTC no MCP, carteira AAVE). invested 787,15. WBTC **fora de colateral** por ora. OKX zerada (só BABY, irrelevante). USDT zerado.
 - **AAVE (MCP):** WETH 3,096941689632690497 = principal **3,069959342722521912** + juro **0,026982346910168585** (APY 1,4377%). GHO 451,459262 (juro 2,033937, APY net 5,03%). HF 8,33. Principal GHO segue 450 (o MCP devolve o scaled 449,425 — não trocar).
@@ -1511,6 +1546,7 @@ de set/28-09, que eram rotação de USDT que já era dele). Lançado nos dois lu
 `contributions` do mês ao `invested` da curva, então o retorno de outubro já sai descontado disso.
 
 ## Histórico (mais recente no topo, 1 linha por execução)
+- **18/12/2026** — aporte da sexta **dobrado** (R$ 200) → BTC @45.709, novo mínimo das 23 compras. Sobram 17,55 USDT numa ordem limite de SOL. Médio do BTC 64.890 → 64.304; câmbio cede pela 2ª vez seguida (5,6769). `8559198`.
 - 11/12/2026 17h — BTC da OKX virou WBTC (0,01213048), OKX/USDT zerados, +0,075 ETH AAVE, +5,70825 SOL Kamino; borrow Kamino 11%.
 - **11/12/2026** — aporte da sexta R$ 100 → BTC @46.666 (menor preço já pago) e a ordem limite de ETH realocada para SOL @56,17. Caixa volta a 0,25 USDT, sem ordem aberta. Achado: as 6 compras de 04–05/12 faltavam no `compras.js` — lançadas retroativamente. `374643c` + `a4ea994`.
 - 04/12/2026 — **review + diário da Semana 49**. Sem aporte novo (os 4 de 03–04/12, US$ 352,98, já estavam). AAVE derivada do print e fechando em três conferências (colateral US$ 4.607,62 exato, borrowing power 3.419 vs 3,42K, **HF 8,58**); GHO 451,05 com principal confirmado por fora pelo Fees Paid. Kamino 27,43 / 560,10 @5,43%, **LTV 33,27%**, auto-repay US$ 25,51. ⚠️ **ETH e BTC de 03/12 lançados EM DOBRO no CoinGecko** — excessos de 0,04101200 e 0,00119084, exatamente as duas compras; o SOL fechou com excesso ZERO. `cgMirror` gravado com o que o CoinGecko tem, para o delta negativo servir de alarme; `cgPendingBuys` zerada. ⚠️ Borrow da AAVE na **terceira alta seguida** (4,01% → 6,07% → 7,46%). Diário da Semana 49 registrado em `diario.js` (50 entradas). 🔹 Ele levantou **resistência quântica do BTC** como o driver da queda — primeiro tema técnico a entrar assim no diário.
