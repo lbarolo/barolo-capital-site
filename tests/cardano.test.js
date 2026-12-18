@@ -5,7 +5,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs'), path = require('path');
-const { shape, check } = require('../scripts/fetch-cardano.js');
+const { shape, check, cleanAddress } = require('../scripts/fetch-cardano.js');
 
 const base = {
   addressInfo: { balance: '93633924', stake_address: 'x' },
@@ -61,5 +61,13 @@ test('cardano.json publicado: só saldos — nenhum endereço', () => {
 test('o robô exige o secret e não imprime o endereço', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'fetch-cardano.js'), 'utf8');
   assert.match(src, /process\.env\.CARDANO_ADDRESS/);
-  assert.doesNotMatch(src, /console\.(log|warn|error)\([^)]*\baddr\b/, 'não logar o endereço');
+  // pode logar só o tamanho (addr.length) e o prefixo genérico de 4 letras; nunca o endereço
+  assert.doesNotMatch(src, /console\.(log|warn|error)\([^\n]*\baddr\b(?!\.length|\.slice\(0, 4\))/, 'não logar o endereço');
+});
+
+test('cleanAddress: tira espaço, quebra de linha e aspas do secret colado', () => {
+  assert.equal(cleanAddress('addr1abc\n'), 'addr1abc');
+  assert.equal(cleanAddress('  addr1abc \r\n'), 'addr1abc');
+  assert.equal(cleanAddress('"addr1abc"'), 'addr1abc');
+  assert.equal(cleanAddress(undefined), '');
 });

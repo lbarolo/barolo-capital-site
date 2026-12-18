@@ -65,10 +65,16 @@ function check(o) {
   return o;
 }
 
+// Secret colado no GitHub costuma levar espaço ou quebra de linha no fim (e aspas, se veio de um JSON).
+function cleanAddress(raw) { return String(raw || '').replace(/[\s"']/g, ''); }
+
 async function main() {
-  const addr = process.env.CARDANO_ADDRESS;
-  if (!addr) throw new Error('defina CARDANO_ADDRESS (secret do GitHub)');
-  if (!/^addr1[a-z0-9]{50,120}$/.test(addr)) throw new Error('CARDANO_ADDRESS não parece um endereço Cardano');
+  const raw = process.env.CARDANO_ADDRESS;
+  if (!raw) throw new Error('o secret CARDANO_ADDRESS não existe ou está vazio (Settings → Secrets → Actions)');
+  const addr = cleanAddress(raw);
+  // Diagnóstico sem expor o endereço: só tamanho e prefixo genérico.
+  if (!/^addr1[a-z0-9]{50,120}$/.test(addr)) throw new Error('CARDANO_ADDRESS não parece um endereço Cardano (' + addr.length + ' caracteres, começa com "' + addr.slice(0, 4) + '"; esperado: addr1…, 58 a 110 caracteres)');
+  console.log('endereço aceito (' + addr.length + ' caracteres)');
 
   const tip = (await call('GET', '/tip'))[0];
   const ai = (await call('POST', '/address_info', { _addresses: [addr] }))[0];
@@ -99,5 +105,5 @@ async function main() {
   console.log(`cardano.json OK · carteira ${out.adaWallet.toFixed(2)} · delegado ${out.stakedAda.toFixed(2)} · rewards ${out.rewardsAda.toFixed(4)} · ${out.poolTicker} ${out.poolApy || '—'}% (${history.length} épocas)`);
 }
 
-module.exports = { shape, check };
+module.exports = { shape, check, cleanAddress };
 if (require.main === module) main().catch(e => { console.error('ERRO ' + e.message); process.exit(1); });
