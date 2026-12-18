@@ -106,4 +106,6 @@ async function main() {
 }
 
 module.exports = { shape, check, cleanAddress };
-if (require.main === module) main().catch(e => { console.error('ERRO ' + e.message); process.exit(1); });
+// ::error:: faz a mensagem aparecer na faixa de Annotations do GitHub (legível sem abrir o log).
+// A mensagem nunca leva o endereço: só tamanho, prefixo genérico e o nome da chamada que falhou.
+if (require.main === module) main().catch(e => { console.error('ERRO ' + e.message); console.log('::error title=Cardano::' + String(e.message).replace(/[\r\n]+/g, ' ')); process.exit(1); });
