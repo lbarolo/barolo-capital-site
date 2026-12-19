@@ -36,6 +36,8 @@
 
 ## Achados em aberto
 
+- [ALTA] `scripts/fetch-cardano.js:52` — quando a fonte (Koios, fallback) não traz o nome da pool, o robô grava `poolName: poolId.slice(0,12)+'...'`, ou seja, **o começo do ID da pool de staking ("pool1…") vai para o `cardano.json` publicado**. Isso quebra `tests/cardano.test.js` ("só saldos — nenhum endereço") e o CI fica vermelho em todo push; também expõe um identificador on-chain no site. Evidência: `cardano.json` de 19/12/2026 08:03 UTC (`source: "Koios"`, `poolTicker: "—"`). Correção: nunca usar o `poolId` como nome — cair em `'—'` (ou num rótulo genérico) e regenerar o `cardano.json`. (achado pela Mesa diária em 19/12/2026)
+
 - [ALTA] `scripts/fetch-briefing.js:222-250` — a AAVE só soma `borrow.USDC`; a dívida hoje é **GHO** (450). Evidência: `briefing.json → portfolio.aave` com `debt: 0` e `hf: null` em 24/11/2026 (o card "E daí, pra mim?" do pools.html mostra a AAVE sem dívida, e os juros/mês saem sem os ~US$ 1,50 do GHO). Correção: usar `D.debt.aave` (derivado, soma qualquer token) e somar todos os `borrow.*` no juro mensal, como o `lendingSnapshot` já faz. (achado pela Mesa diária em 25/11/2026)
 
 ### 🔸 BAIXA — CF do WETH na AAVE está em 84%, o site usa 83% (achado em 06/11/2026 pelo `/prints`)
