@@ -1,25 +1,19 @@
 {
- "updated": "2026-12-18T08:02:09.818Z",
- "date": "2026-12-18",
+ "updated": "2026-12-19T08:01:51.719Z",
+ "date": "2026-12-19",
  "source": "preço: coinbase/coinpaprika/coingecko · alternative.me · Bitcoin Lab (via btc-onchain.json) · RSS · narrativa por Claude Haiku",
  "market": {
   "btc": {
-   "price": 44782,
-   "d24": -0.69,
-   "d7": -4.4,
-   "d30": -30.67,
+   "price": 47209,
+   "d24": 5.48,
+   "d7": -0.7,
+   "d30": -25.82,
    "ath": 126080,
-   "athPct": -64.5,
+   "athPct": -62.6,
    "athDate": "2025-10-06",
-   "mcap": 901219200847,
-   "vol": 29635812217,
+   "mcap": 950056405927,
+   "vol": 29529574681,
    "spark": [
-    46266.95,
-    46907.5,
-    46700.96,
-    46624.9,
-    46947.14,
-    47437.44,
     47467.28,
     47653.91,
     48089.92,
@@ -56,26 +50,26 @@
     45839.28,
     44773.93,
     44679.31,
-    44789.54
+    44772.35,
+    44472.86,
+    45275.22,
+    45737.33,
+    45715.36,
+    46905.59,
+    47029.55
    ]
   },
   "eth": {
-   "price": 1429.76,
-   "d24": 1.8,
-   "d7": -1.32,
-   "d30": -20.98,
+   "price": 1574.73,
+   "d24": 10.15,
+   "d7": 7.82,
+   "d30": -12.74,
    "ath": 4946.05,
-   "athPct": -71.1,
+   "athPct": -68.2,
    "athDate": "2025-08-24",
-   "mcap": 174879349111,
-   "vol": 13245046020,
+   "mcap": 192616168945,
+   "vol": 12687170496,
    "spark": [
-    1432.95,
-    1458.69,
-    1440.05,
-    1441.13,
-    1449.09,
-    1456.89,
     1458.87,
     1463.59,
     1471.81,
@@ -112,26 +106,26 @@
     1486.69,
     1435.5,
     1426.49,
-    1427.76
+    1429.71,
+    1438.18,
+    1494.21,
+    1497.99,
+    1514.81,
+    1557.47,
+    1564.78
    ]
   },
   "sol": {
-   "price": 55.59,
-   "d24": -0.84,
-   "d7": -3.59,
-   "d30": -25.57,
+   "price": 60.14,
+   "d24": 8.26,
+   "d7": 3.96,
+   "d30": -19.81,
    "ath": 293.31,
-   "athPct": -81,
+   "athPct": -79.5,
    "athDate": "2025-01-19",
-   "mcap": 33115590152,
-   "vol": 2379248054,
+   "mcap": 35826455715,
+   "vol": 3529156122,
    "spark": [
-    56.66,
-    57.43,
-    56.86,
-    56.15,
-    57.29,
-    57.69,
     57.83,
     58.01,
     57.97,
@@ -168,159 +162,309 @@
     57.65,
     56.02,
     55.46,
-    55.69
+    55.58,
+    55.25,
+    56.21,
+    57.61,
+    57.69,
+    59.81,
+    60.08
    ]
   },
-  "stableMcap": 240850519587
+  "stableMcap": 239352127143
  },
  "fng": {
-  "value": 10,
+  "value": 12,
   "label": "Extreme Fear",
-  "prev": 8
+  "prev": 10
  },
  "broad": {
-  "btcDom": 53.1,
-  "ethDom": 10.3,
-  "altDom": 36.6,
-  "totalMcap": 1693529664758.152,
-  "totalVol": 73486278585.69708,
-  "mcapChange24h": -3.21,
-  "ethBtc": 0.03193,
-  "stableMcap": 240850519587
+  "btcDom": 53.4,
+  "ethDom": 10.8,
+  "altDom": 35.8,
+  "totalMcap": 1783633625678.8215,
+  "totalVol": 72136843668.62834,
+  "mcapChange24h": 1.77,
+  "ethBtc": 0.03336,
+  "stableMcap": 239352127143
  },
  "onchain": {
-  "t": "2026-12-16",
-  "price": 43954,
-  "mvrv": 0.870253,
-  "mvrv_sth": 0.736335,
-  "mvrv_lth": 0.933245,
-  "realized": 50394.03,
-  "realized_sth": 59559.28,
-  "realized_lth": 46992.55,
-  "sopr_lth": 0.544398,
-  "aviv": 0.627131,
-  "cvdd": 52111.25,
-  "balanced": 34856.99,
-  "sma200": 69347.57,
-  "mayer": 0.634
+  "t": "2026-12-17",
+  "price": 45261.58,
+  "mvrv": 0.915002,
+  "mvrv_sth": 0.782733,
+  "mvrv_lth": 0.978723,
+  "realized": 49916.72,
+  "realized_sth": 58351.82,
+  "realized_lth": 46666.82,
+  "sopr_lth": 0.578215,
+  "aviv": 0.660755,
+  "cvdd": 52195.14,
+  "balanced": 34355.01,
+  "sma200": 69204.95,
+  "mayer": 0.654
  },
  "risk": {
-  "score": 0.021,
+  "score": 0.03,
   "label": "fundo / capitulação",
   "components": [
    {
     "key": "MVRV",
-    "v": 0.870253,
-    "s": 0.024
+    "v": 0.915002,
+    "s": 0.04
    },
    {
     "key": "Mayer",
-    "v": 0.634,
-    "s": 0.019
+    "v": 0.654,
+    "s": 0.03
    },
    {
     "key": "STH MVRV",
-    "v": 0.736335,
+    "v": 0.782733,
     "s": 0
    },
    {
     "key": "AVIV",
-    "v": 0.627131,
-    "s": 0.064
+    "v": 0.660755,
+    "s": 0.08
    },
    {
     "key": "SOPR LTH",
-    "v": 0.544398,
+    "v": 0.578215,
     "s": 0
    }
   ]
  },
  "portfolio": {
-  "netWorth": 5904.3,
-  "gross": 6916.58,
-  "stables": 0,
+  "netWorth": 6579.28,
+  "gross": 7574.02,
+  "stables": 17.54,
   "lp": 0,
   "debt": 1012.28,
-  "invested": 10898.97,
-  "roi": -45.8,
-  "move24": 71.16,
-  "move24Pct": 1.22,
+  "invested": 10934.06,
+  "roi": -39.8,
+  "move24": 702.95,
+  "move24Pct": 11.96,
   "aave": {
    "hf": null,
-   "collateral": 4427.26,
+   "collateral": 4877.65,
    "debt": 0,
    "ltv": 0,
    "liqEth": null,
    "dropToLiq": null
   },
   "kamino": {
-   "ltv": 30.4,
+   "ltv": 28.1,
    "liqLtv": 80,
-   "collateral": 1842.6,
+   "collateral": 1994.47,
    "debt": 560.82,
    "liqSol": 20.63,
-   "dropToLiq": 62.9
+   "dropToLiq": 65.7
   },
   "carry": {
    "monthlyInterest": 5.14,
-   "monthlySupply": 9.8
+   "monthlySupply": 10.71
   },
-  "dataAsOf": "2026-12-11"
+  "dataAsOf": "2026-12-18"
  },
  "news": [
   {
+   "source": "The Block",
+   "title": "Bitcoin’s ‘Waystone’ quantum plan drops Tripwire, old BTC wallets move $92 million, and more",
+   "url": "https://www.theblock.co/newsletters/the-daily/2026-12-19-bitcoin-waystone-quantum-plan-drops-tripwireold-btc-wallets-move-92-million-more-crypto-news-456197",
+   "ts": 1797658200000
+  },
+  {
+   "source": "The Block",
+   "title": "SEC staff issues no-action letter letting Equiniti, Bullish convert shares to tokens",
+   "url": "https://www.theblock.co/news/regulation/2026-12-18-sec-staff-issues-no-action-letter-letting-equiniti-bullish-convert-shares-tokens-456203",
+   "ts": 1797631749000
+  },
+  {
    "source": "Cointelegraph",
-   "title": "Ether reclaims No. 2 spot from USDT as Bitcoin slips below $45K",
-   "url": "<![CDATA[https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797578655000
+   "title": "Binance restricts KuCoin transactions following EU sanctions",
+   "url": "<![CDATA[https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797631548000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Here’s what happened in crypto today",
+   "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797631136000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Crypto Thefts Topped a Record $10 Billion in 2026—With North Korea Behind Most of It",
+   "url": "https://decrypt.co/385400/crypto-thefts-record-10-billion-2026-north-korea",
+   "ts": 1797629762000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’",
+   "url": "<![CDATA[https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797629481000
+  },
+  {
+   "source": "The Block",
+   "title": "Binance adds USDC-settled perpetuals for chip stocks, gold and silver",
+   "url": "https://www.theblock.co/news/markets/2026-12-18-binance-adding-usdc-settled-perpetuals-chip-stocks-precious-metals-456186",
+   "ts": 1797628589000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Texas adopts new power grid fees for Bitcoin miners, AI data centers",
+   "url": "<![CDATA[https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797628162000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "French Parliament passes 2027 budget without stablecoin swap tax",
+   "url": "<![CDATA[https://cointelegraph.com/news/france-adopts-2027-budget-stablecoin-tax-crypto-wallet-obligations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797626941000
+  },
+  {
+   "source": "The Block",
+   "title": "Kalshi and five Native American tribes launch prediction-markets consortium",
+   "url": "https://www.theblock.co/news/regulation/2026-12-18-kalshi-and-five-native-american-tribes-launch-prediction-markets-consortium-456187",
+   "ts": 1797626889000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "SEC staff grants relief for Bullish, Equiniti stock tokenization",
+   "url": "<![CDATA[https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797626523000
+  },
+  {
+   "source": "Decrypt",
+   "title": "13 Years Ago, a Bitcoin Meme Was Born: Who Is Still HODLing?",
+   "url": "https://decrypt.co/385392/13-years-ago-bitcoin-meme-born-who-still-hodling",
+   "ts": 1797622562000
+  },
+  {
+   "source": "The Block",
+   "title": "‘Serial liar’: Witkoff and Justin Sun continue to clash over World Liberty’s USD1 stablecoin",
+   "url": "https://www.theblock.co/news/business/2026-12-18-justin-sun-usd1-not-safe-witkoff-world-liberty-stablecoin-456171",
+   "ts": 1797617172000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Coinbase Drops Identity Verification Provider After Customer Data Breach",
+   "url": "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach",
+   "ts": 1797616323000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
+   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797615644000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Bitcoin Whale Moves $23 Million in BTC After 15 Years of Dormancy",
+   "url": "https://decrypt.co/385375/bitcoin-whale-moves-23-million-btc-15-years-dormancy",
+   "ts": 1797613724000
+  },
+  {
+   "source": "The Block",
+   "title": "Ethereum developers dump 20 Hegota proposals to prioritize post-quantum security",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-18-ethereum-developers-dump-20-hegota-proposals-prioritize-post-quantum-security-456159",
+   "ts": 1797612835000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitget secures Dubai license for spot and margin crypto trading",
+   "url": "<![CDATA[https://cointelegraph.com/news/bitget-receives-full-vasp-license-dubais-vara?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797604531000
+  },
+  {
+   "source": "The Block",
+   "title": "Standard Chartered sticks with bullish Arbitrum outlook despite crypto selloff",
+   "url": "https://www.theblock.co/news/markets/2026-12-18-standard-chartered-sticks-with-bullish-arbitrum-outlook-despite-crypto-selloff-456108",
+   "ts": 1797602400000
+  },
+  {
+   "source": "The Block",
+   "title": "Bittensor moves validators to post-quantum signatures, can activate emergency switch in under five minutes",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-18-bittensor-moves-validators-to-post-quantum-signatures-can-activate-emergency-switch-in-under-five-minutes-456121",
+   "ts": 1797602400000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "World Liberty Financial agrees to pay $36.5K in Justin Sun legal costs",
+   "url": "<![CDATA[https://cointelegraph.com/news/world-liberty-pay-365k-justin-sun-legal-fees?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797601907000
+  },
+  {
+   "source": "Decrypt",
+   "title": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
+   "url": "https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi",
+   "ts": 1797599916000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Morning Minute: Anthropic Offers $100M to Test Claude’s Biology Ideas",
+   "url": "https://decrypt.co/385368/morning-minute-anthropic-offers-100m-to-test-claudes-biology-ideas",
+   "ts": 1797599263000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Why Bitcoin's $40K Zone Is 'A Level to Watch Rather Than a Line to Defend'",
+   "url": "https://decrypt.co/385365/why-bitcoins-40k-zone-is-a-level-to-watch-rather-than-a-line-to-defend",
+   "ts": 1797598558000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Aave weighs $53M treasury contribution to clear Kelp debt on Ethereum",
+   "url": "<![CDATA[https://cointelegraph.com/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797595207000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Bitcoin Developers Drop 'Tripwire' in Revised Quantum-Era Upgrade Plan Dubbed 'Waystone'",
+   "url": "https://decrypt.co/385362/bitcoin-developers-drop-tripwire-in-revised-quantum-era-upgrade-plan-dubbed-waystone",
+   "ts": 1797594030000
+  },
+  {
+   "source": "The Block",
+   "title": "Japan’s ruling parties propose easing tax reporting for trust-type stablecoins, paving the way for open onchain circulation",
+   "url": "https://www.theblock.co/news/regulation/2026-12-18-japan-tax-reporting-trust-type-stablecoins-456092",
+   "ts": 1797592626000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "OKX credits regulated derivatives for its European volume surge",
+   "url": "<![CDATA[https://cointelegraph.com/news/perps-okx-22x-surge-europe-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797591797000
+  },
+  {
+   "source": "The Block",
+   "title": "Four dormant Bitcoin addresses move nearly $92 million in BTC for the first time in over a decade",
+   "url": "https://www.theblock.co/news/markets/2026-12-18-four-dormant-bitcoin-addresses-move-nearly-92-million-in-btc-for-the-first-time-in-over-a-decade-456093",
+   "ts": 1797590528000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Lutnick Expects Indictment 'Very Soon' for Alice Huang, Woman at Center of Nvidia Scandal",
+   "url": "https://decrypt.co/385359/lutnick-expects-indictment-very-soon-for-alice-huang-woman-at-center-of-nvidia-scandal",
+   "ts": 1797589862000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitcoin developers unveil ‘Waystone’ to protect BTC from quantum theft",
+   "url": "<![CDATA[https://cointelegraph.com/news/bitcoin-developers-controversial-quantum-security-plan-waystone?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797587659000
+  },
+  {
+   "source": "The Block",
+   "title": "FBI says TraderTraitor used fake company to target crypto firms as North Korean thefts near $8 billion",
+   "url": "https://www.theblock.co/news/regulation/2026-12-18-fbi-tradertraitor-fake-company-north-korean-thefts-456080",
+   "ts": 1797585596000
   },
   {
    "source": "The Block",
    "title": "Jack Dorsey’s Block to pay $964 million to settle DOJ anti-money laundering charges",
    "url": "https://www.theblock.co/news/regulation/2026-12-18-jack-dorsey-block-settle-charges-456074",
    "ts": 1797574359000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Here’s what happened in crypto today",
-   "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797573600000
-  },
-  {
-   "source": "The Block",
-   "title": "JPMorgan says quantum fears turn bitcoin traders ‘extremely bearish’, Justin Drake warns of a more serious cryptographic attack, and more",
-   "url": "https://www.theblock.co/newsletters/the-daily/2026-12-18-jpmorgan-quantum-bitcoin-traders-extremely-bearish-justin-drake-warns-more-serious-cryptographic-attack-crypto-news-456033",
-   "ts": 1797572400000
-  },
-  {
-   "source": "The Block",
-   "title": "Bitcoin developers publish revised ‘Waystone’ quantum upgrade proposal following community pushback",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053",
-   "ts": 1797569053000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Crypto firms make case for flexibility in Ethereum’s quantum upgrade",
-   "url": "<![CDATA[https://cointelegraph.com/news/crypto-firms-make-case-for-flexibility-in-ethereums-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797569026000
-  },
-  {
-   "source": "The Block",
-   "title": "‘No longer just a crypto company’: Coinbase CEO Brian Armstrong declares agentic finance as new strategy focus",
-   "url": "https://www.theblock.co/news/business/2026-12-17-coinbase-ceo-brian-armstrong-declares-agentic-finance-456043",
-   "ts": 1797561409000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Coinbase joins OKX in offering retail perpetual futures in Australia",
-   "url": "<![CDATA[https://cointelegraph.com/news/coinbase-joins-okx-in-offering-retail-perpetual-futures-in-australia?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797558314000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Block agrees to $964M penalty over Cash App anti-money laundering failures",
-   "url": "<![CDATA[https://cointelegraph.com/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797553082000
   },
   {
    "source": "Decrypt",
@@ -335,154 +479,10 @@
    "ts": 1797547273000
   },
   {
-   "source": "Cointelegraph",
-   "title": "North Korean hackers’ record $8B haul, AI IPOs could hit crypto: Asia Express",
-   "url": "<![CDATA[https://cointelegraph.com/magazine/north-korean-hackers-record-8b-haul-ai-ipos-could-hit-crypto-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797544948000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Base forms quantum security group with Coinbase, Ledger and Uniswap",
-   "url": "<![CDATA[https://cointelegraph.com/news/base-forms-quantum-security-group-with-coinbase-ledger-and-uniswap?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797543848000
-  },
-  {
    "source": "Decrypt",
    "title": "Senate Panel Threatens to Compel Nvidia’s Board Chair to Testify Over AI Chip Exports to China",
    "url": "https://decrypt.co/385333/senate-panel-threatens-nvidia-board-testify-ai-chip-exports-china",
    "ts": 1797543352000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Japan’s megabanks near stablecoin trading approval: Report",
-   "url": "<![CDATA[https://cointelegraph.com/news/japans-megabanks-stablecoin-trading-approval-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797540943000
-  },
-  {
-   "source": "The Block",
-   "title": "JPMorgan says bitcoin positioning turns ‘extremely bearish’ amid quantum fears",
-   "url": "https://www.theblock.co/news/markets/2026-12-17-jpmorgan-says-bitcoin-positioning-turns-extremely-bearish-amid-quantum-fears-456018",
-   "ts": 1797538920000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Brazil’s Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack",
-   "url": "https://decrypt.co/385319/brazil-mercado-bitcoin-reopens-crypto-withdrawals-six-weeks-after-hack",
-   "ts": 1797537941000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "S&P ranks Ethereum lowest risk for DeFi lending, ahead of Solana and Base",
-   "url": "<![CDATA[https://cointelegraph.com/news/sp-ranks-ethereum-lowest-risk-defi-lending-solana-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797537906000
-  },
-  {
-   "source": "The Block",
-   "title": "Binance lays out post-quantum plan with infrastructure upgrades, wallet migration and $10M funding",
-   "url": "https://www.theblock.co/news/business/2026-12-17-binance-post-quantum-plan-infrastructure-upgrades-wallet-migration-10m-funding-456008",
-   "ts": 1797534528000
-  },
-  {
-   "source": "Decrypt",
-   "title": "The SEC Just Blessed DeFi Lending—Without Writing a Rule",
-   "url": "https://decrypt.co/385310/sec-just-blessed-defi-lending-without-writing-rule",
-   "ts": 1797533163000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Russia, Brazil move to close gaps in crypto regulation",
-   "url": "<![CDATA[https://cointelegraph.com/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797533133000
-  },
-  {
-   "source": "The Block",
-   "title": "Ondo Perps adopts Chainlink Data Streams for 16 US stock perps, including Apple, Coinbase and Tesla",
-   "url": "https://www.theblock.co/news/business/2026-12-17-ondo-perps-chainlink-data-streams-us-stock-perpetuals-455969",
-   "ts": 1797530702000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Bitcoin Bounces But Fear Index Stays Low: Is a Double Bottom Forming?",
-   "url": "https://decrypt.co/385303/bitcoin-bounces-fear-index-double-bottom-forming",
-   "ts": 1797530518000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Bitcoin holds above $45K as tech stocks rally, ECB raises rates",
-   "url": "<![CDATA[https://cointelegraph.com/news/bitcoin-reclaims-45k-tech-stocks-rally-ecb-raises-rates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797528938000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Crypto lobby resets Washington strategy as Democrats take Congress",
-   "url": "<![CDATA[https://cointelegraph.com/news/crypto-advocacy-groups-seek-to-depoliticize-industry-after-us-midterms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797527526000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Kraken's Parent Unveils New Way to Buy Into Private Companies Before They IPO",
-   "url": "https://decrypt.co/385301/kraken-parent-xpo-buy-into-private-companies-before-ipo",
-   "ts": 1797527165000
-  },
-  {
-   "source": "The Block",
-   "title": "Bitcoin Fell 32%. Tokenized Assets Grew 65%",
-   "url": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-17-bitcoin-fell-32-tokenized-assets-grew-65-455688",
-   "ts": 1797526800000
-  },
-  {
-   "source": "The Block",
-   "title": "Eigen Labs proposes ending token inflation and scaling back crypto operations to focus on AI",
-   "url": "https://www.theblock.co/news/markets/2026-12-17-eigen-labs-proposes-ending-token-inflation-scaling-back-crypto-operations-focus-on-ai-455974",
-   "ts": 1797526502000
-  },
-  {
-   "source": "The Block",
-   "title": "Ethereum earns top score in S&P Global blockchain risk report, Base ranks last",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-earns-top-score-sp-global-blockchain-risk-report-base-ranks-last-455943",
-   "ts": 1797524897000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Ethereum Foundation Found a 'Much More Devastating Attack' on Bitcoin's Cryptography",
-   "url": "https://decrypt.co/385298/ethereum-foundation-much-more-devastating-attack-cryptography-bitcoin",
-   "ts": 1797524818000
-  },
-  {
-   "source": "The Block",
-   "title": "Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million",
-   "url": "https://www.theblock.co/news/markets/2026-12-17-bitcoin-rebounds-above-45000-24-hour-liquidations-top-500-million-455966",
-   "ts": 1797524422000
-  },
-  {
-   "source": "The Block",
-   "title": "CleanSpark sells 7,442 BTC and secures 585 MW in Texas from ERCOT",
-   "url": "https://www.theblock.co/news/business/2026-12-17-cleanspark-ercot-585-mw-sells-7442-btc-455953",
-   "ts": 1797523295000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Morning Minute: AI Takes Aim at Bitcoin’s Cryptography",
-   "url": "https://decrypt.co/385273/morning-minute-ai-bitcoin-cryptography",
-   "ts": 1797521254000
-  },
-  {
-   "source": "Decrypt",
-   "title": "From Reading Lips to Guessing PINs: GPT-6.3 Astra Is Getting Creepy",
-   "url": "https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy",
-   "ts": 1797459302000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Chinese Researcher Uses OpenAI to Attack Bitcoin's Cryptography—Should Holders Be Worried?",
-   "url": "https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography",
-   "ts": 1797453363000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Anthropic Refuses to Share Full AI Safety Report With UK Lawmakers, Even in Confidence",
-   "url": "https://decrypt.co/385254/anthropic-refuses-share-full-ai-safety-report-uk-lawmakers",
-   "ts": 1797450363000
   }
  ],
  "narrative": null
