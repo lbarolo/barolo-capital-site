@@ -1,25 +1,19 @@
 {
- "updated": "2026-12-19T08:01:51.719Z",
- "date": "2026-12-19",
+ "updated": "2026-12-20T08:01:58.685Z",
+ "date": "2026-12-20",
  "source": "preço: coinbase/coinpaprika/coingecko · alternative.me · Bitcoin Lab (via btc-onchain.json) · RSS · narrativa por Claude Haiku",
  "market": {
   "btc": {
-   "price": 47209,
-   "d24": 5.48,
-   "d7": -0.7,
-   "d30": -25.82,
+   "price": 46533,
+   "d24": -1.54,
+   "d7": -3.75,
+   "d30": -24.94,
    "ath": 126080,
-   "athPct": -62.6,
+   "athPct": -63.1,
    "athDate": "2025-10-06",
-   "mcap": 950056405927,
-   "vol": 29529574681,
+   "mcap": 936519726542,
+   "vol": 15443208768,
    "spark": [
-    47467.28,
-    47653.91,
-    48089.92,
-    47766.9,
-    47613.85,
-    47944.64,
     48627.37,
     47666.67,
     47832,
@@ -56,26 +50,26 @@
     45737.33,
     45715.36,
     46905.59,
-    47029.55
+    47217.71,
+    47184.54,
+    47224.75,
+    46901.31,
+    47042.9,
+    46459.51,
+    46500.29
    ]
   },
   "eth": {
-   "price": 1574.73,
-   "d24": 10.15,
-   "d7": 7.82,
-   "d30": -12.74,
+   "price": 1550.27,
+   "d24": -1.56,
+   "d7": 4.34,
+   "d30": -11.31,
    "ath": 4946.05,
-   "athPct": -68.2,
+   "athPct": -68.7,
    "athDate": "2025-08-24",
-   "mcap": 192616168945,
-   "vol": 12687170496,
+   "mcap": 189649681725,
+   "vol": 5849816144,
    "spark": [
-    1458.87,
-    1463.59,
-    1471.81,
-    1463.49,
-    1458.02,
-    1470.46,
     1492.44,
     1474.11,
     1480.97,
@@ -112,26 +106,26 @@
     1497.99,
     1514.81,
     1557.47,
-    1564.78
+    1574.92,
+    1562.3,
+    1562.21,
+    1543.33,
+    1563.25,
+    1546.69,
+    1546.26
    ]
   },
   "sol": {
-   "price": 60.14,
-   "d24": 8.26,
-   "d7": 3.96,
-   "d30": -19.81,
+   "price": 59.68,
+   "d24": -0.84,
+   "d7": 2.9,
+   "d30": -18.04,
    "ath": 293.31,
-   "athPct": -79.5,
+   "athPct": -79.7,
    "athDate": "2025-01-19",
-   "mcap": 35826455715,
-   "vol": 3529156122,
+   "mcap": 35563435621,
+   "vol": 1697060444,
    "spark": [
-    57.83,
-    58.01,
-    57.97,
-    57.64,
-    57.09,
-    57.54,
     58.21,
     57.46,
     57.67,
@@ -168,106 +162,142 @@
     57.61,
     57.69,
     59.81,
-    60.08
+    60.15,
+    60.45,
+    60.27,
+    59.83,
+    60.26,
+    59.41,
+    59.47
    ]
   },
-  "stableMcap": 239352127143
+  "stableMcap": 239436041125
  },
  "fng": {
-  "value": 12,
+  "value": 13,
   "label": "Extreme Fear",
-  "prev": 10
+  "prev": 12
  },
  "broad": {
-  "btcDom": 53.4,
-  "ethDom": 10.8,
-  "altDom": 35.8,
-  "totalMcap": 1783633625678.8215,
-  "totalVol": 72136843668.62834,
-  "mcapChange24h": 1.77,
-  "ethBtc": 0.03336,
-  "stableMcap": 239352127143
+  "btcDom": 54.2,
+  "ethDom": 11,
+  "altDom": 34.8,
+  "totalMcap": 1728328539283.9614,
+  "totalVol": 37977772202.47305,
+  "mcapChange24h": -5.29,
+  "ethBtc": 0.03332,
+  "stableMcap": 239436041125
  },
  "onchain": {
-  "t": "2026-12-17",
-  "price": 45261.58,
-  "mvrv": 0.915002,
-  "mvrv_sth": 0.782733,
-  "mvrv_lth": 0.978723,
-  "realized": 49916.72,
-  "realized_sth": 58351.82,
-  "realized_lth": 46666.82,
-  "sopr_lth": 0.578215,
-  "aviv": 0.660755,
-  "cvdd": 52195.14,
-  "balanced": 34355.01,
-  "sma200": 69204.95,
-  "mayer": 0.654
+  "t": "2026-12-18",
+  "price": 44992.65,
+  "mvrv": 0.91604,
+  "mvrv_sth": 0.786532,
+  "mvrv_lth": 0.978731,
+  "realized": 49868.68,
+  "realized_sth": 58079.89,
+  "realized_lth": 46674.43,
+  "sopr_lth": 0.937618,
+  "aviv": 0.662462,
+  "cvdd": 52297.87,
+  "balanced": 34276.7,
+  "sma200": 69068.56,
+  "mayer": 0.651
  },
  "risk": {
-  "score": 0.03,
+  "score": 0.037,
   "label": "fundo / capitulação",
   "components": [
    {
     "key": "MVRV",
-    "v": 0.915002,
+    "v": 0.91604,
     "s": 0.04
    },
    {
     "key": "Mayer",
-    "v": 0.654,
-    "s": 0.03
+    "v": 0.651,
+    "s": 0.028
    },
    {
     "key": "STH MVRV",
-    "v": 0.782733,
+    "v": 0.786532,
     "s": 0
    },
    {
     "key": "AVIV",
-    "v": 0.660755,
-    "s": 0.08
+    "v": 0.662462,
+    "s": 0.081
    },
    {
     "key": "SOPR LTH",
-    "v": 0.578215,
-    "s": 0
+    "v": 0.937618,
+    "s": 0.034
    }
   ]
  },
  "portfolio": {
-  "netWorth": 6579.28,
-  "gross": 7574.02,
-  "stables": 17.54,
+  "netWorth": 6475.61,
+  "gross": 7470.36,
+  "stables": 17.53,
   "lp": 0,
   "debt": 1012.28,
   "invested": 10934.06,
-  "roi": -39.8,
-  "move24": 702.95,
-  "move24Pct": 11.96,
+  "roi": -40.8,
+  "move24": -81.89,
+  "move24Pct": -1.25,
   "aave": {
    "hf": null,
-   "collateral": 4877.65,
+   "collateral": 4799.86,
    "debt": 0,
    "ltv": 0,
    "liqEth": null,
    "dropToLiq": null
   },
   "kamino": {
-   "ltv": 28.1,
+   "ltv": 28.3,
    "liqLtv": 80,
-   "collateral": 1994.47,
+   "collateral": 1978.55,
    "debt": 560.82,
    "liqSol": 20.63,
-   "dropToLiq": 65.7
+   "dropToLiq": 65.4
   },
   "carry": {
    "monthlyInterest": 5.14,
-   "monthlySupply": 10.71
+   "monthlySupply": 10.57
   },
   "dataAsOf": "2026-12-18"
  },
  "news": [
+  {
+   "source": "Cointelegraph",
+   "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
+   "url": "<![CDATA[https://cointelegraph.com/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797752580000
+  },
+  {
+   "source": "The Block",
+   "title": "Canton Network activates post-quantum signatures 11 days after fast-tracking rollout",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-11-days-after-fast-tracking-rollout-456221",
+   "ts": 1797721733000
+  },
+  {
+   "source": "The Block",
+   "title": "Audited DeFi protocols Panoptic and EVAA lose over $1.5 million in separate exploits",
+   "url": "https://www.theblock.co/news/defi/2026-12-19-audited-defi-protocols-panoptic-and-evaa-lose-over-1-5-million-in-separate-exploits-456225",
+   "ts": 1797716854000
+  },
+  {
+   "source": "The Block",
+   "title": "Gala Games hacker nets $4.5 million in exploit that researcher links to recent Fusionist attack",
+   "url": "https://www.theblock.co/news/defi/2026-12-19-gala-games-hacker-nets-4-5-million-in-exploit-that-researcher-links-to-recent-fusionist-attack-456215",
+   "ts": 1797705141000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027",
+   "url": "https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027",
+   "ts": 1797692463000
+  },
   {
    "source": "The Block",
    "title": "Bitcoin’s ‘Waystone’ quantum plan drops Tripwire, old BTC wallets move $92 million, and more",
@@ -437,52 +467,10 @@
    "ts": 1797591797000
   },
   {
-   "source": "The Block",
-   "title": "Four dormant Bitcoin addresses move nearly $92 million in BTC for the first time in over a decade",
-   "url": "https://www.theblock.co/news/markets/2026-12-18-four-dormant-bitcoin-addresses-move-nearly-92-million-in-btc-for-the-first-time-in-over-a-decade-456093",
-   "ts": 1797590528000
-  },
-  {
    "source": "Decrypt",
    "title": "Lutnick Expects Indictment 'Very Soon' for Alice Huang, Woman at Center of Nvidia Scandal",
    "url": "https://decrypt.co/385359/lutnick-expects-indictment-very-soon-for-alice-huang-woman-at-center-of-nvidia-scandal",
    "ts": 1797589862000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Bitcoin developers unveil ‘Waystone’ to protect BTC from quantum theft",
-   "url": "<![CDATA[https://cointelegraph.com/news/bitcoin-developers-controversial-quantum-security-plan-waystone?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797587659000
-  },
-  {
-   "source": "The Block",
-   "title": "FBI says TraderTraitor used fake company to target crypto firms as North Korean thefts near $8 billion",
-   "url": "https://www.theblock.co/news/regulation/2026-12-18-fbi-tradertraitor-fake-company-north-korean-thefts-456080",
-   "ts": 1797585596000
-  },
-  {
-   "source": "The Block",
-   "title": "Jack Dorsey’s Block to pay $964 million to settle DOJ anti-money laundering charges",
-   "url": "https://www.theblock.co/news/regulation/2026-12-18-jack-dorsey-block-settle-charges-456074",
-   "ts": 1797574359000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Ledger Customer Data Exposed Again, This Time Through Bitcoin Wallet Maker’s Reviews Vendor",
-   "url": "https://decrypt.co/385337/ledger-customer-data-exposed-bitcoin-wallet-yotpo-breach",
-   "ts": 1797548381000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Jack Dorsey's Block to Pay Nearly $1 Billion Over Cash App's Money-Laundering Failures",
-   "url": "https://decrypt.co/385348/jack-dorsey-block-pay-nearly-1-billion-cash-app-money-laundering-failures",
-   "ts": 1797547273000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Senate Panel Threatens to Compel Nvidia’s Board Chair to Testify Over AI Chip Exports to China",
-   "url": "https://decrypt.co/385333/senate-panel-threatens-nvidia-board-testify-ai-chip-exports-china",
-   "ts": 1797543352000
   }
  ],
  "narrative": null
