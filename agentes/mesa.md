@@ -38,17 +38,19 @@ registra o que mudou desde ontem, **(3) melhora** o projeto em um passo pequeno 
 - Reintroduzir "não tomar dívida em acumulação": o looping na queda é estratégia dele (corrigido em 25/11/2026).
 - Colocar endereço de carteira ou identificador único em URL. Commitar arquivo que não é da rotina.
 
-## Estado atual (21/12/2026)
-Sem queda forte nas últimas 24h. Regime: zona de fundo, tendência de baixa (score 0,04, F&G 14). Liquidez americana segue
-**sem leitura** (FRED fora, 2º dia) → piso neutro HF 3 / 2σ. Compra: BTC Excelente (86), SOL Excelente (86), HYPE
-Excelente (77 — fronteira), ETH Bom (68 — 67% do risco). Venda: Evitar. **Pools: Neutra ETH/USDC subiu para Bom (67)** —
-preço andou −10% em 30d (exatamente no corte) e a taxa paga o LVR (75% contra 81% de empate); compra escalonada cbBTC 44
-Neutro; escalonadas ETH/SOL 31 Evitar. Empréstimos: looping ETH Bom (88; espaço ~US$ 1.128, HF 8,42); Kamino Evitar
-(SOL liquida US$ 21,16). LST Excelente (75). VaR95 30d −45%. CoinGecko US$ 5,78 a lançar. Patrimônio ~US$ 6.164, dívida
-US$ 1.014 (posições de 18/12). Dados no horário (08:02 UTC). `npm test` 222/222 verde (teste do Cardano voltou a passar).
-AAVE no relatório veio do data.js (fonte "AAVE data.js"), não ao vivo.
+## Estado atual (22/12/2026)
+Sem queda forte nas últimas 24h. Regime: zona de fundo, tendência de baixa (score 0,23, F&G 12, MVRV 0,92). O score subiu de
+0,04 por um pico de um dia no SOPR LTH (3,08 em 20/12; já 0,53 em 21/12): deve voltar, não é virada. Liquidez americana
+**voltou a ter leitura**: neutra (2 de 5) → piso HF 3 / 2σ. Compra: BTC Excelente (100), SOL Excelente (86), HYPE Excelente
+(77, fronteira), ETH Bom (68, 66% do risco). Venda: Evitar. Pools: Neutro (escalonadas SOL e cbBTC 44; Neutra ETH/USDC 42).
+Empréstimos: looping ETH Bom (88; espaço ~US$ 1.108, HF 8,32 estimado); Kamino Evitar (1,54σ, SOL liquida US$ 21,16, borrow
+9,19%). LST Neutro (50; ganho de US$ 27/ano). VaR95 30d −48%. CoinGecko US$ 5,68 a lançar. Patrimônio ~US$ 6.093, dívida
+US$ 1.014. Dados no horário (08:03 UTC). `npm test` 222/222. A leitura rodou com um `data.js` ainda não commitado por outra
+sessão (review de 18/12).
+⚠️ **AAVE não é lida ao vivo no relatório e o histórico de vereditos parou em 17/12** (causa e proposta no Backlog).
 
 ## Diário (1 linha por dia, mais recente em cima, manter ~30)
+- 22/12/2026 — **Pools Bom → Neutro** (Neutra ETH/USDC 67 → 42: ETH andou −16% em 30d, acima do corte de 10%) e **LST Excelente → Neutro** (75 → 50: ganho caiu para US$ 27/ano, corte US$ 30). BTC 86 → 100 / SOL 86 / HYPE 77 Excelente · ETH 68 Bom (66% do risco) · Venda Evitar · looping ETH 88 Bom (espaço US$ 1.128 → 1.108, HF 8,42 → 8,32) · Kamino Evitar (1,54σ, SOL liquida US$ 21,16). F&G 14 → 12. Patrimônio US$ 6.164 → 6.093. Alertas: **resolvido** liquidez sem leitura (neutra, 2/5); borrow da Kamino a 9,19%; VaR 30d −45% → −48%; CoinGecko US$ 5,78 → 5,68. Dados no horário, mas **AAVE sem leitura ao vivo** e histórico de vereditos parado desde 17/12.
 - 21/12/2026 — **Pools Neutro → Bom** (Neutra ETH/USDC 42 → 67: ETH andou −10% em 30d, bem no corte, e a taxa passou a pagar o LVR; fronteira, pode voltar). BTC/SOL 86 / HYPE 77 Excelente · ETH 68 Bom (67% do risco) · Venda Evitar · looping ETH 88 Bom (espaço US$ 1.225 → 1.128, HF 8,88 → 8,42) · Kamino Evitar (SOL liquida US$ 21,16) · LST 75 Excelente. F&G 12 → 14. Patrimônio US$ 6.543 → 6.164. Alertas: sem alerta novo; liquidez sem leitura (2º dia); VaR 30d −44% → −45%; CoinGecko US$ 6,09 → 5,78. Dados no horário; testes verdes de novo.
 - 19/12/2026 — **sem mudança de faixa.** BTC/SOL 100 → 86 (seguem Excelente) / HYPE 77 Excelente · ETH 68 Bom (67% do risco) · Venda Evitar · Pools: frente Neutro (cbBTC 44; Neutra ETH/USDC 42; escalonadas ETH/SOL 44 → 31, Evitar) · looping ETH 71 → 88 Bom (espaço US$ 1.081 → 1.225, HF 8,20 → 8,88) · Kamino Evitar (SOL liquida US$ 21,16) · LST 75 Excelente. F&G 10 → 12. Patrimônio US$ 5.925 → 6.543 (aporte de 18/12 + alta). Alertas: **novo** sem leitura de liquidez (FRED fora; piso neutro); VaR 30d −49% → −44%; CoinGecko US$ 3,29 → 6,09. Dados no horário, mas **teste do Cardano vermelho** (pool ID no cardano.json) e AAVE ao vivo sem resposta no relatório.
 - 18/12/2026 — **sem mudança de faixa.** BTC/SOL 100 / HYPE 77 Excelente · ETH 68 Bom (risco 66% → 67%) · Venda Evitar · Pools: frente Neutro (escalonadas ETH/SOL/cbBTC 44; Neutra ETH/USDC 42) · looping ETH 71 Bom (espaço US$ 1.077 → 1.081, HF 8,25 → 8,20) · Kamino Evitar (SOL liquida US$ 21,15) · LST 75 Excelente. F&G 8 → 10. Patrimônio US$ 5.982 → 5.925. Alertas: sem alerta novo; aporte de sexta em dia. Dados no horário; sexta-feira.
@@ -105,6 +107,11 @@ dele**.
   ⚡ **Compra nova = `node scripts/add-compra.js ...`** (o `/prints` faz junto com o data.js). Conferência
   da lista: soma de US$ ≈ `invested` do data.js no BTC (699,73 × 699,57) e no SOL (2.791 × 2.790,56); no ETH a
   diferença é custo migrado de pool, não compra. ETH 16/05/2022 entra como está no CoinGecko (decisão do Lucas, 03/12/2026), mesmo com o preço fora do ETH do dia; ETH 18/12/2025 corrigido para 0,0034 @ US$ 2.780,50 (vírgula deslocada no CoinGecko). Médio do ETH ~US$ 1.948.
+- [ ] **AAVE sem leitura no relatório e histórico de vereditos parado desde 17/12** (achado 22/12/2026) — em 17/12 (`c206c43`)
+  a chave da Alchemy saiu do código e virou marcador, trocado só na publicação. O `mesa-report.js`, aqui e na `mesa.yml`,
+  usa o marcador e recebe 401 "Must be authenticated!"; sem AAVE, o `--history` não grava. Proposta: `mesa-report.js`
+  aceitar a chave por variável de ambiente e a `mesa.yml` passar o secret que já existe; aqui, chave em variável local
+  (nunca no git). *(mexe com segredo → precisa do OK do Lucas)*
 - [ ] **Backtest das sugestões de compra** — "Excelente" de compra contra DCA fixo de sexta, em BTC/ETH/SOL desde 2022
   (QUANT.md §4 regra 5: regra nova só com backtest). Resultado vai para QUANT.md §5. *(propor ao Lucas antes de mudar pesos)*
 - [x] **Histórico dos vereditos** — ✅ 26/11/2026: guardado dentro do `mesa-dados.json → verdictHistory` (já publicado,
@@ -154,6 +161,7 @@ dele**.
   patrimônio/briefing de ontem, repetir a mesma receita neles.
 
 ## Histórico da rotina
+- 22/12/2026 — dados no horário; `npm test` 222/222; sem item `[auto]` aberto → nada implementado; achada a causa da AAVE sem leitura (chave virou marcador em 17/12) e proposto o conserto; Pools e LST mudaram de faixa (notificação enviada).
 - 21/12/2026 — dados no horário; `npm test` 222/222 verde; sem item `[auto]` aberto → nada implementado (mesa.html tem alterações de outra sessão); Pools mudou de faixa (notificação enviada); repropostos backtest e zona de tolerância.
 - 19/12/2026 — dados no horário; `npm test` vermelho (cardano.json com "pool1…", robô do Cardano) → registrado em bugs.md e melhoria pulada; liquidez sem leitura (FRED); sem mudança de faixa; notificação enviada (dado/teste falhou).
 - 18/12/2026 — dados no horário; sem item `[auto]` aberto → nada implementado (mesa.html também tinha alterações de outra sessão); sem mudança de faixa (sem notificação); repropostos backtest e zona de tolerância.
