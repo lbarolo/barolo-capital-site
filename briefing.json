@@ -1,25 +1,19 @@
 {
- "updated": "2026-12-21T08:01:47.213Z",
- "date": "2026-12-21",
+ "updated": "2026-12-22T08:02:19.063Z",
+ "date": "2026-12-22",
  "source": "preço: coinbase/coinpaprika/coingecko · alternative.me · Bitcoin Lab (via btc-onchain.json) · RSS · narrativa por Claude Haiku",
  "market": {
   "btc": {
-   "price": 45953,
-   "d24": -1.2,
-   "d7": -3.15,
-   "d30": -20.72,
+   "price": 44919,
+   "d24": -2.15,
+   "d7": 2.81,
+   "d30": -23.95,
    "ath": 126080,
-   "athPct": -63.6,
+   "athPct": -64.4,
    "athDate": "2025-10-06",
-   "mcap": 924768852752,
-   "vol": 19287606831,
+   "mcap": 903972241328,
+   "vol": 23916290787,
    "spark": [
-    47317.01,
-    46878.03,
-    46971.16,
-    46770.58,
-    45710.3,
-    45157.33,
     44111.05,
     45316.19,
     45030.1,
@@ -56,26 +50,26 @@
     46854.18,
     46416.44,
     45559.15,
-    45843.39
+    45941.89,
+    45136.53,
+    45141.62,
+    44795.26,
+    44995.41,
+    45777.08,
+    44812.28
    ]
   },
   "eth": {
-   "price": 1523.2,
-   "d24": -1.71,
-   "d7": 2.67,
-   "d30": -7.03,
+   "price": 1451.56,
+   "d24": -4.54,
+   "d7": 6.99,
+   "d30": -12.59,
    "ath": 4946.05,
-   "athPct": -69.2,
+   "athPct": -70.7,
    "athDate": "2025-08-24",
-   "mcap": 186322686927,
-   "vol": 7373065306,
+   "mcap": 177563506229,
+   "vol": 8230675846,
    "spark": [
-    1485.32,
-    1452.74,
-    1457.79,
-    1446.47,
-    1383.62,
-    1379.9,
     1364.61,
     1385.91,
     1384.13,
@@ -112,26 +106,26 @@
     1554.46,
     1540.71,
     1503.85,
-    1518.16
+    1522.49,
+    1495.87,
+    1480.23,
+    1477.48,
+    1485.78,
+    1506.39,
+    1453.69
    ]
   },
   "sol": {
-   "price": 59.14,
-   "d24": -0.86,
-   "d7": 2.22,
-   "d30": -13.24,
+   "price": 56.97,
+   "d24": -3.59,
+   "d7": 3.95,
+   "d30": -17.52,
    "ath": 293.31,
-   "athPct": -79.8,
+   "athPct": -80.6,
    "athDate": "2025-01-19",
-   "mcap": 35245245775,
-   "vol": 1898952472,
+   "mcap": 33950044268,
+   "vol": 1956009328,
    "spark": [
-    57.78,
-    57.17,
-    57.6,
-    57.06,
-    55.85,
-    55.24,
     55.08,
     55.66,
     55.31,
@@ -168,213 +162,255 @@
     60.28,
     59.47,
     58.95,
-    59.18
+    59.13,
+    57.88,
+    57.72,
+    57.17,
+    57.98,
+    58.1,
+    56.68
    ]
   },
-  "stableMcap": 239398913606
+  "stableMcap": 239117932800
  },
  "fng": {
-  "value": 14,
+  "value": 12,
   "label": "Extreme Fear",
-  "prev": 13
+  "prev": 14
  },
  "broad": {
   "btcDom": 54.1,
-  "ethDom": 10.9,
-  "altDom": 35,
-  "totalMcap": 1707864550009.8057,
-  "totalVol": 45787197413.8082,
-  "mcapChange24h": -3.96,
-  "ethBtc": 0.03315,
-  "stableMcap": 239398913606
+  "ethDom": 10.6,
+  "altDom": 35.3,
+  "totalMcap": 1667896227927.1929,
+  "totalVol": 56909606073.08243,
+  "mcapChange24h": -5.06,
+  "ethBtc": 0.03232,
+  "stableMcap": 239117932800
  },
  "onchain": {
-  "t": "2026-12-19",
-  "price": 46985.6,
-  "mvrv": 0.945391,
-  "mvrv_sth": 0.812198,
-  "mvrv_lth": 1.009856,
-  "realized": 49855.53,
-  "realized_sth": 58031.36,
-  "realized_lth": 46672.95,
-  "sopr_lth": 0.765677,
-  "aviv": 0.683677,
-  "cvdd": 52299.46,
-  "balanced": 34263.42,
-  "sma200": 68957.78,
-  "mayer": 0.681
+  "t": "2026-12-20",
+  "price": 46529.63,
+  "mvrv": 0.920835,
+  "mvrv_sth": 0.792885,
+  "mvrv_lth": 0.982966,
+  "realized": 49893.18,
+  "realized_sth": 57944.62,
+  "realized_lth": 46739.56,
+  "sopr_lth": 3.082728,
+  "aviv": 0.66651,
+  "cvdd": 52378.72,
+  "balanced": 34277.79,
+  "sma200": 68857.85,
+  "mayer": 0.676
  },
  "risk": {
-  "score": 0.037,
-  "label": "fundo / capitulação",
+  "score": 0.233,
+  "label": "de-risking",
   "components": [
    {
     "key": "MVRV",
-    "v": 0.945391,
-    "s": 0.05
+    "v": 0.920835,
+    "s": 0.042
    },
    {
     "key": "Mayer",
-    "v": 0.681,
-    "s": 0.045
+    "v": 0.676,
+    "s": 0.042
    },
    {
     "key": "STH MVRV",
-    "v": 0.812198,
+    "v": 0.792885,
     "s": 0
    },
    {
     "key": "AVIV",
-    "v": 0.683677,
-    "s": 0.092
+    "v": 0.66651,
+    "s": 0.083
    },
    {
     "key": "SOPR LTH",
-    "v": 0.765677,
-    "s": 0
+    "v": 3.082728,
+    "s": 1
    }
   ]
  },
  "portfolio": {
-  "netWorth": 6351.87,
-  "gross": 7346.62,
+  "netWorth": 6050.42,
+  "gross": 7045.17,
   "stables": 17.53,
   "lp": 0,
   "debt": 1012.28,
   "invested": 10934.06,
-  "roi": -41.9,
-  "move24": -127.77,
-  "move24Pct": -1.97,
+  "roi": -44.7,
+  "move24": -154.46,
+  "move24Pct": -2.49,
   "aave": {
    "hf": null,
-   "collateral": 4708.25,
+   "collateral": 4494.68,
    "debt": 0,
    "ltv": 0,
    "liqEth": null,
    "dropToLiq": null
   },
   "kamino": {
-   "ltv": 28.7,
+   "ltv": 29.7,
    "liqLtv": 80,
-   "collateral": 1957.33,
+   "collateral": 1887.37,
    "debt": 560.82,
    "liqSol": 20.63,
-   "dropToLiq": 65.1
+   "dropToLiq": 63.8
   },
   "carry": {
    "monthlyInterest": 5.14,
-   "monthlySupply": 10.41
+   "monthlySupply": 9.99
   },
   "dataAsOf": "2026-12-18"
  },
  "news": [
   {
    "source": "The Block",
-   "title": "South Korea’s Kakao Pay partners with Coinbase on won stablecoin push",
-   "url": "https://www.theblock.co/news/business/2026-12-21-kakao-pay-coinbase-won-stablecoin-456255",
-   "ts": 1797836380000
+   "title": "BitGo shares jump 8% after court orders Galaxy Digital to pay $100 million over failed merger",
+   "url": "https://www.theblock.co/news/regulation/2026-12-22-bitgo-court-orders-galaxy-pay-100-million-456490",
+   "ts": 1797925399000
   },
   {
    "source": "Cointelegraph",
    "title": "Here’s what happened in crypto today",
    "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797832800000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate",
-   "url": "<![CDATA[https://cointelegraph.com/news/michael-saylor-sees-no-case-for-forcing-bitcoin-holders-to-migrate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797825123000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Microsoft CEO warns AI risks tipping the scales in favor of hackers",
-   "url": "<![CDATA[https://cointelegraph.com/news/microsoft-ceo-warns-ai-risks-tipping-the-scales-in-favor-of-hackers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797816723000
+   "ts": 1797919200000
   },
   {
    "source": "The Block",
-   "title": "ONDO drops 14% as late founder’s mother wins Delaware ruling in fight for control of tokenization firm: WSJ",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-20-late-ondo-founders-mother-wins-delaware-ruling-in-fight-for-control-of-tokenization-firm-wsj-456249",
-   "ts": 1797803301000
-  },
-  {
-   "source": "The Block",
-   "title": "Attacker mints two septillion fake DOGE on doge.gay bridge, walks off with $5 million",
-   "url": "https://www.theblock.co/news/defi/2026-12-20-attacker-mints-two-septillion-fake-doge-on-doge-gay-bridge-walks-off-with-5-million-456245",
-   "ts": 1797801190000
+   "title": "Strategy’s Saylor warns against rushing Bitcoin’s quantum upgrade, Ethereum OG moves $152 million, and more",
+   "url": "https://www.theblock.co/newsletters/the-daily/2026-12-21-strategys-saylor-bitcoin-quantum-upgrade-ethereum-og-moves-152-million-more-crypto-news-456446",
+   "ts": 1797914700000
   },
   {
    "source": "Cointelegraph",
-   "title": "Hodler’s Digest 2026: AI apocalypse, Bitcoin cycle vindicated, Trump trumps everything",
-   "url": "<![CDATA[https://cointelegraph.com/magazine/hodlers-digest-2026-ai-apocalypse-bitcoin-cycle-vindicated-trump-trumps-everything?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797793200000
-  },
-  {
-   "source": "The Block",
-   "title": "Bitcoin developers clash over Hashstone quantum upgrade as Waystone co-author warns of ‘systemic risk’",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-20-bitcoin-developers-clash-over-hashstone-quantum-upgrade-as-waystone-co-author-warns-of-systemic-risk-456236",
-   "ts": 1797790328000
-  },
-  {
-   "source": "Decrypt",
-   "title": "North Korea Can Drain a Crypto Exchange in Minutes. Cashing Out Still Takes Months",
-   "url": "https://decrypt.co/385402/north-korea-drain-crypto-exchange-minutes-cashing-takes-months",
-   "ts": 1797778864000
-  },
-  {
-   "source": "The Block",
-   "title": "Senate confirms SEC and CFTC commissioners as crypto, prediction markets oversight looms",
-   "url": "https://www.theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179",
-   "ts": 1797778430000
+   "title": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
+   "url": "<![CDATA[https://cointelegraph.com/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797910581000
   },
   {
    "source": "Cointelegraph",
-   "title": "How the fight against financial crime is helping criminals",
-   "url": "<![CDATA[https://cointelegraph.com/opinion/how-the-fight-against-financial-crime-is-helping-criminals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797775200000
+   "title": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
+   "url": "<![CDATA[https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797899154000
   },
   {
    "source": "Cointelegraph",
-   "title": "Microsoft accelerates post-quantum encryption development: Reuters",
-   "url": "<![CDATA[https://cointelegraph.com/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797767580000
+   "title": "Bangladesh banks begin restoring online services after cyberattack fears",
+   "url": "<![CDATA[https://cointelegraph.com/news/bangladesh-banks-begin-restoring-online-services-after-cyberattack-fears?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797897396000
   },
   {
    "source": "Cointelegraph",
-   "title": "Ethereum wallets should be quantum-safe without moving funds in 2027",
-   "url": "<![CDATA[https://cointelegraph.com/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797757500000
+   "title": "Bank cyber incidents double in Europe as ECB flags AI, crypto risks",
+   "url": "<![CDATA[https://cointelegraph.com/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797894495000
+  },
+  {
+   "source": "The Block",
+   "title": "DOJ shuts down 48 websites allegedly tied to crypto Ponzi-style scheme",
+   "url": "https://www.theblock.co/news/regulation/2026-12-21-doj-shuts-down-48-websites-allegedly-tied-to-crypto-ponzi-style-scheme-456459",
+   "ts": 1797889599000
   },
   {
    "source": "Cointelegraph",
-   "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
-   "url": "<![CDATA[https://cointelegraph.com/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1797752580000
+   "title": "US Congress passes bill to ban prediction market bets on war, death",
+   "url": "<![CDATA[https://cointelegraph.com/news/us-congress-passes-bill-to-ban-prediction-market-bets-war-death?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797889233000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "AI models cast doubt on agentic payments gaining traction in 2027",
+   "url": "<![CDATA[https://cointelegraph.com/news/ai-models-cast-doubt-agentic-payments-traction-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797886829000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "JPMorgan extends blockchain deposit services to Japanese lenders: Report",
+   "url": "<![CDATA[https://cointelegraph.com/news/jpmorgan-extends-blockchain-deposit-services-japanese-lenders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797885515000
   },
   {
    "source": "The Block",
-   "title": "Canton Network activates post-quantum signatures 11 days after fast-tracking rollout",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-11-days-after-fast-tracking-rollout-456221",
-   "ts": 1797721733000
+   "title": "House passes bill banning prediction market bets on war and death, sending it to Trump’s desk",
+   "url": "https://www.theblock.co/news/regulation/2026-12-21-house-passes-bill-banning-prediction-market-bets-war-death-trump-desk-456425",
+   "ts": 1797885211000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "BlackRock, VanEck funds rank highest in Solana token risk assessment",
+   "url": "<![CDATA[https://cointelegraph.com/news/blackrock-vaneck-funds-rank-highest-solana-token-risk-assessment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797881126000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitmine reaches 5% of Ether supply despite $11B in paper losses",
+   "url": "<![CDATA[https://cointelegraph.com/news/bitmine-reaches-5-ether-supply-despite-11b-paper-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797877601000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
+   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797874976000
   },
   {
    "source": "The Block",
-   "title": "Audited DeFi protocols Panoptic and EVAA lose over $1.5 million in separate exploits",
-   "url": "https://www.theblock.co/news/defi/2026-12-19-audited-defi-protocols-panoptic-and-evaa-lose-over-1-5-million-in-separate-exploits-456225",
-   "ts": 1797716854000
+   "title": "Arch Network acquires crypto quant trading firm Velox for $35 million in deal valuing Arch at $200 million",
+   "url": "https://www.theblock.co/news/deals/2026-12-21-arch-network-acquires-crypto-quant-trading-firm-velox-35-million-deal-valuing-arch-200-million-456339",
+   "ts": 1797872702000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "TAC bridge suffers 3rd security breach of 2026 as token plunges 88%",
+   "url": "<![CDATA[https://cointelegraph.com/news/tac-bridge-suffers-3rd-security-breach-2026-token-plunges?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1797871695000
   },
   {
    "source": "The Block",
-   "title": "Gala Games hacker nets $4.5 million in exploit that researcher links to recent Fusionist attack",
-   "url": "https://www.theblock.co/news/defi/2026-12-19-gala-games-hacker-nets-4-5-million-in-exploit-that-researcher-links-to-recent-fusionist-attack-456215",
-   "ts": 1797705141000
+   "title": "Hong Kong tells crypto brokers to tighten security or halt withdrawals following string of hacks",
+   "url": "https://www.theblock.co/news/regulation/2026-12-21-hong-kong-crypto-brokers-tighten-security-halt-withdrawals-following-string-hacks-456325",
+   "ts": 1797870654000
   },
   {
-   "source": "Decrypt",
-   "title": "Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027",
-   "url": "https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027",
-   "ts": 1797692463000
+   "source": "The Block",
+   "title": "Strategy buys 1,500 BTC, lifting bitcoin treasury holdings to 855,000 as Strive adds 40 more",
+   "url": "https://www.theblock.co/news/markets/2026-12-21-strategy-buys-1500-bitcoin-855000-btc-strive-bitmine-456324",
+   "ts": 1797868655000
+  },
+  {
+   "source": "The Block",
+   "title": "Tom Lee’s Bitmine reaches 5% of Ethereum supply goal after 17 months of relentless buying",
+   "url": "https://www.theblock.co/news/markets/2026-12-21-tom-lees-bitmine-reaches-5-of-ethereum-supply-goal-after-17-months-of-relentless-buying-456310",
+   "ts": 1797864032000
+  },
+  {
+   "source": "The Block",
+   "title": "MoonPay to roll out stablecoin-linked Visa debit cards in January, hires former Kulipa execs",
+   "url": "https://www.theblock.co/news/business/2026-12-21-moonpay-visa-stablecoin-debit-cards-hires-former-kulipa-execs-456292",
+   "ts": 1797861600000
+  },
+  {
+   "source": "The Block",
+   "title": "Saylor says cracking Bitcoin keys takes 4 quadrillion years, opposes mandatory post-quantum upgrades",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-21-michael-saylor-cracking-bitcoin-keys-takes-4-quadrillion-years-opposes-mandatory-post-quantum-upgrades-456273",
+   "ts": 1797858070000
+  },
+  {
+   "source": "The Block",
+   "title": "Ethereum OG moves $152 million in ETH after six years of dormancy",
+   "url": "https://www.theblock.co/news/markets/2026-12-21-ethereum-og-moves-152-million-worth-eth-456264",
+   "ts": 1797841577000
+  },
+  {
+   "source": "The Block",
+   "title": "South Korea’s Kakao Pay partners with Coinbase on won stablecoin push",
+   "url": "https://www.theblock.co/news/business/2026-12-21-kakao-pay-coinbase-won-stablecoin-456255",
+   "ts": 1797836380000
   }
  ],
  "narrative": null
