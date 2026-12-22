@@ -51,6 +51,8 @@
 `[CRÍTICO|ALTO|MÉDIO|INFO] onde — o risco · evidência · o que fazer · quem faz (Claude via /corrigir | Lucas)`
 
 ## Achados em aberto
+- [MÉDIO · Lucas/Claude] **Configuração local do Claude Code** (fora do repositório, achado de 22/12/2026): trocar uma credencial de integração guardada em texto e enxugar a lista de permissões automáticas. Detalhe só na conversa e na memória local, não aqui.
+- [BAIXA · Lucas] `tradingview-mcp` (ferramenta local, fora do repo): código limpo, mas o repositório de origem não responde mais (404) e há dependências desatualizadas. Decidir se mantém. (22/12/2026)
 - [MÉDIO · Lucas] **Extensão Pocket Universe injetando 1,600% nos swaps** (ver o caso de 10/11/2026 abaixo). Ação dele: desligar o *insurance/coverage* nas opções da extensão (a taxa só para 24h depois, por desenho) ou remover a extensão; e, no próximo swap, conferir se o coletor terminado em `a40ad9` ainda aparece. Em 3–4 swaps/mês a tarifa custa ~US$ 100/ano, mais que o yield líquido mensal do lending. (10/11/2026)
 - [MÉDIO · Lucas] Dado pessoal em `.md` público (os `.md` saíram do site em 07/11, mas o repo segue público no GitHub): idade ("31 anos"), renda necessária, saúde. Decidir se tira. (22/10/2026)
 - [INFO · Lucas] Login ADM/102030 do index é só client-side e não protege nada; assumir como atalho ou usar StatiCrypt/Cloudflare Access. (22/10/2026)
@@ -72,10 +74,12 @@
 - 08/07/2026 — e-mail de contato ofuscado por proxy Cloudflare restaurado.
 
 ## Estado atual
+- 22/12/2026 — auditoria das skills, plugins, comandos, agentes, tarefas agendadas e MCPs instalados: **nada malicioso**. Método: varredura automática de tudo que é carregado + leitura integral do que é pequeno, próprio ou de terceiro sem origem conferível + comparação de hash com o repositório oficial no resto. Nenhum plugin tem hook ativo.
 - 10/11/2026 — investigação pontual (pedida por ele) da taxa de 1,6% vista nos swaps do dia: identificada como **taxa injetada pela extensão Pocket Universe**, 160 bps fixos, coletor `…a40ad9`. Confirmada on-chain em 3 redes e contra outros usuários. Nenhuma varredura completa nesta sessão — a de 22/10 segue valendo.
 - 22/10/2026 — 1ª varredura completa, método "redução de superfície de ataque" (Anthropic): 3 passes (config padrão · alcance precoce · interação entre configs). Corrigido em `31ad424`. Abertos abaixo.
 
 ## Histórico (mais recente no topo)
+- 22/12/2026 — auditoria de skills e plugins instalados: nada malicioso; 2 itens novos em aberto (configuração local e ferramenta de terceiro sem origem).
 - 18/12/2026 — Cardano por robô diário no ar; achados de segurança de 17/12 todos fechados (restam só itens BAIXA).
 - 17/12/2026 (noite) — Lucas apagou as chaves antigas; chaves novas testadas no ar. Fechado o achado ALTO; sobram 3 itens BAIXA acima.
 - 17/12/2026 — **chaves fora do código** (`c206c43`): Alchemy e Helius viram marcadores `__ALCHEMY__`/`__HELIUS__` e o `build-pages.js` os troca por secrets só na publicação; CLAUDE.md tirado do git (`61a8d39`); `eth-sweep` lê secrets; `tests/segredos.test.js` barra chave no repositório. Limite honesto: o navegador continua vendo a chave (site estático); quem protege é a allowlist de domínio.
