@@ -52,7 +52,6 @@
 
 ## Achados em aberto
 - [MÉDIO · Lucas] **Revogar a credencial de integração antiga** que ficava na configuração local do Claude Code (já removida do arquivo em 22/12/2026; só a revogação no painel do serviço a mata).
-- [BAIXA · Lucas] `tradingview-mcp` (ferramenta local, fora do repo): código limpo, mas o repositório de origem não responde mais (404) e há dependências desatualizadas. Decidir se mantém. (22/12/2026)
 - [MÉDIO · Lucas] **Extensão Pocket Universe injetando 1,600% nos swaps** (ver o caso de 10/11/2026 abaixo). Ação dele: desligar o *insurance/coverage* nas opções da extensão (a taxa só para 24h depois, por desenho) ou remover a extensão; e, no próximo swap, conferir se o coletor terminado em `a40ad9` ainda aparece. Em 3–4 swaps/mês a tarifa custa ~US$ 100/ano, mais que o yield líquido mensal do lending. (10/11/2026)
 - [MÉDIO · Lucas] Dado pessoal em `.md` público (os `.md` saíram do site em 07/11, mas o repo segue público no GitHub): idade ("31 anos"), renda necessária, saúde. Decidir se tira. (22/10/2026)
 - [INFO · Lucas] Login ADM/102030 do index é só client-side e não protege nada; assumir como atalho ou usar StatiCrypt/Cloudflare Access. (22/10/2026)
@@ -63,6 +62,7 @@
   fora do OneDrive (14/09/2026).
 
 ## Resolvidos
+- 22/12/2026 — **`tradingview-mcp` removido** do computador, com OK do Lucas (não usava): código era limpo, mas o repositório de origem dava 404 e as dependências estavam desatualizadas. A página Mesa/Terminal do site não dependia dele.
 - 22/12/2026 — **configuração local do Claude Code enxugada** (fora do repo, com OK do Lucas): integração antiga e tokens gravados removidos, permissões automáticas amplas cortadas, `/salvar` global não publica mais o CLAUDE.md.
 - 18/12/2026 — **Robô do Cardano funcionando** (`b4a5705`, execução manual verde, `cardano.json` com saldos de 18/12). Causa das 4 falhas anteriores: o secret estava salvo como `CARDANO_ADRESS` (um D só) em vez de `CARDANO_ADDRESS`. Lições: (1) "Re-run jobs" numa execução antiga refaz no commit antigo — para testar código novo, usar "Run workflow"; (2) o robô agora publica o motivo do erro em `::error::` (aparece nas Annotations, legível pela API pública sem login); (3) GitHub não mostra o valor de um secret depois de salvo — conferir só o nome e a data.
 - 17/12/2026 — **Helius removida do site.** `HELIUS_KEY`/`HELIUS_API` eram constantes sem uso no `emprestimos.html`; saíram do bundle (só essas 2 linhas, provado por diff), de `SECRETS` no `build-pages.js` e do `pages.yml`. O secret `HELIUS_KEY` do GitHub pode ser apagado. Nenhuma chave da Helius resta no repositório nem no site.
