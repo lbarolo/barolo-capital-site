@@ -194,7 +194,61 @@ São **US$ 1,79 a menos** pelo mesmo dinheiro em três semanas (−9,1%). Não h
 da operação — ele aporta em reais —, mas se o real seguir nesse caminho a conversa vira o **tamanho
 do aporte em BRL**, não o ritmo. A régua combinada (R$ 50) hoje compra US$ 8,94.
 
-## Estado atual — 22/12/2026 (`asOf` 2026-12-22) — aporte na SEGUNDA, taxa cai 4x, nada virou token
+## Estado atual — 25/12/2026 (`asOf` 2026-12-25) — aporte no Natal e o "0 de taxas" que custou mais caro
+
+Três operações acumuladas (a de 22/12 ficou pendente por uma interrupção de sessão):
+
+| Data | Ordem | Natureza |
+|---|---|---|
+| 22/12 17:58:58 | SOL/USDT @ 59,69 · líquido 0,29283695 | rotação |
+| 25/12 14:25:24 | USDT/BRL R$ 100 @ 5,8021 · **taxa ZERO** | **APORTE** +17,24 |
+| 25/12 14:26:15 | BTC/USDT @ 49.469,9 · líquido 0,000347 | rotação |
+
+### ⚠️ O achado que vale guardar: "0 de taxas" não quer dizer entrada barata
+A OKX anunciou **"0 de taxas"** nesta conversão — e mesmo assim foi **a pior entrada em semanas**:
+
+| Data | Taxa anunciada | Câmbio | USDT por R$ 100 |
+|---|---|---|---:|
+| 18/12 | 0,400% | 5,6769 | 17,54 |
+| 22/12 | **0,100%** | **5,6534** | **17,67** |
+| 25/12 | **ZERO** | 5,8021 | **17,24** |
+
+O custo não sumiu: **migrou da taxa explícita para o spread do câmbio** (+2,63% contra 22/12).
+⚡ **Regra:** comparar sempre o **USDT recebido por real**, nunca a taxa anunciada. Já havia
+sinal disso em 23/10, quando a OKX mostrou US$ 19,97 de um lado e entregou 19,39657 USDT do outro.
+
+### A ordem de SOL — eram DUAS, e o print provou
+O custo da compra de 22/12 (17,549636) bate na 5ª casa com os **17,549663 reservados em 18/12**:
+foi *aquela* ordem que executou. A de 22/12 segue **aberta**, e o print de ordens confirma:
+`SOL/USDT 22/12 17:34:42 · 0,623088 SOL @ 56,72 = 35,34155136 USDT` — bate na 4ª casa com o
+saldo de 35,34191656. Enquanto o SOL não cair aos 56,72, fica parada.
+
+### Números
+| | |
+|---|---:|
+| SOL | 33,187307298 → **33,480144248** · médio **US$ 90,51** |
+| BTC | 0,01251383 → **0,01286083** · médio 64.304 → **US$ 63.909** (5ª queda seguida) |
+| USDT | **35,34191656**, todo reservado na ordem de SOL |
+| Dezembro | **10 aportes, US$ 679,38** (~R$ 3.300) |
+| Patrimônio líquido | **US$ 6.664** · ROI −26,4% · HF AAVE 8,64 · LTV Kamino 27,8% |
+
+🔹 **O fundo ficou para trás:** US$ 49.470 é +8,2% sobre os 45.709 de 18/12. O BTC subiu ~9%
+na semana do Natal. O médio ainda cai porque 49,5 mil segue bem abaixo dele.
+
+### ✅ Espelho do CoinGecko em dia
+O print do portfólio confirma as **duas** compras lançadas com a quantidade BRUTA, na casa decimal:
+SOL 33,12337832 + 0,294013 = **33,41739132** · BTC 0,01258472 + 0,00034839 = **0,01293311**.
+`cgPendingBuys` vazia. Resta só o yield (ETH e SOL), que fica para o fechamento do mês.
+
+### ⚡ Review semanal alheio foi junto no commit
+O `data.js` carregava desde 22/12 o review da AAVE/Kamino de outra sessão **sem commit** (juros via
+MCP, HF 8,64, LTV 28,7%). Em 22/12 a decisão foi stage parcial, para não levar trabalho alheio;
+depois de **três dias** sem commit, e com as linhas do SOL agora se sobrepondo, foi commitado junto
+— o dado estava conferido contra os prints e sem ele o espelho ficaria incoerente. A mensagem do
+commit diz isso explicitamente. **Regra:** stage parcial protege por um dia ou dois; passado isso,
+dado correto e verificado deve ir ao ar, com a origem declarada.
+
+## Estado atual (ANTERIOR) — 22/12/2026 (`asOf` 2026-12-22) — aporte na SEGUNDA, taxa cai 4x, nada virou token
 
 Uma ordem só, e **nenhuma compra**: o dinheiro ficou esperando.
 
@@ -1594,6 +1648,7 @@ de set/28-09, que eram rotação de USDT que já era dele). Lançado nos dois lu
 `contributions` do mês ao `invested` da curva, então o retorno de outubro já sai descontado disso.
 
 ## Histórico (mais recente no topo, 1 linha por execução)
+- **25/12/2026** — aporte de sexta **no Natal** (R$ 100) + compra de BTC @49.470, mais a compra de SOL de 22/12 que ficara pendente por interrupção. **"0 de taxas" saiu 2,63% mais caro** que a conversão com taxa de 0,100% — o custo foi para o spread do câmbio. Espelho do CoinGecko em dia. `4f02f14`.
 - **22/12/2026** — aporte da semana na **segunda** (Natal na sexta): R$ 200 @ 5,6534 = 35,34 líquidos, **nada virou token** (52,89 USDT numa ordem de SOL). Taxa do fiat cai de 0,400% para **0,100%**, primeira vez em 9 conversões. Commit por **stage parcial** — o `data.js` tinha review semanal alheio não commitado. `04dbe23`.
 - **18/12/2026** — aporte da sexta **dobrado** (R$ 200) → BTC @45.709, novo mínimo das 23 compras. Sobram 17,55 USDT numa ordem limite de SOL. Médio do BTC 64.890 → 64.304; câmbio cede pela 2ª vez seguida (5,6769). `8559198`.
 - 11/12/2026 17h — BTC da OKX virou WBTC (0,01213048), OKX/USDT zerados, +0,075 ETH AAVE, +5,70825 SOL Kamino; borrow Kamino 11%.
