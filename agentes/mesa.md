@@ -38,17 +38,18 @@ registra o que mudou desde ontem, **(3) melhora** o projeto em um passo pequeno 
 - Reintroduzir "não tomar dívida em acumulação": o looping na queda é estratégia dele (corrigido em 25/11/2026).
 - Colocar endereço de carteira ou identificador único em URL. Commitar arquivo que não é da rotina.
 
-## Estado atual (23/12/2026)
-Sem queda forte nas últimas 24h. Regime: zona de fundo, tendência de baixa (score 0,03, F&G 10, MVRV 0,91). O score voltou de
-0,23 para 0,03, como previsto (o pico do SOPR LTH de 20/12 saiu da conta). Liquidez americana neutra (2 de 5) → piso HF 3 / 2σ.
-Compra: BTC Excelente (86), SOL Excelente (86), HYPE Excelente (77, fronteira), ETH Bom (68, 67% do risco). Venda: Evitar.
-Pools: Neutro só pela Neutra ETH/USDC (42); compras escalonadas ETH/SOL/cbBTC em 31 (Evitar). Empréstimos: looping ETH Bom
-(88; espaço ~US$ 1.169, HF 8,61 estimado); Kamino Evitar (1,61σ, SOL liquida US$ 21,17, borrow 6,01%). LST Excelente (75, na
-fronteira: ganho de US$ 30/ano). VaR95 30d −45%. CoinGecko US$ 5,89 a lançar. Patrimônio ~US$ 6.396, dívida US$ 1.014. Dados
-no horário (08:02 UTC). `npm test` 222/222. A leitura rodou com um `data.js` ainda não commitado por outra sessão.
+## Estado atual (25/12/2026)
+Sem queda forte nas últimas 24h. Regime: zona de fundo, tendência de baixa (score 0,04, F&G 15, MVRV 0,95). Liquidez americana
+neutra (2 de 5, dado de 16/12) → piso HF 3 / 2σ. Compra: BTC e SOL Excelente (86), HYPE Bom (68), ETH Bom (68, 66% do risco).
+Venda: Evitar. Pools: Bom só pela Neutra ETH/USDC (67, na fronteira: a taxa empata até vol de 82%, hoje 77%); compras escalonadas
+em 31 (Evitar). Empréstimos: looping ETH Bom (88; espaço ~US$ 1.232, HF 8,92 estimado); Kamino Evitar (1,64σ, SOL liquida
+US$ 21,17, borrow 5,66%). LST Excelente (75, na fronteira: ganho de US$ 31/ano). VaR95 30d −43%. CoinGecko US$ 6,01 a lançar.
+Patrimônio ~US$ 6.638, dívida US$ 1.014. Dados no horário (08:03 UTC). `npm test` 222/222. A leitura rodou com um `data.js`
+ainda não commitado por outra sessão.
 ⚠️ **AAVE segue sem leitura ao vivo no relatório e o histórico de vereditos segue parado em 17/12** (causa e proposta no Backlog).
 
 ## Diário (1 linha por dia, mais recente em cima, manter ~30)
+- 25/12/2026 — **Pools Neutro → Bom** (Neutra ETH/USDC 42 → 67: ETH andou −7% em 30d, abaixo do corte de 10%; fronteira, já foi e voltou em 21–22/12) e **HYPE Excelente → Bom** (77 → 68: posição na faixa de 90d em 34%). BTC/SOL 86 Excelente · ETH 68 Bom (66% do risco) · Venda Evitar · looping ETH 88 Bom (espaço US$ 1.169 → 1.232, HF 8,61 → 8,92) · Kamino Evitar (1,61σ → 1,64σ, SOL liquida US$ 21,17) · LST 75 Excelente. F&G 10 → 15. Patrimônio US$ 6.396 → 6.638. Alertas: sem alerta crítico; info "Fechamento do mês em 7 dias"; borrow da Kamino 6,01% → 5,66%; VaR 30d −45% → −43%; CoinGecko US$ 5,89 → 6,01. Dados no horário; **AAVE sem leitura ao vivo** e histórico de vereditos parado desde 17/12. Comparação com 23/12 (sem linha da rotina em 24/12). Sexta-feira.
 - 23/12/2026 — **LST Neutro → Excelente** (50 → 75, na fronteira: ganho US$ 27 → 30/ano, corte US$ 30). Frente Pools segue Neutro (Neutra ETH/USDC 42), mas as compras escalonadas SOL/cbBTC caíram 44 → 31 (Evitar). BTC 100 → 86 / SOL 86 / HYPE 77 Excelente · ETH 68 Bom (67% do risco) · Venda Evitar · looping ETH 88 Bom (espaço US$ 1.108 → 1.169, HF 8,32 → 8,61) · Kamino Evitar (1,54σ → 1,61σ, SOL liquida US$ 21,17). F&G 12 → 10. Patrimônio US$ 6.093 → 6.396. Alertas: sem alerta novo; borrow da Kamino 9,19% → 6,01%; VaR 30d −48% → −45%; CoinGecko US$ 5,68 → 5,89. Dados no horário; **AAVE sem leitura ao vivo** e histórico de vereditos parado desde 17/12.
 - 22/12/2026 — **Pools Bom → Neutro** (Neutra ETH/USDC 67 → 42: ETH andou −16% em 30d, acima do corte de 10%) e **LST Excelente → Neutro** (75 → 50: ganho caiu para US$ 27/ano, corte US$ 30). BTC 86 → 100 / SOL 86 / HYPE 77 Excelente · ETH 68 Bom (66% do risco) · Venda Evitar · looping ETH 88 Bom (espaço US$ 1.128 → 1.108, HF 8,42 → 8,32) · Kamino Evitar (1,54σ, SOL liquida US$ 21,16). F&G 14 → 12. Patrimônio US$ 6.164 → 6.093. Alertas: **resolvido** liquidez sem leitura (neutra, 2/5); borrow da Kamino a 9,19%; VaR 30d −45% → −48%; CoinGecko US$ 5,78 → 5,68. Dados no horário, mas **AAVE sem leitura ao vivo** e histórico de vereditos parado desde 17/12.
 - 21/12/2026 — **Pools Neutro → Bom** (Neutra ETH/USDC 42 → 67: ETH andou −10% em 30d, bem no corte, e a taxa passou a pagar o LVR; fronteira, pode voltar). BTC/SOL 86 / HYPE 77 Excelente · ETH 68 Bom (67% do risco) · Venda Evitar · looping ETH 88 Bom (espaço US$ 1.225 → 1.128, HF 8,88 → 8,42) · Kamino Evitar (SOL liquida US$ 21,16) · LST 75 Excelente. F&G 12 → 14. Patrimônio US$ 6.543 → 6.164. Alertas: sem alerta novo; liquidez sem leitura (2º dia); VaR 30d −44% → −45%; CoinGecko US$ 6,09 → 5,78. Dados no horário; testes verdes de novo.
@@ -161,6 +162,7 @@ dele**.
   patrimônio/briefing de ontem, repetir a mesma receita neles.
 
 ## Histórico da rotina
+- 25/12/2026 — rodou às 12h; dados no horário; `npm test` 222/222; sem item `[auto]` aberto → nada implementado (mesa.html tem alterações de outra sessão); Pools e HYPE mudaram de faixa (notificação enviada); reproposto o conserto da leitura da AAVE.
 - 23/12/2026 — rodou às 16h; dados no horário; `npm test` 222/222; sem item `[auto]` aberto → nada implementado (mesa.html tem alterações de outra sessão); LST mudou de faixa (notificação enviada); reproposto o conserto da leitura da AAVE.
 - 22/12/2026 — dados no horário; `npm test` 222/222; sem item `[auto]` aberto → nada implementado; achada a causa da AAVE sem leitura (chave virou marcador em 17/12) e proposto o conserto; Pools e LST mudaram de faixa (notificação enviada).
 - 21/12/2026 — dados no horário; `npm test` 222/222 verde; sem item `[auto]` aberto → nada implementado (mesa.html tem alterações de outra sessão); Pools mudou de faixa (notificação enviada); repropostos backtest e zona de tolerância.
