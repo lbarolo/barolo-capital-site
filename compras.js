@@ -25,7 +25,7 @@
  * Compra nova: NÃO editar à mão — `node scripts/add-compra.js ETH AAAA-MM-DD --p .. --q .. --usd ..` (o /prints faz
  * sozinho a cada compra). Ele mantém a ordem e recusa repetida/futura/conta que não fecha. tests/buychart.test.js confere. */
 window.BAROLO_BUYS = {
-  asOf: '2026-12-18',
+  asOf: '2026-12-25',
   assets: {
     ETH: [
       { d: '2021-12-13', p: 4002.90, q: 0.0130, usd: 52.03 },
@@ -162,7 +162,8 @@ window.BAROLO_BUYS = {
       { d: '2026-12-04', p: 52071.90, q: 0.00033554, usd: 17.47 },   // aporte_da_sexta
       { d: '2026-12-04', p: 48940.00, q: 0.00107335, usd: 52.53 },   // segundo_aporte_do_dia
       { d: '2026-12-11', p: 46666.10, q: 0.00037242, usd: 17.38 },   // aporte da sexta
-      { d: '2026-12-18', p: 45709.00, q: 0.00038373, usd: 17.54 }   // aporte da sexta - menor preco ja pago
+      { d: '2026-12-18', p: 45709.00, q: 0.00038373, usd: 17.54 },   // aporte da sexta - menor preco ja pago
+      { d: '2026-12-25', p: 49469.90, q: 0.00034839, usd: 17.23 }   // aporte de sexta feito no Natal
     ],
     SOL: [
       { d: '2024-04-16', p: 79.00, q: 1.0, usd: 79.00 },
@@ -220,7 +221,8 @@ window.BAROLO_BUYS = {
       { d: '2026-12-04', p: 57.42, q: 0.874119, usd: 50.19 },   // ordem_limite_executou
       { d: '2026-12-04', p: 57.15, q: 0.943522, usd: 53.92 },   // terceiro_aporte_do_dia
       { d: '2026-12-05', p: 53.60, q: 1.100911, usd: 59.01 },   // aporte_de_sexta
-      { d: '2026-12-11', p: 56.17, q: 1.049511, usd: 58.95 }   // ordem limite de ETH trocada por SOL
+      { d: '2026-12-11', p: 56.17, q: 1.049511, usd: 58.95 },   // ordem limite de ETH trocada por SOL
+      { d: '2026-12-22', p: 59.69, q: 0.294013, usd: 17.55 }   // ordem limite de 18/12 que executou
     ]
   }
 };
