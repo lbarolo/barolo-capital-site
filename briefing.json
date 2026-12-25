@@ -1,25 +1,19 @@
 {
- "updated": "2026-12-24T08:02:03.110Z",
- "date": "2026-12-24",
+ "updated": "2026-12-25T08:02:14.436Z",
+ "date": "2026-12-25",
  "source": "preço: coinbase/coinpaprika/coingecko · alternative.me · Bitcoin Lab (via btc-onchain.json) · RSS · narrativa por Claude Haiku",
  "market": {
   "btc": {
-   "price": 47774,
-   "d24": 0.83,
-   "d7": 5.97,
-   "d30": -20.99,
+   "price": 49900,
+   "d24": 4.32,
+   "d7": 11.64,
+   "d30": -15.48,
    "ath": 126080,
-   "athPct": -62.1,
+   "athPct": -60.4,
    "athDate": "2025-10-06",
-   "mcap": 961368243184,
-   "vol": 23192651010,
+   "mcap": 1005447412652,
+   "vol": 38551177117,
    "spark": [
-    45168.28,
-    45712.93,
-    45500.18,
-    45839.28,
-    44773.93,
-    44679.31,
     44772.35,
     44472.86,
     45275.22,
@@ -56,26 +50,26 @@
     47046.16,
     47005.33,
     47116.78,
-    47577.97
+    47780.47,
+    48262.01,
+    49340.2,
+    48342.63,
+    49201.96,
+    49346.61,
+    49712.13
    ]
   },
   "eth": {
-   "price": 1552.04,
-   "d24": 1.67,
-   "d7": 10.43,
-   "d30": -8.74,
+   "price": 1578.72,
+   "d24": 1.6,
+   "d7": 10.72,
+   "d30": -4.67,
    "ath": 4946.05,
-   "athPct": -68.6,
+   "athPct": -68.1,
    "athDate": "2025-08-24",
-   "mcap": 189848142921,
-   "vol": 8194063800,
+   "mcap": 193321926303,
+   "vol": 11909321693,
    "spark": [
-    1406.08,
-    1432.84,
-    1465.37,
-    1486.69,
-    1435.5,
-    1426.49,
     1429.71,
     1438.18,
     1494.21,
@@ -112,26 +106,26 @@
     1513.58,
     1524.4,
     1528.1,
-    1539.43
+    1552.58,
+    1561.82,
+    1577.31,
+    1533.19,
+    1560.64,
+    1564.23,
+    1572.65
    ]
   },
   "sol": {
-   "price": 59.72,
-   "d24": 0.94,
-   "d7": 6.78,
-   "d30": -16.91,
+   "price": 61.89,
+   "d24": 3.54,
+   "d7": 11.27,
+   "d30": -9.89,
    "ath": 293.31,
-   "athPct": -79.6,
+   "athPct": -78.9,
    "athDate": "2025-01-19",
-   "mcap": 35621706092,
-   "vol": 2655018255,
+   "mcap": 36943586953,
+   "vol": 3060300248,
    "spark": [
-    56.06,
-    56.99,
-    57.1,
-    57.65,
-    56.02,
-    55.46,
     55.58,
     55.25,
     56.21,
@@ -168,102 +162,108 @@
     59.34,
     59.15,
     59.03,
-    59.47
+    59.72,
+    60.43,
+    61.37,
+    59.77,
+    61.21,
+    61.46,
+    61.67
    ]
   },
-  "stableMcap": 238401998324
+  "stableMcap": 239054960217
  },
  "fng": {
-  "value": 13,
+  "value": 15,
   "label": "Extreme Fear",
-  "prev": 10
+  "prev": 13
  },
  "broad": {
-  "btcDom": 53.9,
-  "ethDom": 10.6,
-  "altDom": 35.5,
-  "totalMcap": 1781306557717.6628,
-  "totalVol": 56370812479.41662,
-  "mcapChange24h": -1.67,
-  "ethBtc": 0.03249,
-  "stableMcap": 238401998324
+  "btcDom": 54.6,
+  "ethDom": 10.5,
+  "altDom": 34.9,
+  "totalMcap": 1842055852348.8909,
+  "totalVol": 78984474101.71577,
+  "mcapChange24h": 0.71,
+  "ethBtc": 0.03164,
+  "stableMcap": 239054960217
  },
  "onchain": {
-  "t": "2026-12-22",
-  "price": 45616.79,
-  "mvrv": 0.978518,
-  "mvrv_sth": 0.845891,
-  "mvrv_lth": 1.043342,
-  "realized": 49770.94,
-  "realized_sth": 57574.55,
-  "realized_lth": 46678.62,
-  "sopr_lth": 1.274522,
-  "aviv": 0.708925,
-  "cvdd": 52436.55,
-  "balanced": 34139,
-  "sma200": 68686.46,
-  "mayer": 0.664
+  "t": "2026-12-23",
+  "price": 47136.93,
+  "mvrv": 0.948752,
+  "mvrv_sth": 0.822272,
+  "mvrv_lth": 1.011727,
+  "realized": 49546.99,
+  "realized_sth": 57168.23,
+  "realized_lth": 46462.94,
+  "sopr_lth": 0.582176,
+  "aviv": 0.68822,
+  "cvdd": 52500.08,
+  "balanced": 33896.46,
+  "sma200": 68618.21,
+  "mayer": 0.687
  },
  "risk": {
-  "score": 0.108,
+  "score": 0.039,
   "label": "fundo / capitulação",
   "components": [
    {
     "key": "MVRV",
-    "v": 0.978518,
-    "s": 0.062
+    "v": 0.948752,
+    "s": 0.051
    },
    {
     "key": "Mayer",
-    "v": 0.664,
-    "s": 0.036
+    "v": 0.687,
+    "s": 0.048
    },
    {
     "key": "STH MVRV",
-    "v": 0.845891,
+    "v": 0.822272,
     "s": 0
    },
    {
     "key": "AVIV",
-    "v": 0.708925,
-    "s": 0.104
+    "v": 0.68822,
+    "s": 0.094
    },
    {
     "key": "SOPR LTH",
-    "v": 1.274522,
-    "s": 0.34
+    "v": 0.582176,
+    "s": 0
    }
   ]
  },
  "portfolio": {
-  "netWorth": 6536.04,
-  "gross": 7495.49,
-  "stables": 52.83,
+  "netWorth": 6700.44,
+  "gross": 7659.86,
+  "stables": 52.86,
   "lp": 0,
   "debt": 1012.28,
   "invested": 10969.4,
-  "roi": -40.4,
-  "move24": 141.06,
-  "move24Pct": 2.21,
+  "roi": -38.9,
+  "move24": 111.25,
+  "move24Pct": 1.69,
   "aave": {
    "hf": null,
-   "collateral": 4810.7,
+   "collateral": 4879.91,
    "debt": 0,
    "ltv": 0,
    "liqEth": null,
    "dropToLiq": null
   },
   "kamino": {
-   "ltv": 28.3,
+   "ltv": 27.4,
    "liqLtv": 80,
-   "collateral": 1980.21,
+   "collateral": 2049.18,
    "debt": 560.82,
    "liqSol": 20.63,
-   "dropToLiq": 65.5
+   "dropToLiq": 66.6
   },
   "carry": {
    "monthlyInterest": 5.14,
-   "monthlySupply": 10.59
+   "monthlySupply": 10.84
   },
   "dataAsOf": "2026-12-22"
  },
@@ -272,7 +272,103 @@
    "source": "Cointelegraph",
    "title": "Here’s what happened in crypto today",
    "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798092000000
+   "ts": 1798178400000
+  },
+  {
+   "source": "The Block",
+   "title": "Asia’s tokenization push gains momentum in 2026 as Singapore and Hong Kong lead the way",
+   "url": "https://www.theblock.co/news/regulation/2026-12-24-asias-tokenization-push-2026-455761",
+   "ts": 1798164062000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "6 of the biggest crypto security questions this year",
+   "url": "<![CDATA[https://cointelegraph.com/magazine/6-of-the-biggest-crypto-security-questions-this-year?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798163340000
+  },
+  {
+   "source": "The Block",
+   "title": "The year in data: 5 charts that show how crypto changed in 2026",
+   "url": "https://www.theblock.co/news/markets/2026-12-24-the-year-in-data-5-charts-that-show-how-crypto-changed-in-2026-447672",
+   "ts": 1798142462000
+  },
+  {
+   "source": "Decrypt",
+   "title": "The Best AI Large Language Models of 2026",
+   "url": "https://decrypt.co/385403/best-ai-large-language-models-2026",
+   "ts": 1798135263000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "AI advances put banks’ quantum security plans on a 2027 fast track: Danny Ryan",
+   "url": "<![CDATA[https://cointelegraph.com/magazine/ai-advances-banks-quantum-security-plans-2027-fast-track-danny-ryan?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798135200000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Butter Network urges users to revoke token approvals as exploit losses top $3 million",
+   "url": "<![CDATA[https://cointelegraph.com/news/butter-network-urges-users-to-revoke-token-approvals-as-exploit-losses-top-3-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798133514000
+  },
+  {
+   "source": "The Block",
+   "title": "XRP and SOL dominate altcoin ETF flows in 2026 as ZEC, HYPE emerge as new contenders",
+   "url": "https://www.theblock.co/news/markets/2026-12-24-xrp-sol-dominate-altcoin-etf-flows-2026-zec-hype-emerge-new-contenders-448117",
+   "ts": 1798131662000
+  },
+  {
+   "source": "The Block",
+   "title": "One Token Is a Third of Tokenized Commodities",
+   "url": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-24-one-token-third-of-tokenized-commodities-456598",
+   "ts": 1798131600000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitcoin nears $50K as global tensions ease, but Christmas rally faces risks",
+   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798129560000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Decrypt's Top 10 WTF Moments in Crypto and Tech 2026",
+   "url": "https://decrypt.co/385282/top-10-wtf-moments-crypto-tech-2026",
+   "ts": 1798128062000
+  },
+  {
+   "source": "Decrypt",
+   "title": "The Year in Solana 2026: Faster Than Ever, Despite a Brutal Market",
+   "url": "https://decrypt.co/385516/year-in-solana-2026-faster-than-ever-brutal-market",
+   "ts": 1798120863000
+  },
+  {
+   "source": "The Block",
+   "title": "Asia’s crypto regulation enters new phase of maturity in 2026 as stablecoins take center stage",
+   "url": "https://www.theblock.co/news/regulation/2026-12-24-asias-crypto-regulation-enters-new-phase-of-maturity-in-2026-as-stablecoins-take-center-stage-455121",
+   "ts": 1798120862000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Russia’s largest bank Sberbank rolls out crypto trading",
+   "url": "<![CDATA[https://cointelegraph.com/news/russia-sberbank-bitcoin-trading-live?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798115056000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "US Treasury finalizes rules for state oversight of stablecoins",
+   "url": "<![CDATA[https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798109782000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitcoin, Asian stocks find Christmas cheer in US-China trade truce",
+   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798103288000
+  },
+  {
+   "source": "The Block",
+   "title": "Ondo Finance and Mizuho affiliate to explore tokenization of Japanese ETFs",
+   "url": "https://www.theblock.co/news/business/2026-12-24-ondo-finance-mizuho-mou-456681",
+   "ts": 1798100711000
   },
   {
    "source": "Cointelegraph",
@@ -329,34 +425,10 @@
    "ts": 1798054262000
   },
   {
-   "source": "Cointelegraph",
-   "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
-   "url": "<![CDATA[https://cointelegraph.com/news/crypto-wallet-cielo-shut-down-months-after-trading-bot-acquisition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798052413000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Zelenskyy signs law regulating Ukraine’s crypto market, taxing profits",
-   "url": "<![CDATA[https://cointelegraph.com/news/zelenskyy-signs-ukraines-crypto-regulation-taxation-bill-law?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798049308000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
-   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798047618000
-  },
-  {
    "source": "The Block",
    "title": "Bitcoin’s Attention Vacuum",
    "url": "https://www.theblock.co/newsletters/data-and-insights/2026-12-23-data-insights-predicting-2026-bitcoins-attention-vacuum-456563",
    "ts": 1798046820000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "OCC weighs easing stablecoin rules ahead of GENIUS Act rollout",
-   "url": "<![CDATA[https://cointelegraph.com/news/occ-weighs-easing-stablecoin-requirements-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798046091000
   },
   {
    "source": "The Block",
@@ -377,28 +449,10 @@
    "ts": 1798031786000
   },
   {
-   "source": "Cointelegraph",
-   "title": "UAE investor exits 49% WLFI stake ahead of US probes: Report",
-   "url": "<![CDATA[https://cointelegraph.com/news/uae-investor-exit-world-liberty-stake-us-probes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798030494000
-  },
-  {
    "source": "Decrypt",
    "title": "Welcome to The Trenches: Decrypt and Phantom's New Meme Coin Situation Room",
    "url": "https://decrypt.co/385612/welcome-to-the-trenches-decrypt-and-phantoms-new-meme-coin-situation-room",
    "ts": 1798029651000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Ethereum devs back PQ Orbit for post-quantum consensus upgrade",
-   "url": "<![CDATA[https://cointelegraph.com/news/ethereum-devs-pq-orbit-post-quantum-consensus-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798029044000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Paribu puts hot wallet theft at $13.6M as withdrawals resume",
-   "url": "<![CDATA[https://cointelegraph.com/news/paribu-13-6-million-hot-wallet-theft-withdrawals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798026368000
   },
   {
    "source": "Decrypt",
@@ -411,66 +465,6 @@
    "title": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts",
    "url": "https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts",
    "ts": 1798022630000
-  },
-  {
-   "source": "The Block",
-   "title": "‘No-fail mission’: US lawmakers press financial and crypto firms on quantum readiness",
-   "url": "https://www.theblock.co/news/regulation/2026-12-23-us-lawmakers-press-financial-firms-quantum-readiness-456632",
-   "ts": 1798011107000
-  },
-  {
-   "source": "The Block",
-   "title": "Zcash, bitcoin jump after Anthropic publishes cryptography research, Circle bets $300 million on Variational, and more",
-   "url": "https://www.theblock.co/newsletters/the-daily/2026-12-23-zcash-bitcoin-jump-anthropic-cryptography-research-circle-300-million-variational-more-crypto-news-456621",
-   "ts": 1798005600000
-  },
-  {
-   "source": "The Block",
-   "title": "Zcash surges 25%, bitcoin edges higher after Anthropic publishes post-quantum research notes",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic-publishes-post-quantum-research-notes-456611",
-   "ts": 1797974707000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Five of the Best-Performing Crypto Stocks of 2026",
-   "url": "https://decrypt.co/385506/five-best-performing-crypto-stocks-2026",
-   "ts": 1797966062000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Decrypt’s Emerging Tech Trend of the Year 2026: Agentic AI",
-   "url": "https://decrypt.co/385281/decrypt-emerging-tech-trend-2026-agentic-ai",
-   "ts": 1797958863000
-  },
-  {
-   "source": "The Block",
-   "title": "CFTC sues California and AG Rob Bonta, warns Kalshi crackdown could ‘spark a liquidity crisis’",
-   "url": "https://www.theblock.co/news/regulation/2026-12-22-cftc-sues-california-rob-bonta-warns-kalshi-crackdown-could-spark-liquidity-crisis-456593",
-   "ts": 1797956612000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Swedish Prosecutors Target 'VPN-Friendly' Crypto Casino Rainbet",
-   "url": "https://decrypt.co/385607/swedish-prosecutors-target-vpn-friendly-crypto-casino-rainbet",
-   "ts": 1797955262000
-  },
-  {
-   "source": "Decrypt",
-   "title": "'Leverage Has Not Left the Market' as Bitcoin Holds Near $45K",
-   "url": "https://decrypt.co/385608/leverage-has-not-left-the-market-as-bitcoin-holds-near-45k",
-   "ts": 1797952693000
-  },
-  {
-   "source": "The Block",
-   "title": "Circle backs Variational with $300 million as Omni moves to Arc",
-   "url": "https://www.theblock.co/news/business/2026-12-22-circle-backs-variational-with-300-million-as-omni-moves-to-arc-456579",
-   "ts": 1797952049000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Morning Minute: Tom Lee’s Bitmine Hits 5% of Ethereum—Now What?",
-   "url": "https://decrypt.co/385603/morning-minute-tom-lees-bitmine-hits-5-of-ethereum-now-what",
-   "ts": 1797944809000
   }
  ],
  "narrative": null
