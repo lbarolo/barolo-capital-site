@@ -1,25 +1,19 @@
 {
- "updated": "2026-12-25T08:02:14.436Z",
- "date": "2026-12-25",
+ "updated": "2026-12-26T08:01:57.682Z",
+ "date": "2026-12-26",
  "source": "preço: coinbase/coinpaprika/coingecko · alternative.me · Bitcoin Lab (via btc-onchain.json) · RSS · narrativa por Claude Haiku",
  "market": {
   "btc": {
-   "price": 49900,
-   "d24": 4.32,
-   "d7": 11.64,
-   "d30": -15.48,
+   "price": 49208,
+   "d24": -1.12,
+   "d7": 4.63,
+   "d30": -18.65,
    "ath": 126080,
-   "athPct": -60.4,
+   "athPct": -61,
    "athDate": "2025-10-06",
-   "mcap": 1005447412652,
-   "vol": 38551177117,
+   "mcap": 990289397573,
+   "vol": 26028364891,
    "spark": [
-    44772.35,
-    44472.86,
-    45275.22,
-    45737.33,
-    45715.36,
-    46905.59,
     47217.71,
     47184.54,
     47224.75,
@@ -56,26 +50,26 @@
     48342.63,
     49201.96,
     49346.61,
-    49712.13
+    49881.72,
+    50321.6,
+    49424.82,
+    49435.61,
+    49860.88,
+    48981.54,
+    48941.57
    ]
   },
   "eth": {
-   "price": 1578.72,
-   "d24": 1.6,
-   "d7": 10.72,
-   "d30": -4.67,
+   "price": 1566.56,
+   "d24": -0.63,
+   "d7": 0.13,
+   "d30": -7.04,
    "ath": 4946.05,
-   "athPct": -68.1,
+   "athPct": -68.3,
    "athDate": "2025-08-24",
-   "mcap": 193321926303,
-   "vol": 11909321693,
+   "mcap": 191649923797,
+   "vol": 8497201352,
    "spark": [
-    1429.71,
-    1438.18,
-    1494.21,
-    1497.99,
-    1514.81,
-    1557.47,
     1574.92,
     1562.3,
     1562.21,
@@ -112,26 +106,26 @@
     1533.19,
     1560.64,
     1564.23,
-    1572.65
+    1578.36,
+    1609.14,
+    1572.99,
+    1576.04,
+    1587.9,
+    1561.91,
+    1558.42
    ]
   },
   "sol": {
-   "price": 61.89,
-   "d24": 3.54,
-   "d7": 11.27,
-   "d30": -9.89,
+   "price": 59.89,
+   "d24": -3.17,
+   "d7": -0.32,
+   "d30": -15.17,
    "ath": 293.31,
-   "athPct": -78.9,
+   "athPct": -79.6,
    "athDate": "2025-01-19",
-   "mcap": 36943586953,
-   "vol": 3060300248,
+   "mcap": 35734948730,
+   "vol": 2026164844,
    "spark": [
-    55.58,
-    55.25,
-    56.21,
-    57.61,
-    57.69,
-    59.81,
     60.15,
     60.45,
     60.27,
@@ -168,111 +162,183 @@
     59.77,
     61.21,
     61.46,
-    61.67
+    61.88,
+    62.35,
+    60.95,
+    60.98,
+    61.34,
+    59.94,
+    59.81
    ]
   },
-  "stableMcap": 239054960217
+  "stableMcap": 239162909395
  },
  "fng": {
   "value": 15,
   "label": "Extreme Fear",
-  "prev": 13
+  "prev": 15
  },
  "broad": {
-  "btcDom": 54.6,
-  "ethDom": 10.5,
-  "altDom": 34.9,
-  "totalMcap": 1842055852348.8909,
-  "totalVol": 78984474101.71577,
-  "mcapChange24h": 0.71,
-  "ethBtc": 0.03164,
-  "stableMcap": 239054960217
+  "btcDom": 55.3,
+  "ethDom": 10.7,
+  "altDom": 34,
+  "totalMcap": 1790588512827.2175,
+  "totalVol": 56617798512.88468,
+  "mcapChange24h": -5.2,
+  "ethBtc": 0.03184,
+  "stableMcap": 239162909395
  },
  "onchain": {
-  "t": "2026-12-23",
-  "price": 47136.93,
-  "mvrv": 0.948752,
-  "mvrv_sth": 0.822272,
-  "mvrv_lth": 1.011727,
-  "realized": 49546.99,
-  "realized_sth": 57168.23,
-  "realized_lth": 46462.94,
-  "sopr_lth": 0.582176,
-  "aviv": 0.68822,
-  "cvdd": 52500.08,
-  "balanced": 33896.46,
-  "sma200": 68618.21,
-  "mayer": 0.687
+  "t": "2026-12-24",
+  "price": 48077.92,
+  "mvrv": 0.990052,
+  "mvrv_sth": 0.858115,
+  "mvrv_lth": 1.055993,
+  "realized": 49516.66,
+  "realized_sth": 57129.97,
+  "realized_lth": 46424.63,
+  "sopr_lth": 0.61732,
+  "aviv": 0.718324,
+  "cvdd": 52515.13,
+  "balanced": 33862,
+  "sma200": 68548.92,
+  "mayer": 0.701
  },
  "risk": {
-  "score": 0.039,
+  "score": 0.046,
   "label": "fundo / capitulação",
   "components": [
    {
     "key": "MVRV",
-    "v": 0.948752,
-    "s": 0.051
+    "v": 0.990052,
+    "s": 0.066
    },
    {
     "key": "Mayer",
-    "v": 0.687,
-    "s": 0.048
+    "v": 0.701,
+    "s": 0.056
    },
    {
     "key": "STH MVRV",
-    "v": 0.822272,
+    "v": 0.858115,
     "s": 0
    },
    {
     "key": "AVIV",
-    "v": 0.68822,
-    "s": 0.094
+    "v": 0.718324,
+    "s": 0.109
    },
    {
     "key": "SOPR LTH",
-    "v": 0.582176,
+    "v": 0.61732,
     "s": 0
    }
   ]
  },
  "portfolio": {
-  "netWorth": 6700.44,
-  "gross": 7659.86,
-  "stables": 52.86,
+  "netWorth": 6615.83,
+  "gross": 7593.91,
+  "stables": 35.31,
   "lp": 0,
-  "debt": 1012.28,
-  "invested": 10969.4,
-  "roi": -38.9,
-  "move24": 111.25,
-  "move24Pct": 1.69,
+  "debt": 1013.39,
+  "invested": 10986.64,
+  "roi": -39.8,
+  "move24": -162.01,
+  "move24Pct": -2.39,
   "aave": {
    "hf": null,
-   "collateral": 4879.91,
+   "collateral": 4852.23,
    "debt": 0,
    "ltv": 0,
    "liqEth": null,
    "dropToLiq": null
   },
   "kamino": {
-   "ltv": 27.4,
+   "ltv": 28.3,
    "liqLtv": 80,
-   "collateral": 2049.18,
-   "debt": 560.82,
-   "liqSol": 20.63,
-   "dropToLiq": 66.6
+   "collateral": 1985.99,
+   "debt": 561.48,
+   "liqSol": 20.64,
+   "dropToLiq": 65.5
   },
   "carry": {
-   "monthlyInterest": 5.14,
-   "monthlySupply": 10.84
+   "monthlyInterest": 2.56,
+   "monthlySupply": 11
   },
-  "dataAsOf": "2026-12-22"
+  "dataAsOf": "2026-12-25"
  },
  "news": [
   {
    "source": "Cointelegraph",
+   "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
+   "url": "<![CDATA[https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798235446000
+  },
+  {
+   "source": "The Block",
+   "title": "Crypto’s 12 biggest stories of 2026: From bitcoin’s bear market to Strategy’s BTC sales, tokenized stocks and the $6.3 billion Binance hack",
+   "url": "https://www.theblock.co/news/markets/2026-12-25-cryptos-12-biggest-stories-of-2026-from-bitcoins-bear-market-to-strategys-btc-sales-tokenized-stocks-and-the-6-3-billion-binance-hack-447061",
+   "ts": 1798225262000
+  },
+  {
+   "source": "Decrypt",
+   "title": "The 10 Most-Hyped Crypto Projects of 2026",
+   "url": "https://decrypt.co/385405/10-most-hyped-crypto-projects-2026",
+   "ts": 1798221662000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitcoin went mainstream, but can it stay revolutionary?",
+   "url": "<![CDATA[https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798221600000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in",
+   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798214698000
+  },
+  {
+   "source": "Decrypt",
+   "title": "The Year in AI Security 2026: The Machines Start Hacking on Their Own",
+   "url": "https://decrypt.co/385399/year-ai-security-2026-machines-start-hacking",
+   "ts": 1798214464000
+  },
+  {
+   "source": "The Block",
+   "title": "Crypto DATs in 2026: A year of reckoning and changing business models",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-25-crypto-dats-in-2026-a-year-of-reckoning-and-changing-business-models-455765",
+   "ts": 1798210863000
+  },
+  {
+   "source": "Decrypt",
+   "title": "The Year in Dogecoin 2026: DOGE Gets Wall Street's Stamp—And a Cold Shoulder",
+   "url": "https://decrypt.co/385522/year-in-dogecoin-2026-doge-gets-wall-street-stamp",
+   "ts": 1798207263000
+  },
+  {
+   "source": "Cointelegraph",
    "title": "Here’s what happened in crypto today",
    "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798178400000
+   "ts": 1798205618000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Coinbase confirms exploit on Christmas, says user funds safe",
+   "url": "<![CDATA[https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798205501000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
+   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798191745000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
+   "url": "<![CDATA[https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798188247000
   },
   {
    "source": "The Block",
@@ -353,118 +419,10 @@
    "ts": 1798115056000
   },
   {
-   "source": "Cointelegraph",
-   "title": "US Treasury finalizes rules for state oversight of stablecoins",
-   "url": "<![CDATA[https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798109782000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Bitcoin, Asian stocks find Christmas cheer in US-China trade truce",
-   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798103288000
-  },
-  {
    "source": "The Block",
    "title": "Ondo Finance and Mizuho affiliate to explore tokenization of Japanese ETFs",
    "url": "https://www.theblock.co/news/business/2026-12-24-ondo-finance-mizuho-mou-456681",
    "ts": 1798100711000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Over 70% of surveyed Korean banks, brokers eye stablecoin deals",
-   "url": "<![CDATA[https://cointelegraph.com/news/over-70-of-surveyed-korean-banks-brokers-eye-stablecoin-deals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798086425000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
-   "url": "<![CDATA[https://cointelegraph.com/news/singapore-police-tether-recover-38m-in-stolen-crypto-in-6-hours?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798080787000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Evernode to shut down and relaunch after hack, warns against buying EVR",
-   "url": "<![CDATA[https://cointelegraph.com/news/evernode-to-shut-down-and-relaunch-after-hack-warns-against-buying-evr?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798075706000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "5 unsettling ways AI could change privacy forever",
-   "url": "<![CDATA[https://cointelegraph.com/magazine/5-unsettling-ai-privacy-never-be-the-same?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798071648000
-  },
-  {
-   "source": "The Block",
-   "title": "From CZ to Crypto Mom: 10 standout interviews from The Block in 2026",
-   "url": "https://www.theblock.co/news/business/2026-12-23-cz-to-crypto-mom-10-standout-interviews-from-the-block-2026-456017",
-   "ts": 1798068662000
-  },
-  {
-   "source": "The Block",
-   "title": "Crypto inflows to sanctioned entities fell 32% to nearly $60 billion in 2026: TRM Labs",
-   "url": "https://www.theblock.co/news/regulation/2026-12-23-crypto-inflows-to-sanctioned-entities-fell-32-to-nearly-60-billion-in-2026-trm-labs-456655",
-   "ts": 1798060367000
-  },
-  {
-   "source": "Decrypt",
-   "title": "The Year in Ethereum 2026: A Smaller 'Ship of Theseus' Races Quantum and AI Threats",
-   "url": "https://decrypt.co/385622/the-year-in-ethereum-2026-a-smaller-ship-of-theseus-races-quantum-and-ai-threats",
-   "ts": 1798059663000
-  },
-  {
-   "source": "Decrypt",
-   "title": "The Year in Bitcoin 2026: War and Cryptography Threats Scare Investors",
-   "url": "https://decrypt.co/385031/the-year-in-bitcoin-2026-war-and-cryptography-threats-scare-investors",
-   "ts": 1798056062000
-  },
-  {
-   "source": "The Block",
-   "title": "SEC, CFTC face mounting political headwinds as they reshape crypto, prediction markets regulation",
-   "url": "https://www.theblock.co/news/regulation/2026-12-23-sec-cftc-face-mounting-political-headwinds-as-they-reshape-crypto-prediction-markets-regulation-456028",
-   "ts": 1798054262000
-  },
-  {
-   "source": "The Block",
-   "title": "Bitcoin’s Attention Vacuum",
-   "url": "https://www.theblock.co/newsletters/data-and-insights/2026-12-23-data-insights-predicting-2026-bitcoins-attention-vacuum-456563",
-   "ts": 1798046820000
-  },
-  {
-   "source": "The Block",
-   "title": "Ethereum Foundation tests whether AI can handle the network’s future upgrades",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-23-ethereum-foundation-tests-whether-ai-can-handle-networks-future-upgrades-456647",
-   "ts": 1798037749000
-  },
-  {
-   "source": "Decrypt",
-   "title": "From Screen Price to Wallet: How a Tokenized Stock Swap Actually Works",
-   "url": "https://decrypt.co/385634/from-screen-price-to-wallet-how-a-tokenized-stock-swap-actually-works",
-   "ts": 1798036453000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Morning Minute: Claude Calls Zcash 'Most Sophisticated Cryptography Ever'",
-   "url": "https://decrypt.co/385630/morning-minute-claude-calls-zcash-most-sophisticated-cryptography-ever",
-   "ts": 1798031786000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Welcome to The Trenches: Decrypt and Phantom's New Meme Coin Situation Room",
-   "url": "https://decrypt.co/385612/welcome-to-the-trenches-decrypt-and-phantoms-new-meme-coin-situation-room",
-   "ts": 1798029651000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Emirati Royal Gives Away 49% Stake in Trump-Backed World Liberty Financial",
-   "url": "https://decrypt.co/385626/emirati-royal-gives-away-49-stake-in-trump-backed-world-liberty-financial",
-   "ts": 1798025892000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts",
-   "url": "https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts",
-   "ts": 1798022630000
   }
  ],
  "narrative": null
