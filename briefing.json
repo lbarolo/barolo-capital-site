@@ -1,25 +1,19 @@
 {
- "updated": "2026-12-31T08:03:06.199Z",
- "date": "2026-12-31",
+ "updated": "2027-01-01T08:02:10.986Z",
+ "date": "2027-01-01",
  "source": "preço: coinbase/coinpaprika/coingecko · alternative.me · Bitcoin Lab (via btc-onchain.json) · RSS · narrativa por Claude Haiku",
  "market": {
   "btc": {
-   "price": 51212,
-   "d24": 5.35,
-   "d7": 7.62,
-   "d30": -15.37,
+   "price": 49375,
+   "d24": -3.59,
+   "d7": -0.67,
+   "d30": -17.47,
    "ath": 126080,
-   "athPct": -59.4,
+   "athPct": -60.8,
    "athDate": "2025-10-06",
-   "mcap": 1030606897094,
-   "vol": 31354997204,
+   "mcap": 993632293742,
+   "vol": 23991915254,
    "spark": [
-    47780.47,
-    48262.01,
-    49340.2,
-    48342.63,
-    49201.96,
-    49346.61,
     49881.72,
     50321.6,
     49424.82,
@@ -56,26 +50,26 @@
     48365.35,
     49962.03,
     51093.65,
-    50944.84
+    51214.12,
+    50991.02,
+    49632.57,
+    49284.96,
+    49330.54,
+    49176.71,
+    49341.05
    ]
   },
   "eth": {
-   "price": 1644.32,
-   "d24": 4.43,
-   "d7": 6.78,
-   "d30": -3.08,
+   "price": 1598.87,
+   "d24": -2.77,
+   "d7": 1.67,
+   "d30": -4.07,
    "ath": 4946.05,
-   "athPct": -66.8,
+   "athPct": -67.7,
    "athDate": "2025-08-24",
-   "mcap": 193575563138,
-   "vol": 10252991374,
+   "mcap": 195630836997,
+   "vol": 7827350992,
    "spark": [
-    1552.58,
-    1561.82,
-    1577.31,
-    1533.19,
-    1560.64,
-    1564.23,
     1578.36,
     1609.14,
     1572.99,
@@ -112,26 +106,26 @@
     1559.21,
     1595.58,
     1643.69,
-    1641.71
+    1644.09,
+    1639.6,
+    1609.09,
+    1589.92,
+    1597.77,
+    1591.35,
+    1601.15
    ]
   },
   "sol": {
-   "price": 60.99,
-   "d24": 1.58,
-   "d7": 2.55,
-   "d30": -16.48,
+   "price": 60.12,
+   "d24": -1.44,
+   "d7": -2.54,
+   "d30": -16.96,
    "ath": 293.31,
-   "athPct": -79.2,
+   "athPct": -79.5,
    "athDate": "2025-01-19",
-   "mcap": 36402508364,
-   "vol": 2417885152,
+   "mcap": 35886818042,
+   "vol": 2551445724,
    "spark": [
-    59.72,
-    60.43,
-    61.37,
-    59.77,
-    61.21,
-    61.46,
     61.88,
     62.35,
     60.95,
@@ -168,111 +162,231 @@
     58.76,
     60.37,
     61.16,
-    61.04
+    60.99,
+    61.31,
+    59.85,
+    59.42,
+    59.75,
+    59.94,
+    60.14
    ]
   },
-  "stableMcap": 238292257579
+  "stableMcap": 237966194745
  },
  "fng": {
   "value": 19,
   "label": "Extreme Fear",
-  "prev": 10
+  "prev": 19
  },
  "broad": {
-  "btcDom": 55.2,
-  "ethDom": 10.4,
-  "altDom": 34.4,
-  "totalMcap": 1868961945284.1267,
-  "totalVol": 72689325496.87001,
-  "mcapChange24h": 0.77,
-  "ethBtc": 0.03211,
-  "stableMcap": 238292257579
+  "btcDom": 54.5,
+  "ethDom": 10.7,
+  "altDom": 34.8,
+  "totalMcap": 1823375130590.5151,
+  "totalVol": 56182322848.148,
+  "mcapChange24h": -5.01,
+  "ethBtc": 0.03238,
+  "stableMcap": 237966194745
  },
  "onchain": {
-  "t": "2026-12-29",
-  "price": 48516.72,
-  "mvrv": 0.974573,
-  "mvrv_sth": 0.846258,
-  "mvrv_lth": 1.039262,
-  "realized": 49365.61,
-  "realized_sth": 56850.77,
-  "realized_lth": 46292.84,
-  "sopr_lth": 0.811736,
-  "aviv": 0.707428,
-  "cvdd": 52561.06,
-  "balanced": 33699.01,
-  "sma200": 68209.01,
-  "mayer": 0.711
+  "t": "2026-12-30",
+  "price": 48501.01,
+  "mvrv": 1.005055,
+  "mvrv_sth": 0.873205,
+  "mvrv_lth": 1.071682,
+  "realized": 49346.69,
+  "realized_sth": 56797.84,
+  "realized_lth": 46278.8,
+  "sopr_lth": 0.768754,
+  "aviv": 0.729667,
+  "cvdd": 52577.88,
+  "balanced": 33675.43,
+  "sma200": 68132.2,
+  "mayer": 0.712
  },
  "risk": {
-  "score": 0.045,
+  "score": 0.05,
   "label": "fundo / capitulação",
   "components": [
    {
     "key": "MVRV",
-    "v": 0.974573,
-    "s": 0.06
+    "v": 1.005055,
+    "s": 0.071
    },
    {
     "key": "Mayer",
-    "v": 0.711,
+    "v": 0.712,
     "s": 0.062
    },
    {
     "key": "STH MVRV",
-    "v": 0.846258,
+    "v": 0.873205,
     "s": 0
    },
    {
     "key": "AVIV",
-    "v": 0.707428,
-    "s": 0.104
+    "v": 0.729667,
+    "s": 0.115
    },
    {
     "key": "SOPR LTH",
-    "v": 0.811736,
+    "v": 0.768754,
     "s": 0
    }
   ]
  },
  "portfolio": {
-  "netWorth": 6924.75,
-  "gross": 7902.84,
+  "netWorth": 6730.74,
+  "gross": 7708.83,
   "stables": 35.3,
   "lp": 0,
   "debt": 1013.39,
   "invested": 10986.64,
-  "roi": -37,
-  "move24": 263.64,
-  "move24Pct": 3.96,
+  "roi": -38.7,
+  "move24": -146.05,
+  "move24Pct": -2.12,
   "aave": {
    "hf": null,
-   "collateral": 5095.44,
+   "collateral": 4955.82,
    "debt": 0,
    "ltv": 0,
    "liqEth": null,
    "dropToLiq": null
   },
   "kamino": {
-   "ltv": 27.8,
+   "ltv": 28.1,
    "liqLtv": 80,
-   "collateral": 2022.48,
+   "collateral": 1994.95,
    "debt": 561.48,
    "liqSol": 20.64,
-   "dropToLiq": 66.1
+   "dropToLiq": 65.7
   },
   "carry": {
    "monthlyInterest": 2.56,
-   "monthlySupply": 11.38
+   "monthlySupply": 11.15
   },
   "dataAsOf": "2026-12-25"
  },
  "news": [
   {
+   "source": "The Block",
+   "title": "Crypto VC funding fell 40% in 2026, with fewer but larger deals",
+   "url": "https://www.theblock.co/news/deals/2026-12-31-crypto-vc-funding-fell-40-in-2026-with-fewer-but-larger-deals-458118",
+   "ts": 1798756333000
+  },
+  {
+   "source": "The Block",
+   "title": "Best and worst crypto stocks of 2026: Riot Platforms bucks trend as Coinbase, Strategy and more slide",
+   "url": "https://www.theblock.co/news/markets/2026-12-31-best-worst-crypto-stocks-2026-strategy-riot-coinbase-456332",
+   "ts": 1798745462000
+  },
+  {
+   "source": "The Block",
+   "title": "CryptoQuant says bitcoin price could hit $99,000 in 2027 depending on Fed and quantum developments",
+   "url": "https://www.theblock.co/news/markets/2026-12-31-cryptoquant-says-bitcoin-price-could-hit-99000-in-2027-depending-on-fed-and-quantum-developments-458106",
+   "ts": 1798743698000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Out of Crypto, Into AI: Why Treasury Firms Swapped Tokens for Data Centers",
+   "url": "https://decrypt.co/385830/crypto-ai-why-treasury-firms-swapped-tokens-data-centers",
+   "ts": 1798740063000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Crypto’s New Year’s resolutions: What industry leaders want to see in 2027",
+   "url": "<![CDATA[https://cointelegraph.com/magazine/cryptos-new-years-resolutions-what-industry-leaders-want-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798740000000
+  },
+  {
+   "source": "The Block",
+   "title": "Sen. Blumenthal presses Polymarket CEO over suspicious bets ahead of US strikes on Cuba",
+   "url": "https://www.theblock.co/news/regulation/2026-12-31-sen-blumenthal-presses-polymarket-ceo-over-suspicious-bets-ahead-of-us-strikes-on-cuba-458102",
+   "ts": 1798738862000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitcoin battles for $50K as US stocks fall in last 2026 trading session",
+   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-battles-50k-us-stocks-fall-last-2026-trading-session?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798738321000
+  },
+  {
+   "source": "The Block",
+   "title": "Ethereum Fell From 80% of RWA Volume to 14%. Here’s Who Took It",
+   "url": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-31-ethereum-fell-from-80-of-rwa-volume-to-14-457979",
+   "ts": 1798736400000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk",
+   "url": "<![CDATA[https://cointelegraph.com/news/ethereum-researcher-urges-privacy-protocol-withdrawals-warns-500m-at-risk?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798736369000
+  },
+  {
+   "source": "Decrypt",
+   "title": "How AI and Quantum Fears Crashed Bitcoin in 2026",
+   "url": "https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026",
+   "ts": 1798732863000
+  },
+  {
+   "source": "The Block",
+   "title": "Fake Android VPN app gives hackers access to crypto wallet private keys: Kaspersky",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-31-fake-android-vpn-app-gives-hackers-access-to-crypto-wallet-private-keys-kaspersky-458087",
+   "ts": 1798728885000
+  },
+  {
+   "source": "The Block",
+   "title": "Bittensor developers failed to apply security fix before 229,000 TAO theft, foundation says",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-31-bittensor-developers-failed-to-apply-security-fix-before-229000-tao-theft-foundation-says-458084",
+   "ts": 1798727872000
+  },
+  {
    "source": "Cointelegraph",
    "title": "Here’s what happened in crypto today",
    "url": "<![CDATA[https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798696800000
+   "ts": 1798726218000
+  },
+  {
+   "source": "Decrypt",
+   "title": "Crypto Crystal Ball 2027: Will Congress Ever Pass the Clarity Act?",
+   "url": "https://decrypt.co/385228/crypto-crystal-ball-2027-will-congress-ever-pass-clarity-act",
+   "ts": 1798725662000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "A serial hacker? Bittensor attacker’s wallets linked to 19 incidents",
+   "url": "<![CDATA[https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798720829000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
+   "url": "<![CDATA[https://cointelegraph.com/news/latvia-crypto-license-hub-poland-mica-deadlock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798720200000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
+   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798712750000
+  },
+  {
+   "source": "The Block",
+   "title": "Cambodia detains North Korean man over fraud, money laundering charges linked to $1.2 billion in bitcoin transfers: report",
+   "url": "https://www.theblock.co/news/regulation/2026-12-31-cambodia-detains-north-korean-man-bitcoin-458079",
+   "ts": 1798708415000
+  },
+  {
+   "source": "Cointelegraph",
+   "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
+   "url": "<![CDATA[https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
+   "ts": 1798706309000
+  },
+  {
+   "source": "The Block",
+   "title": "NSA issues follow-up notice flagging elliptic-curve algorithms for urgent post-quantum migration",
+   "url": "https://www.theblock.co/news/defi/2026-12-31-nsa-follow-up-notice-post-quantum-migration-458072",
+   "ts": 1798702979000
   },
   {
    "source": "Cointelegraph",
@@ -293,16 +407,22 @@
    "ts": 1798673218000
   },
   {
+   "source": "The Block",
+   "title": "Crypto’s 2027 outlook: Bitcoin’s recovery, quantum security and a $600 billion stablecoin market",
+   "url": "https://www.theblock.co/news/markets/2026-12-30-bitcoin-recovery-quantum-security-600-billion-stablecoin-market-cryptos-2027-outlook-455360",
+   "ts": 1798669862000
+  },
+  {
    "source": "Cointelegraph",
    "title": "Trump signs law banning war, death bets on US prediction markets: Report",
    "url": "<![CDATA[https://cointelegraph.com/news/trump-signs-law-banning-war-death-bets-on-us-prediction-markets-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
    "ts": 1798668687000
   },
   {
-   "source": "Cointelegraph",
-   "title": "Fed officials float larger rate hikes as inflation progress stalls",
-   "url": "<![CDATA[https://cointelegraph.com/news/fed-officials-float-larger-rate-hikes-asinflation-progress-stalls?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798667173000
+   "source": "The Block",
+   "title": "‘All done behind the scenes’: Vitalik Buterin details Ethereum’s planned switch to quantum-safe wallets",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-30-all-done-behind-the-scenes-vitalik-buterin-details-ethereums-planned-switch-to-quantum-safe-wallets-458064",
+   "ts": 1798668042000
   },
   {
    "source": "Decrypt",
@@ -311,34 +431,16 @@
    "ts": 1798664212000
   },
   {
-   "source": "Cointelegraph",
-   "title": "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn",
-   "url": "<![CDATA[https://cointelegraph.com/news/zcash-nears-1k-back-to-back-annual-gains-despite-crypto-downturn?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798661065000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "New York overhauls stablecoin rules ahead of GENIUS Act rollout",
-   "url": "<![CDATA[https://cointelegraph.com/news/new-york-overhauls-stablecoin-rules-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798659507000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
-   "url": "<![CDATA[https://cointelegraph.com/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798657785000
+   "source": "The Block",
+   "title": "Trump signs DEATH BETS Act, banning prediction market bets on war and assassination",
+   "url": "https://www.theblock.co/news/regulation/2026-12-30-trump-signs-death-bets-act-banning-prediction-market-bets-on-war-and-assassination-458058",
+   "ts": 1798658030000
   },
   {
    "source": "Decrypt",
    "title": "An Anonymous GitHub User May Have Solved One of Math’s Biggest Problems With Claude",
    "url": "https://decrypt.co/385827/anonymous-github-user-solved-math-biggest-problems-claude",
    "ts": 1798656364000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Bittensor co-founder pledges to repay users after $39M hack",
-   "url": "<![CDATA[https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798655150000
   },
   {
    "source": "Decrypt",
@@ -359,58 +461,10 @@
    "ts": 1798648618000
   },
   {
-   "source": "Cointelegraph",
-   "title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
-   "url": "<![CDATA[https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798647692000
-  },
-  {
-   "source": "Cointelegraph",
-   "title": "Bitcoin price tests $49K as markets brace for Fed minutes",
-   "url": "<![CDATA[https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound]]>",
-   "ts": 1798646341000
-  },
-  {
    "source": "Decrypt",
    "title": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
    "url": "https://decrypt.co/385785/year-crypto-etfs-2026-wall-street-built-more-doors-investors-head-exits",
    "ts": 1798628463000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Coinbase Hacker Prepped for 19 Months, Stole $87 Million, Analysts Say",
-   "url": "https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss",
-   "ts": 1798580163000
-  },
-  {
-   "source": "Decrypt",
-   "title": "FBI Investigates Hack That Stole Code From Google’s Most Powerful AI Model",
-   "url": "https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model",
-   "ts": 1798576497000
-  },
-  {
-   "source": "Decrypt",
-   "title": "CFTC Overstepped in Approving Stock Perps, Judge Rules, Halting Kalshi and Coinbase Bets",
-   "url": "https://decrypt.co/385762/cftc-overstepped-approving-stock-perps-kalshi-coinbase",
-   "ts": 1798574890000
-  },
-  {
-   "source": "Decrypt",
-   "title": "One of the World's Top Bitcoin Mining Nations Is Now Mining for the State",
-   "url": "https://decrypt.co/385760/kazakhstan-bitcoin-mining-state-crypto-reserve",
-   "ts": 1798571763000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Would You Let an AI Agent Trade Without Asking? One in Eight Brits Say Yes",
-   "url": "https://decrypt.co/385758/fca-uk-adults-ai-agents-invest-without-approving-trade",
-   "ts": 1798569062000
-  },
-  {
-   "source": "Decrypt",
-   "title": "Anthropic Admits 'Spyware' in Claude Desktop Was on Your Smartphone Too",
-   "url": "https://decrypt.co/385755/anthropic-spyware-claude-desktop-smartphone-too",
-   "ts": 1798565420000
   }
  ],
  "narrative": null
