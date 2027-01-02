@@ -123,7 +123,7 @@ window.BENCHMARK_DATA = {
   77423.98,
   59539.5,
   49315.76,
-  49349.77
+  46756
  ],
  "ethUsd": [
   2689.72,
@@ -186,7 +186,7 @@ window.BENCHMARK_DATA = {
   2252.66,
   1663.5,
   1597.38,
-  1599.04
+  1518
  ],
  "cdiMonthlyPct": [
   0.73,
@@ -253,6 +253,6 @@ window.BENCHMARK_DATA = {
  ],
  "source": "BTC via Coinbase Exchange · ETH via Coinbase Exchange (fechamento mensal em USD) + CDI % a.m. via BCB SGS 4391",
  "cdiEstimados": [],
- "fetchedAt": "2027-01-01T08:02:25.765Z",
+ "fetchedAt": "2027-01-02T08:02:06.148Z",
  "methodology": "btcUsd/ethUsd = preço de fechamento do candle mensal em USD (cascata: Coinbase Exchange → Yahoo Finance → Binance); mês corrente usa o candle parcial mais recente. cdiMonthlyPct = taxa CDI acumulada no mês (% a.m.), cascata BCB SGS 4391 → IPEAData (BM12_TJCDI12, espelho do SGS) → série anterior deste arquivo + BrasilAPI para o que faltar. Os meses listados em cdiEstimados NÃO são o dado oficial: saem da taxa CDI anual corrente pela fórmula oficial (1+a)^(du/252)−1, com dias úteis seg–sex sem desconto de feriado — erro na casa de 0,01 p.p., e some assim que o BCB ou o IPEAData voltarem a responder. Alinhado mês a mês com WEEKLY_UPDATE.wealthCurve.labels. Usado para simular \"o mesmo aporte, no mesmo mês, comprando 100% deste ativo\" (ver simulateDcaEquivalent/simulateCdiEquivalent em portfolio_analytics.html)."
 };
